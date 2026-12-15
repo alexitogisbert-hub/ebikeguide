@@ -41,7 +41,7 @@ export default function SobreNosotrosPage() {
       <main>
         <PageHeader eyebrow="Quiénes somos" title="Sobre eBikeGuide: nuestra misión y transparencia" />
 
-        <article className="mx-auto max-w-3xl px-5 pb-16 sm:px-8">
+        <article className="mx-auto max-w-3xl px-5 pb-10 sm:px-8 sm:pb-16">
           <div className="flex flex-col gap-8 text-[15px] leading-relaxed text-ink">
             <section>
               <p>

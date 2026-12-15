@@ -45,21 +45,21 @@ export function StickyBuyCta({
 
   return (
     <div
-      className={`fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white transition-transform duration-300 ease-in-out dark:bg-[var(--color-bg-surf,#1a1a1a)] lg:hidden ${
-        visible ? "translate-y-0" : "translate-y-full"
+      className={`fixed inset-x-0 bottom-0 z-[45] border-t border-line bg-white pb-[var(--safe-b)] transition-[transform,visibility] duration-300 ease-in-out lg:hidden ${
+        visible ? "visible translate-y-0" : "invisible translate-y-full"
       }`}
     >
-      <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-3 px-4 py-3">
+      <div className="mx-auto flex max-w-[1280px] items-center min-h-[calc(var(--tabbar)+8px)] justify-between gap-3 px-5 py-2.5">
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-bold text-ink">{modelo}</p>
-          <p className="text-sm font-semibold text-acc-d">
+          <p className="truncate text-[13px] font-medium text-mut">{modelo}</p>
+          <p className="text-lg font-extrabold leading-tight text-ink">
             {priceFormatter.format(precio)}
           </p>
         </div>
         <AffiliateLink
           oferta={oferta}
           merchantName={merchantName}
-          className="shrink-0 rounded-full bg-acc px-5 py-2.5 text-sm font-bold text-dark transition-opacity hover:opacity-90"
+          className="flex min-h-12 max-w-[62%] shrink-0 items-center rounded-full bg-acc px-5 text-center text-sm font-bold leading-tight text-dark transition-opacity hover:opacity-90"
         >
           {ofertaCtaLabel(oferta, { discountPct })}
         </AffiliateLink>

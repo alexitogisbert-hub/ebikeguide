@@ -39,7 +39,7 @@ export default function CalculadoraAutonomiaPage() {
           <AutonomiaConMapa />
         </div>
 
-        <section className="mx-auto max-w-[1280px] px-5 pb-16 sm:px-8">
+        <section className="mx-auto max-w-[1280px] px-5 pb-10 sm:px-8 sm:pb-16">
           <div className="rounded-2xl border border-line p-6">
             <h2 className="text-lg font-bold text-ink">Cómo funciona el modelo DEMO</h2>
             <p className="mt-2 text-sm text-mut">

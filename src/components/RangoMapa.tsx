@@ -97,7 +97,7 @@ export function RangoMapa({ estimadoKm }: { estimadoKm: number }) {
   }
 
   return (
-    <div className="animate-ebg-in flex h-full flex-col rounded-3xl border border-line bg-dark p-6 text-white sm:p-8">
+    <div className="animate-ebg-in flex h-full flex-col rounded-3xl border border-line bg-dark p-5 text-white sm:p-8">
       <h2 className="text-xl font-extrabold tracking-[-0.02em] sm:text-2xl">Alcance real en el mapa</h2>
       <p className="mt-2 text-sm text-white/60">
         Elige una ciudad y verás la zona que podrías cubrir con los {estimadoKm} km estimados, siguiendo carreteras
@@ -105,7 +105,7 @@ export function RangoMapa({ estimadoKm }: { estimadoKm: number }) {
       </p>
 
       <div className="relative mt-5 flex flex-wrap items-center gap-2">
-        <div className="relative min-w-[180px] flex-1">
+        <div className="relative min-w-[180px] flex-1 max-sm:basis-full">
           <SearchIcon className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-white/40" />
           <input
             type="text"
@@ -115,7 +115,7 @@ export function RangoMapa({ estimadoKm }: { estimadoKm: number }) {
               setSelected(null);
             }}
             placeholder="Busca una ciudad de España…"
-            className="w-full rounded-full border border-white/15 bg-white/5 py-2.5 pl-9 pr-3 text-sm text-white outline-none placeholder:text-white/40 focus-visible:border-acc"
+            className="w-full rounded-full border border-white/15 bg-white/5 py-3 pl-9 pr-3 sm:py-2.5 text-sm text-white outline-none placeholder:text-white/40 focus-visible:border-acc"
           />
           {suggestions.length > 0 && (
             <ul className="absolute z-20 mt-1.5 w-full overflow-hidden rounded-2xl border border-white/15 bg-[#171d1c] shadow-lg">
@@ -134,7 +134,7 @@ export function RangoMapa({ estimadoKm }: { estimadoKm: number }) {
           )}
         </div>
 
-        <div className="flex overflow-hidden rounded-full border border-white/15 text-xs font-semibold">
+        <div className="flex overflow-hidden rounded-full border border-white/15 text-xs max-sm:flex-1 max-sm:[&>button]:min-h-11 max-sm:[&>button]:flex-1 font-semibold">
           <button
             type="button"
             aria-pressed={roundTrip}
@@ -157,16 +157,19 @@ export function RangoMapa({ estimadoKm }: { estimadoKm: number }) {
           type="button"
           onClick={verAlcance}
           disabled={!selected || loading}
-          className="rounded-full bg-acc px-4 py-2.5 text-xs font-semibold text-dark transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded-full bg-acc px-4 py-2.5 text-xs max-sm:min-h-11 font-semibold text-dark transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {loading ? "Calculando…" : "Ver alcance"}
         </button>
       </div>
 
-      <div className="relative z-0 mt-5 h-[280px] overflow-hidden rounded-2xl border border-white/10 sm:h-[340px]">
+      <div className="relative z-0 mt-4 h-[340px] overflow-hidden rounded-2xl border border-white/10 sm:mt-5 sm:h-[340px]">
         <RangoMapaCanvas center={selected} geojson={geojson} onMapClick={handleMapClick} />
       </div>
-      <p className="mt-2 text-xs text-white/40">O haz clic en cualquier punto del mapa para ver su alcance.</p>
+      <p className="mt-2 text-xs text-white/40">
+        <span className="max-sm:hidden">O haz clic en cualquier punto del mapa para ver su alcance.</span>
+        <span className="sm:hidden">Toca cualquier punto para ver su alcance. Usa dos dedos para mover el mapa.</span>
+      </p>
 
       {error && (
         <p role="alert" className="mt-3 text-xs text-red-300">

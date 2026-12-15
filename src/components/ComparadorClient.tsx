@@ -9,6 +9,7 @@ import { obtenerBadgePrincipal } from "@/domain/scoring";
 import { AffiliateLink } from "./AffiliateLink";
 import { ofertaCtaLabel } from "@/lib/affiliate";
 import { BikeImage } from "./BikeImage";
+import { ComparadorMovil } from "./ComparadorMovil";
 import { FavoriteButton } from "./FavoriteButton";
 
 const priceFormatter = new Intl.NumberFormat("es-ES", {
@@ -44,7 +45,9 @@ export function ComparadorClient() {
   }
 
   return (
-    <div>
+    <>
+    <ComparadorMovil comparativa={comparativa} onToggle={toggleBike} />
+    <div className="max-sm:hidden">
       <div className="rounded-2xl border border-line p-5">
         <p className="text-sm font-semibold text-ink">
           Elige hasta {MAX_BIKES_COMPARADOR} bicis ({selectedIds.length}/{MAX_BIKES_COMPARADOR})
@@ -152,5 +155,6 @@ export function ComparadorClient() {
         </div>
       )}
     </div>
+    </>
   );
 }

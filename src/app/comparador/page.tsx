@@ -24,7 +24,7 @@ export default function ComparadorPage() {
           title="Compara e-bikes lado a lado"
           intro="Elige hasta 4 modelos de nuestro catálogo y compara sus especificaciones de un vistazo."
         />
-        <div className="mx-auto max-w-[1280px] px-5 pb-16 sm:px-8">
+        <div className="mx-auto max-w-[1280px] px-5 pb-10 sm:px-8 sm:pb-16">
           <Suspense fallback={<ComparadorFallback />}>
             <ComparadorClient />
           </Suspense>

@@ -4,6 +4,8 @@ import { useMemo, useState } from "react";
 import type { Bike, Categoria } from "@/data/ebg-data";
 import { filtrarYOrdenarBikes, type OrdenCriterio } from "@/domain/filters";
 import { BikeDealCard } from "./BikeDealCard";
+import { BottomSheet } from "./BottomSheet";
+import { FilterIcon } from "./icons";
 
 const ORDEN_OPTIONS: Array<{ id: OrdenCriterio; label: string; direccion: "asc" | "desc" }> = [
   { id: "precio", label: "Precio: menor a mayor", direccion: "asc" },
@@ -28,6 +30,9 @@ export function CatalogoBicicletas({
   const [precioMax, setPrecioMax] = useState(precioMaxCatalogo);
   const [ordenId, setOrdenId] = useState<OrdenCriterio>("precio");
 
+  const [filtrosOpen, setFiltrosOpen] = useState(false);
+  const filtroPrecioActivo = precioMax < precioMaxCatalogo;
+
   const orden = ORDEN_OPTIONS.find((o) => o.id === ordenId) ?? ORDEN_OPTIONS[0];
 
   const resultado = useMemo(
@@ -43,11 +48,12 @@ export function CatalogoBicicletas({
 
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-2">
+      {/* En móvil las categorías se deslizan y se quedan fijas bajo la cabecera. */}
+      <div className="rail flex items-center gap-2 [--rail-w:auto] max-sm:sticky max-sm:top-14 max-sm:z-30 max-sm:border-b max-sm:border-line max-sm:bg-white max-sm:py-2.5 sm:flex-wrap">
         <button
           type="button"
           onClick={() => setCategoriaId(null)}
-          className={`rounded-full border px-4 py-2 text-sm font-semibold ${
+          className={`rounded-full border px-4 py-2 text-sm max-sm:min-h-11 font-semibold ${
             categoriaId === null ? "border-acc bg-acc-s text-acc-d" : "border-line text-mut hover:border-ink hover:text-ink"
           }`}
         >
@@ -58,7 +64,7 @@ export function CatalogoBicicletas({
             key={cat.id}
             type="button"
             onClick={() => setCategoriaId((current) => (current === cat.id ? null : cat.id))}
-            className={`rounded-full border px-4 py-2 text-sm font-semibold ${
+            className={`rounded-full border px-4 py-2 text-sm max-sm:min-h-11 font-semibold ${
               categoriaId === cat.id ? "border-acc bg-acc-s text-acc-d" : "border-line text-mut hover:border-ink hover:text-ink"
             }`}
           >
@@ -67,7 +73,7 @@ export function CatalogoBicicletas({
         ))}
       </div>
 
-      <div className="mt-6 flex flex-col gap-5 rounded-2xl border border-line p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-6 hidden gap-5 rounded-2xl border border-line p-5 sm:flex sm:flex-row sm:items-center sm:justify-between">
         <label className="block text-sm sm:max-w-xs sm:flex-1">
           <span className="flex justify-between font-medium text-ink">
             <span>Precio máximo</span>
@@ -100,18 +106,80 @@ export function CatalogoBicicletas({
         </label>
       </div>
 
-      <p className="mt-5 text-sm text-mut">
-        {resultado.length} {resultado.length === 1 ? "modelo encontrado" : "modelos encontrados"}
-      </p>
+      <div className="mt-3 flex items-center justify-between gap-3 sm:mt-5">
+        <p className="text-sm text-mut" aria-live="polite">
+          {resultado.length} {resultado.length === 1 ? "modelo" : "modelos"}
+          <span className="max-sm:hidden">{resultado.length === 1 ? " encontrado" : " encontrados"}</span>
+          {filtroPrecioActivo && <span className="sm:hidden"> · hasta {precioMax.toLocaleString("es-ES")} €</span>}
+        </p>
+        <button
+          type="button"
+          onClick={() => setFiltrosOpen(true)}
+          className="flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-sm font-semibold text-ink sm:hidden"
+        >
+          <FilterIcon className="size-[18px]" />
+          Filtrar y ordenar
+          {filtroPrecioActivo && <span className="size-2 rounded-full bg-acc" aria-hidden="true" />}
+        </button>
+      </div>
+
+      <BottomSheet
+        open={filtrosOpen}
+        onClose={() => setFiltrosOpen(false)}
+        title="Filtrar y ordenar"
+        footer={
+          <button
+            type="button"
+            onClick={() => setFiltrosOpen(false)}
+            className="w-full rounded-full bg-ink py-4 text-base font-semibold text-white"
+          >
+            Ver {resultado.length} {resultado.length === 1 ? "modelo" : "modelos"}
+          </button>
+        }
+      >
+        <label className="block pt-2">
+          <span className="flex items-baseline justify-between font-semibold text-ink">
+            Precio máximo
+            <span className="text-xl font-extrabold">{precioMax.toLocaleString("es-ES")} €</span>
+          </span>
+          <input
+            type="range"
+            min={precioMinCatalogo}
+            max={precioMaxCatalogo}
+            step={50}
+            value={precioMax}
+            onChange={(e) => setPrecioMax(Number(e.target.value))}
+            className="mt-2 w-full"
+          />
+        </label>
+
+        <fieldset className="mt-6">
+          <legend className="font-semibold text-ink">Ordenar por</legend>
+          <div className="mt-2 divide-y divide-line">
+            {ORDEN_OPTIONS.map((o) => (
+              <label key={o.id} className="tactil flex min-h-[52px] items-center justify-between gap-4 text-[15px] text-ink">
+                {o.label}
+                <input
+                  type="radio"
+                  name="orden-movil"
+                  checked={ordenId === o.id}
+                  onChange={() => setOrdenId(o.id)}
+                  className="size-5 accent-acc-d"
+                />
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </BottomSheet>
 
       {resultado.length > 0 ? (
-        <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="mt-3 grid grid-cols-1 gap-3 sm:mt-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
           {resultado.map((bike) => (
             <BikeDealCard key={bike.id} bike={bike} showBuyCta />
           ))}
         </div>
       ) : (
-        <p className="mt-10 rounded-2xl border border-dashed border-line p-10 text-center text-sm text-mut">
+        <p className="mt-6 rounded-2xl border border-dashed border-line p-8 sm:mt-10 sm:p-10 text-center text-sm text-mut">
           Ningún modelo cumple estos filtros. Prueba a subir el precio máximo o cambiar de categoría.
         </p>
       )}

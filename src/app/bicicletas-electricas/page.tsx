@@ -29,7 +29,7 @@ export default async function BicicletasElectricasPage({
           title="Todas las bicicletas eléctricas"
           intro="Filtra por categoría y precio máximo, y ordena por lo que más te importe: puntuación, autonomía, peso o relación calidad-precio."
         />
-        <div className="mx-auto max-w-[1280px] px-5 pb-16 sm:px-8">
+        <div className="mx-auto max-w-[1280px] px-5 pb-10 sm:px-8 sm:pb-16">
           <CatalogoBicicletas bikes={EBG_DATA.bikes} categorias={EBG_DATA.categorias} initialCategoriaId={categoria ?? null} />
         </div>
       </main>

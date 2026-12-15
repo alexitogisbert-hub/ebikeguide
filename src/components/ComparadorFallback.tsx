@@ -1,4 +1,5 @@
 import { EBG_DATA } from "@/data/ebg-data";
+import { ComparadorMovil } from "./ComparadorMovil";
 import { MAX_BIKES_COMPARADOR } from "@/domain/comparator";
 
 /**
@@ -9,7 +10,9 @@ import { MAX_BIKES_COMPARADOR } from "@/domain/comparator";
  */
 export function ComparadorFallback() {
   return (
-    <div>
+    <>
+    <ComparadorMovil comparativa={{ bikes: [], filas: [] }} />
+    <div className="max-sm:hidden">
       <div className="rounded-2xl border border-line p-5">
         <p className="text-sm font-semibold text-ink">
           Elige hasta {MAX_BIKES_COMPARADOR} bicis (0/{MAX_BIKES_COMPARADOR})
@@ -30,5 +33,6 @@ export function ComparadorFallback() {
         Selecciona al menos una bici arriba para empezar a comparar.
       </p>
     </div>
+    </>
   );
 }

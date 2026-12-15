@@ -58,6 +58,15 @@ const SPEC_ROWS = (bike: Bike) => [
   { label: "Dimensiones", value: bike.dimensiones ?? SIN_DATO },
 ];
 
+/** Los datos que deciden la compra, en cuadrícula; solo en móvil. */
+const datosRapidos = (bike: Bike) =>
+  [
+    { label: "Autonomía", value: bike.autonomiaMax === null ? null : `Hasta ${bike.autonomiaMax} km` },
+    { label: "Batería", value: bike.bateriaWh == null ? null : `${bike.bateriaWh} Wh` },
+    { label: "Peso", value: bike.pesoKg === null ? null : `${bike.pesoKg.toLocaleString("es-ES")} kg` },
+    { label: "Par motor", value: bike.parNm === null ? null : `${bike.parNm} Nm` },
+  ].filter((dato) => dato.value !== null);
+
 const DISPONIBILIDAD_LABEL: Record<string, string> = {
   disponible: "Disponible",
   pocas: "Pocas unidades",
@@ -115,13 +124,18 @@ export function BicicletaDetalle({ bike }: { bike: Bike }) {
         ]}
       />
 
-      <section className="mx-auto max-w-[1280px] px-5 py-8 sm:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
-          <div className="relative">
-            <BikeImage bike={bike} className="aspect-[4/3] w-full rounded-[24px]" />
+      <section className="mx-auto max-w-[1280px] px-5 py-5 sm:px-8 sm:py-8">
+        <div className="grid grid-cols-1 gap-5 sm:gap-10 lg:grid-cols-2">
+          <div className="relative max-sm:-mx-5">
+            <BikeImage
+              bike={bike}
+              preload
+              sizes="(min-width: 1024px) 600px, 100vw"
+              className="aspect-[5/4] w-full sm:aspect-[4/3] sm:rounded-[24px]"
+            />
             <FavoriteButton
               bikeId={bike.id}
-              className="absolute right-4 top-4 flex size-10 items-center justify-center rounded-full bg-white/90 text-ink hover:bg-white"
+              className="absolute right-4 top-4 flex size-11 items-center justify-center rounded-full bg-white/90 text-ink hover:bg-white"
             />
             {discountPct !== null && (
               <span className="absolute left-4 top-4 rounded-full bg-ink px-3 py-1.5 text-sm font-bold text-white">
@@ -132,7 +146,7 @@ export function BicicletaDetalle({ bike }: { bike: Bike }) {
 
           <div>
             <p className="text-sm font-semibold uppercase tracking-wide text-mut">{bike.marca}</p>
-            <h1 className="mt-1 text-[clamp(28px,4vw,40px)] font-extrabold tracking-[-0.02em] text-ink">
+            <h1 className="mt-1 text-[clamp(28px,4vw,40px)] font-extrabold tracking-[-0.02em] text-ink max-sm:leading-tight">
               {bike.modelo}
             </h1>
 
@@ -152,7 +166,7 @@ export function BicicletaDetalle({ bike }: { bike: Bike }) {
               )}
             </div>
 
-            <div className="mt-5 flex items-baseline gap-3">
+            <div className="mt-4 flex items-baseline gap-3 sm:mt-5">
               <span className="text-3xl font-extrabold text-ink">{priceFormatter.format(bike.precio)}</span>
               {bike.precioAnterior && (
                 <span className="text-lg text-mut line-through">{priceFormatter.format(bike.precioAnterior)}</span>
@@ -169,14 +183,23 @@ export function BicicletaDetalle({ bike }: { bike: Bike }) {
               </p>
             )}
 
+            <dl className="mt-4 grid grid-cols-2 gap-2 sm:hidden">
+              {datosRapidos(bike).map((dato) => (
+                <div key={dato.label} className="rounded-2xl bg-surf px-4 py-3">
+                  <dt className="text-xs text-mut">{dato.label}</dt>
+                  <dd className="text-[17px] font-bold text-ink">{dato.value}</dd>
+                </div>
+              ))}
+            </dl>
+
             <p className="mt-4 text-mut">{bike.porQue}</p>
 
-            <div id="hero-cta" className="mt-6 flex flex-wrap gap-3">
+            <div id="hero-cta" className="mt-5 flex flex-col gap-2.5 sm:mt-6 sm:flex-row sm:flex-wrap sm:gap-3">
               {ofertaPrincipal && (
                 <AffiliateLink
                   oferta={ofertaPrincipal}
                   merchantName={merchantPrincipal}
-                  className="inline-flex items-center rounded-full bg-acc px-6 py-3 text-sm font-bold text-dark transition-opacity hover:opacity-90"
+                  className="inline-flex items-center justify-center rounded-full bg-acc px-6 py-4 text-base sm:py-3 sm:text-sm font-bold text-dark transition-opacity hover:opacity-90"
                 >
                   {ofertaCtaLabel(ofertaPrincipal, { discountPct })}
                 </AffiliateLink>
@@ -184,20 +207,20 @@ export function BicicletaDetalle({ bike }: { bike: Bike }) {
               {bike.ofertas.length > 1 && (
                 <a
                   href="#ofertas"
-                  className="inline-flex items-center rounded-full border border-line px-6 py-3 text-sm font-semibold text-ink hover:border-ink"
+                  className="inline-flex items-center justify-center rounded-full border border-line px-6 py-3.5 text-sm sm:py-3 font-semibold text-ink hover:border-ink"
                 >
                   Ver todas las tiendas
                 </a>
               )}
               <Link
                 href={`/comparador/?ids=${bike.id}`}
-                className="inline-flex items-center rounded-full border border-line px-6 py-3 text-sm font-semibold text-ink hover:border-ink"
+                className="inline-flex items-center justify-center rounded-full border border-line px-6 py-3.5 text-sm sm:py-3 font-semibold text-ink hover:border-ink"
               >
                 Añadir al comparador
               </Link>
             </div>
 
-            <div className="mt-8 grid grid-cols-1 gap-4 border-t border-line pt-6 sm:grid-cols-3">
+            <div className="mt-6 grid grid-cols-1 gap-4 border-t sm:mt-8 border-line pt-6 sm:grid-cols-3">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wide text-acc-d">Ideal para</p>
                 <p className="mt-1 text-sm text-ink">{bike.idealPara}</p>
@@ -215,13 +238,13 @@ export function BicicletaDetalle({ bike }: { bike: Bike }) {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1280px] px-5 py-8 sm:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.3fr_1fr]">
+      <section className="mx-auto max-w-[1280px] px-5 py-5 sm:px-8 sm:py-8">
+        <div className="grid grid-cols-1 gap-6 sm:gap-10 lg:grid-cols-[1.3fr_1fr]">
           <div>
             <h2 className="text-xl font-bold text-ink">Análisis</h2>
             <p className="mt-3 leading-relaxed text-mut">{bike.analisis}</p>
 
-            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
+            <div className="mt-6 grid grid-cols-1 gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-6">
               <div className="rounded-2xl border border-line p-5">
                 <h3 className="text-sm font-bold text-ink">Pros</h3>
                 <ul className="mt-3 flex flex-col gap-2 text-sm text-ink">
@@ -253,8 +276,8 @@ export function BicicletaDetalle({ bike }: { bike: Bike }) {
             <h2 className="mt-10 text-xl font-bold text-ink">Ficha técnica</h2>
             <dl className="mt-4 divide-y divide-line rounded-2xl border border-line">
               {SPEC_ROWS(bike).map((row) => (
-                <div key={row.label} className="flex items-center justify-between gap-4 px-5 py-3 text-sm">
-                  <dt className="text-mut">{row.label}</dt>
+                <div key={row.label} className="flex items-center justify-between gap-4 px-4 py-3 text-sm sm:px-5">
+                  <dt className="shrink-0 text-mut">{row.label}</dt>
                   <dd className="text-right font-medium text-ink">{row.value}</dd>
                 </div>
               ))}
@@ -285,7 +308,7 @@ export function BicicletaDetalle({ bike }: { bike: Bike }) {
         </div>
       </section>
 
-      <section id="ofertas" className="mx-auto max-w-[1280px] scroll-mt-20 px-5 py-8 sm:px-8">
+      <section id="ofertas" className="mx-auto max-w-[1280px] scroll-mt-20 px-5 py-5 sm:px-8 sm:py-8">
         <h2 className="text-xl font-bold text-ink">Dónde comprarla</h2>
         <div className="mt-4 flex flex-col gap-3">
           {bike.ofertas.map((oferta) => {
@@ -294,7 +317,7 @@ export function BicicletaDetalle({ bike }: { bike: Bike }) {
             return (
               <div
                 key={oferta.merchantId}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line px-5 py-4"
+                className="flex flex-col justify-between gap-3 rounded-2xl border border-line p-4 sm:flex-row sm:flex-wrap sm:items-center sm:px-5"
               >
                 <div>
                   <p className="font-semibold text-ink">{merchantName}</p>
@@ -307,7 +330,7 @@ export function BicicletaDetalle({ bike }: { bike: Bike }) {
                     merchantName={merchantName}
                     className={
                       oferta.affiliateUrl || oferta.urlProducto
-                        ? "rounded-full bg-acc px-4 py-2 text-sm font-bold text-dark transition-opacity hover:opacity-90"
+                        ? "flex items-center justify-center rounded-full bg-acc px-4 py-3.5 text-center text-sm font-bold text-dark transition-opacity hover:opacity-90 max-sm:flex-1 sm:py-2"
                         : "rounded-full border border-line px-4 py-2 text-sm font-semibold text-mut"
                     }
                   >
@@ -330,18 +353,18 @@ export function BicicletaDetalle({ bike }: { bike: Bike }) {
       </section>
 
       {alternativas.length > 0 && (
-        <section className="mx-auto max-w-[1280px] px-5 py-10 sm:px-8">
+        <section className="mx-auto max-w-[1280px] px-5 py-6 sm:px-8 sm:py-10">
           <h2 className="text-xl font-bold text-ink">Alternativas a considerar</h2>
-          <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="rail mt-4 grid grid-cols-1 gap-5 sm:mt-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {alternativas.map((alt) => (
-              <BikeDealCard key={alt.id} bike={alt} showBuyCta />
+              <BikeDealCard key={alt.id} bike={alt} showBuyCta movil="tarjeta" />
             ))}
           </div>
         </section>
       )}
 
       {guiasRelacionadas.length > 0 && (
-        <section className="mx-auto max-w-[1280px] px-5 py-10 sm:px-8">
+        <section className="mx-auto max-w-[1280px] px-5 py-6 sm:px-8 sm:py-10">
           <h2 className="text-xl font-bold text-ink">Guías relacionadas</h2>
           <div className="mt-5 flex flex-col gap-3">
             {guiasRelacionadas.map((guia) => (
@@ -362,8 +385,8 @@ export function BicicletaDetalle({ bike }: { bike: Bike }) {
         </section>
       )}
 
-      <section className="mx-auto max-w-[1280px] px-5 pb-16 sm:px-8">
-        <Link href="/bicicletas-electricas/" className="flex items-center gap-1 text-sm font-semibold text-acc-d hover:text-ink">
+      <section className="mx-auto max-w-[1280px] px-5 pb-10 sm:px-8 sm:pb-16">
+        <Link href="/bicicletas-electricas/" className="flex items-center gap-1 text-sm font-semibold text-acc-d max-sm:min-h-11 hover:text-ink">
           Ver todo el catálogo <ArrowRightIcon className="size-3.5" />
         </Link>
       </section>

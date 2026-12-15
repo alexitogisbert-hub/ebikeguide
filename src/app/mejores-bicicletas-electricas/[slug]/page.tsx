@@ -3,6 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { SinCortar } from "@/components/SinCortar";
+import { BikeImage } from "@/components/BikeImage";
+import { FaqItemRow } from "@/components/FaqItemRow";
 import { ImagePlaceholder } from "@/components/ImagePlaceholder";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { AffiliateLink } from "@/components/AffiliateLink";
@@ -81,18 +84,18 @@ export default async function MejorDetallePage({
           ]}
         />
         <div className="mx-auto max-w-[1280px] px-5 pt-6 sm:px-8">
-          <h1 className="mt-4 text-[clamp(30px,4vw,44px)] font-extrabold tracking-[-0.02em] text-ink">
-            {mejor.titulo}
+          <h1 className="text-[clamp(30px,4vw,44px)] font-extrabold max-sm:leading-[1.12] sm:mt-4 tracking-[-0.02em] text-ink">
+            <SinCortar>{mejor.titulo}</SinCortar>
           </h1>
-          <p className="mt-3 max-w-[70ch] text-lg text-mut">{mejor.intro}</p>
+          <p className="mt-3 max-w-[70ch] text-[15px] max-sm:leading-relaxed sm:text-lg text-mut">{mejor.intro}</p>
         </div>
 
         <ImagePlaceholder
           label={mejor.imagenPlaceholder}
-          className="mx-auto mt-8 h-[240px] max-w-[1280px] w-[calc(100%-40px)] rounded-[24px] sm:w-[calc(100%-64px)]"
+          className="mx-auto mt-8 h-[240px] max-sm:hidden max-w-[1280px] w-[calc(100%-40px)] rounded-[24px] sm:w-[calc(100%-64px)]"
         />
 
-        <section className="mx-auto max-w-[1280px] px-5 py-12 sm:px-8">
+        <section className="mx-auto max-w-[1280px] px-5 py-8 sm:px-8 sm:py-12">
           <h2 className="text-xl font-bold text-ink">Cómo hemos elegido</h2>
           <div className="mt-5 grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-5">
             {mejor.criterios.map((criterio) => (
@@ -104,12 +107,12 @@ export default async function MejorDetallePage({
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1280px] px-5 pb-12 sm:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+        <section className="mx-auto max-w-[1280px] px-5 pb-9 sm:px-8 sm:pb-12">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <h2 className="text-xl font-bold text-ink">Ganadoras</h2>
             <Link
               href={comparadorHref}
-              className="inline-flex items-center rounded-full bg-acc px-5 py-2.5 text-sm font-bold text-dark transition-opacity hover:opacity-90"
+              className="inline-flex items-center justify-center rounded-full bg-acc px-5 py-3.5 text-sm sm:py-2.5 font-bold text-dark transition-opacity hover:opacity-90"
             >
               Comparar estas {ganadores.length} en el comparador →
             </Link>
@@ -126,10 +129,10 @@ export default async function MejorDetallePage({
               return (
                 <div
                   key={bike.id}
-                  className="flex flex-col gap-4 rounded-2xl border border-line p-5 transition-shadow hover:shadow-lg sm:flex-row sm:items-center"
+                  className="flex flex-col gap-4 rounded-2xl border border-line p-4 transition-shadow hover:shadow-lg sm:flex-row sm:items-center sm:p-5"
                 >
                   <Link href={`/bicicletas-electricas/${bike.slug}/`} className="shrink-0">
-                    <ImagePlaceholder label={bike.imagenPlaceholder} className="h-28 w-full rounded-xl sm:w-40" />
+                    <BikeImage bike={bike} sizes="(min-width: 640px) 160px, 90vw" className="h-52 w-full rounded-xl sm:h-28 sm:w-40" />
                   </Link>
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-semibold uppercase tracking-wide text-mut">{bike.marca}</p>
@@ -138,13 +141,13 @@ export default async function MejorDetallePage({
                     </Link>
                     <p className="mt-1.5 text-sm text-mut">{motivo}</p>
                   </div>
-                  <div className="flex flex-col items-start gap-2 sm:items-end">
+                  <div className="flex flex-col gap-2 sm:items-end">
                     <span className="text-lg font-bold text-ink">{priceFormatter.format(bike.precio)}</span>
                     {oferta && (
                       <AffiliateLink
                         oferta={oferta}
                         merchantName={merchantName}
-                        className="inline-flex items-center rounded-full bg-acc px-4 py-2 text-sm font-bold text-dark transition-opacity hover:opacity-90"
+                        className="inline-flex items-center justify-center rounded-full bg-acc px-4 py-3.5 text-sm sm:py-2 font-bold text-dark transition-opacity hover:opacity-90"
                       >
                         {ofertaCtaLabel(oferta, { discountPct })}
                       </AffiliateLink>
@@ -156,14 +159,13 @@ export default async function MejorDetallePage({
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1280px] px-5 pb-16 sm:px-8">
+        <section className="mx-auto max-w-[1280px] px-5 pb-10 sm:px-8 sm:pb-16">
           <h2 className="text-xl font-bold text-ink">Preguntas frecuentes</h2>
           <div className="mt-5 flex flex-col divide-y divide-line rounded-2xl border border-line">
             {mejor.faq.map((item) => (
-              <div key={item.pregunta} className="p-5">
-                <h3 className="font-semibold text-ink">{item.pregunta}</h3>
-                <p className="mt-1.5 text-sm text-mut">{item.respuesta}</p>
-              </div>
+              <FaqItemRow key={item.pregunta} pregunta={item.pregunta}>
+                <p className="text-[15px] max-sm:leading-relaxed text-mut sm:mt-1.5 sm:text-sm">{item.respuesta}</p>
+              </FaqItemRow>
             ))}
           </div>
         </section>

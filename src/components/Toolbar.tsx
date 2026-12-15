@@ -9,11 +9,11 @@ const STEPS = [
 
 export function Toolbar() {
   return (
-    <section className="mx-auto max-w-[1280px] px-5 sm:px-8">
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(190px,1fr))] divide-y divide-line rounded-3xl border border-line sm:divide-y-0 sm:divide-x">
+    <section aria-label="Cómo funciona" className="mx-auto max-w-[1280px] px-5 sm:px-8 [--rail-w:168px]">
+      <div className="rail grid grid-cols-[repeat(auto-fit,minmax(190px,1fr))] divide-line sm:divide-x sm:rounded-3xl sm:border sm:border-line">
         {STEPS.map((step) => (
-          <div key={step.n} className="p-6">
-            <span className="flex size-9 items-center justify-center rounded-full bg-acc-s text-sm font-bold text-acc-d">
+          <div key={step.n} className="max-sm:rounded-2xl max-sm:bg-surf max-sm:p-4 sm:p-6">
+            <span className="flex size-7 items-center justify-center rounded-full bg-acc-s text-[13px] sm:size-9 sm:text-sm font-bold text-acc-d">
               {step.n}
             </span>
             <p className="mt-3 text-sm font-semibold text-ink">{step.title}</p>

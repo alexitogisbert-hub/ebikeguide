@@ -16,7 +16,7 @@ export default function FavoritosPage() {
       <Header />
       <main>
         <PageHeader eyebrow="Favoritos" title="Tus bicis guardadas" intro="Se guardan en este navegador — no necesitas registrarte." />
-        <div className="mx-auto max-w-[1280px] px-5 pb-16 sm:px-8">
+        <div className="mx-auto max-w-[1280px] px-5 pb-10 sm:px-8 sm:pb-16">
           <FavoritosClient />
         </div>
       </main>

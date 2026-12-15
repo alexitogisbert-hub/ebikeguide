@@ -80,7 +80,7 @@ export default async function BicicletasElectricasSlugPage({
             title={`E-bikes ${categoria.nombre.toLowerCase()}`}
             intro={`${categoria.claim}. ${categoria.modelosCount} modelos investigados en esta categoría, con precios orientativos.`}
           />
-          <div className="mx-auto max-w-[1280px] px-5 pb-16 sm:px-8">
+          <div className="mx-auto max-w-[1280px] px-5 pb-10 sm:px-8 sm:pb-16">
             <CatalogoBicicletas bikes={EBG_DATA.bikes} categorias={EBG_DATA.categorias} initialCategoriaId={categoria.id} />
           </div>
           <CategoriaIntentContent categoriaId={categoria.id} />

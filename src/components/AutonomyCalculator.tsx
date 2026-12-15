@@ -80,7 +80,7 @@ export function AutonomyCalculator({
   }, [min, max, estimado, plotWidth, plotHeight, baselineY]);
 
   return (
-    <div className="animate-ebg-in flex h-full flex-col rounded-3xl border border-line p-8 sm:p-10">
+    <div className="animate-ebg-in flex h-full flex-col rounded-3xl border border-line p-5 sm:p-10">
       <h2 className="text-2xl font-extrabold tracking-[-0.02em] text-ink sm:text-[28px]">
         Calcula tu autonomía
       </h2>
@@ -88,9 +88,12 @@ export function AutonomyCalculator({
         Ajusta la batería, tu peso, el nivel de asistencia y el terreno.
       </p>
 
-      <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+      <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:gap-5">
         <label className="block text-sm">
-          <span className="font-medium text-ink">Capacidad de batería</span>
+          <span className="font-medium text-ink">
+            <span className="max-sm:hidden">Capacidad de batería</span>
+            <span className="sm:hidden">Batería</span>
+          </span>
           <select
             value={bateriaWh}
             onChange={(e) => setBateriaWh(Number(e.target.value))}
@@ -144,7 +147,7 @@ export function AutonomyCalculator({
               type="button"
               onClick={() => setAssistId(level.id)}
               aria-pressed={assistId === level.id}
-              className={`rounded-full border px-2 py-2 text-xs font-semibold sm:text-sm ${
+              className={`rounded-full border px-2 py-2 text-[13px] font-semibold max-sm:min-h-11 sm:text-sm ${
                 assistId === level.id
                   ? "border-acc bg-acc-s text-acc-d"
                   : "border-line text-mut hover:border-ink hover:text-ink"
@@ -156,9 +159,9 @@ export function AutonomyCalculator({
         </div>
       </div>
 
-      <div className="mt-7 flex flex-col gap-6 border-t border-line pt-6 sm:flex-row sm:items-center">
+      <div className="mt-6 flex flex-col gap-3 border-t border-line pt-5 sm:mt-7 sm:gap-6 sm:pt-6 sm:flex-row sm:items-center">
         <div>
-          <span className="text-4xl font-extrabold text-ink">{estimado}</span>
+          <span className="text-5xl font-extrabold sm:text-4xl text-ink">{estimado}</span>
           <span className="ml-1 text-sm font-semibold text-mut">km estimados</span>
           <p className="mt-1 text-sm text-mut">
             Rango probable: {min}–{max} km
@@ -167,7 +170,7 @@ export function AutonomyCalculator({
 
         <svg
           viewBox={`0 0 ${curveWidth} ${curveHeight}`}
-          className="w-full max-w-[240px] sm:ml-auto"
+          className="w-full sm:ml-auto sm:max-w-[240px]"
           role="img"
           aria-label={`Descarga estimada de la batería: de 100% a 0% en ${estimado} km, rango probable ${min}-${max} km`}
         >

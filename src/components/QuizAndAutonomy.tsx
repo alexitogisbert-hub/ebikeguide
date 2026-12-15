@@ -12,7 +12,7 @@ export function QuizAndAutonomy() {
   const [terrainId, setTerrainId] = useState<TipoTerreno>("mixto");
 
   return (
-    <section className="mx-auto max-w-[1280px] px-5 py-8 sm:px-8">
+    <section className="mx-auto max-w-[1280px] px-5 py-5 sm:px-8 sm:py-8">
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-[repeat(auto-fit,minmax(380px,1fr))]">
         <BikeShowcaseCard />
         <AutonomyCalculator

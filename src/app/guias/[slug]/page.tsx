@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ImagePlaceholder } from "@/components/ImagePlaceholder";
+import { SinCortar } from "@/components/SinCortar";
 import { BikeDealCard } from "@/components/BikeDealCard";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { EBG_DATA } from "@/data/ebg-data";
@@ -73,20 +74,20 @@ export default async function GuiaDetallePage({
         />
         <article className="mx-auto max-w-[760px] px-5 pt-6 sm:px-8">
           <p className="text-xs font-semibold uppercase tracking-wide text-acc-d">{guia.categoria}</p>
-          <h1 className="mt-1.5 text-[clamp(28px,4vw,40px)] font-extrabold tracking-[-0.02em] text-ink">
-            {guia.titulo}
+          <h1 className="mt-1.5 text-[clamp(28px,4vw,40px)] font-extrabold tracking-[-0.02em] text-ink max-sm:leading-tight">
+            <SinCortar>{guia.titulo}</SinCortar>
           </h1>
           <p className="mt-3 text-sm text-mut">{guia.minutosLectura} min de lectura</p>
 
           {guia.imagen ? (
-            <div className="relative mt-8 h-[280px] w-full overflow-hidden rounded-[24px]">
-              <Image src={guia.imagen} alt={guia.imagenPlaceholder} fill className="object-cover" />
+            <div className="relative mt-5 h-[220px] overflow-hidden max-sm:-mx-5 sm:mt-8 sm:h-[280px] sm:w-full sm:rounded-[24px]">
+              <Image src={guia.imagen} alt={guia.imagenPlaceholder} fill preload sizes="(min-width: 760px) 700px, 100vw" className="object-cover" />
             </div>
           ) : (
             <ImagePlaceholder label={guia.imagenPlaceholder} className="mt-8 h-[280px] w-full rounded-[24px]" />
           )}
 
-          <div className="mt-8 flex flex-col gap-5 text-[17px] leading-relaxed text-ink">
+          <div className="mt-6 flex flex-col gap-5 sm:mt-8 text-[17px] leading-relaxed text-ink">
             {guia.cuerpo.map((parrafo, i) => (
               <p key={i}>{parrafo}</p>
             ))}
@@ -94,9 +95,9 @@ export default async function GuiaDetallePage({
         </article>
 
         {productos.length > 0 && (
-          <section className="mx-auto max-w-[1280px] px-5 py-14 sm:px-8">
+          <section className="mx-auto max-w-[1280px] px-5 py-9 sm:px-8 sm:py-14">
             <h2 className="text-xl font-bold text-ink">Bicis mencionadas en esta guía</h2>
-            <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
               {productos.map((bike) => (
                 <BikeDealCard key={bike.id} bike={bike} />
               ))}

@@ -3,9 +3,9 @@ import { EBG_DATA } from "@/data/ebg-data";
 
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-surf">
-      <div className="mx-auto max-w-[1280px] px-5 py-12 sm:px-8">
-        <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
+    <footer className="border-t border-line bg-surf max-lg:pb-[calc(var(--tabbar)+var(--safe-b))]">
+      <div className="mx-auto max-w-[1280px] px-5 py-8 sm:px-8 sm:py-12">
+        <div className="flex flex-col gap-5 sm:flex-row sm:gap-8 sm:items-start sm:justify-between">
           <div>
             <Link href="/" className="text-lg font-extrabold tracking-[-0.03em] text-ink">
               eBike<span className="text-acc-d">Guide</span>
@@ -16,7 +16,7 @@ export function Footer() {
             </p>
           </div>
 
-          <nav aria-label="Navegación de pie de página" className="flex flex-wrap gap-x-8 gap-y-3 text-sm">
+          <nav aria-label="Navegación de pie de página" className="grid grid-cols-2 gap-x-8 text-[15px] max-sm:[&>a]:py-2.5 sm:flex sm:flex-wrap sm:gap-y-3 sm:text-sm">
             {EBG_DATA.navLinks.map((link) => (
               <Link key={link.href} href={link.href} className="text-mut hover:text-ink">
                 {link.label}
@@ -28,9 +28,9 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="mt-10 flex flex-col gap-4 border-t border-line pt-6 text-xs text-mut sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col sm:mt-10 gap-4 border-t border-line pt-6 text-xs text-mut sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} eBikeGuide. Precios orientativos, sujetos a cambios en la tienda.</p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 max-sm:[&>a]:py-2.5">
             <p>
               Algunos enlaces son de afiliación.{" "}
               <Link href="/aviso-legal/" className="underline hover:text-ink">

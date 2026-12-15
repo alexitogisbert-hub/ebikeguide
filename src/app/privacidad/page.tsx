@@ -17,7 +17,7 @@ export default function PrivacidadPage() {
       <Header />
       <main>
         <PageHeader eyebrow="Legal" title="Política de privacidad" />
-        <article className="mx-auto max-w-[760px] px-5 pb-16 sm:px-8">
+        <article className="mx-auto max-w-[760px] px-5 pb-10 sm:px-8 sm:pb-16">
           <div className="flex flex-col gap-8 text-[15px] leading-relaxed text-ink">
             <section>
               <h2 className="text-lg font-bold">Resumen corto</h2>

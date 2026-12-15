@@ -106,6 +106,19 @@ export function EncontrarBicicletaQuiz() {
     };
   }, []);
 
+  // En móvil, cada pregunta empieza arriba aunque se hubiera bajado para contestar la anterior.
+  const inicioRef = useRef<HTMLDivElement>(null);
+  const primeraVez = useRef(true);
+  useEffect(() => {
+    if (primeraVez.current) {
+      primeraVez.current = false;
+      return;
+    }
+    if (window.matchMedia("(max-width: 639.98px)").matches) {
+      inicioRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }, [stepIndex]);
+
   const isComplete = stepIndex >= STEPS.length;
 
   const recomendaciones = useMemo(() => {
@@ -138,12 +151,12 @@ export function EncontrarBicicletaQuiz() {
 
   if (isComplete) {
     return (
-      <div>
-        <h2 className="text-xl font-bold text-ink">Tus recomendaciones</h2>
+      <div ref={inicioRef} className="scroll-mt-20">
+        <h2 className="text-2xl font-extrabold text-ink sm:text-xl sm:font-bold">Tus recomendaciones</h2>
         <p className="mt-2 text-sm text-mut">
           Según tus respuestas, estas son las {recomendaciones.length} bicis de nuestro catálogo que mejor encajan.
         </p>
-        <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
           {recomendaciones.map((bike) => (
             <BikeDealCard key={bike.id} bike={bike} showBuyCta />
           ))}
@@ -151,7 +164,7 @@ export function EncontrarBicicletaQuiz() {
         <button
           type="button"
           onClick={reiniciar}
-          className="mt-8 rounded-full border border-line px-6 py-3 text-sm font-semibold text-ink hover:border-ink"
+          className="mt-6 rounded-full border border-line px-6 py-3.5 text-sm max-sm:w-full sm:mt-8 sm:py-3 font-semibold text-ink hover:border-ink"
         >
           Volver a empezar
         </button>
@@ -162,7 +175,7 @@ export function EncontrarBicicletaQuiz() {
   const step = STEPS[stepIndex];
 
   return (
-    <div className="max-w-xl">
+    <div ref={inicioRef} className="max-w-xl scroll-mt-20">
       <div className="flex items-center gap-2">
         {STEPS.map((s, i) => (
           <span
@@ -175,9 +188,9 @@ export function EncontrarBicicletaQuiz() {
         Pregunta {stepIndex + 1} de {STEPS.length}
       </p>
 
-      <h2 className="mt-3 text-2xl font-bold text-ink">{step.pregunta}</h2>
+      <h2 className="mt-2 text-2xl font-bold text-ink max-sm:leading-snug sm:mt-3">{step.pregunta}</h2>
 
-      <div className="mt-6 flex flex-col gap-3">
+      <div key={step.id} className="mt-4 flex animate-ebg-in flex-col gap-2.5 sm:mt-6 sm:animate-none sm:gap-3">
         {step.opciones.map((opcion) => {
           const selected = selectedValue === opcion.value;
           return (
@@ -202,7 +215,7 @@ export function EncontrarBicicletaQuiz() {
       </div>
 
       {stepIndex > 0 && (
-        <button type="button" onClick={volverAtras} className="mt-6 text-sm font-medium text-mut hover:text-ink">
+        <button type="button" onClick={volverAtras} className="mt-4 text-sm font-medium max-sm:min-h-11 sm:mt-6 text-mut hover:text-ink">
           ← Pregunta anterior
         </button>
       )}

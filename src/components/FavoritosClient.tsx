@@ -13,7 +13,7 @@ export function FavoritosClient() {
 
   if (bikes.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-line p-12 text-center">
+      <div className="rounded-2xl border border-dashed border-line p-8 text-center sm:p-12">
         <p className="text-sm text-mut">
           Todavía no has guardado ninguna bici. Pulsa el corazón en cualquier bici del catálogo para añadirla aquí.
         </p>
@@ -28,7 +28,7 @@ export function FavoritosClient() {
   }
 
   return (
-    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
       {bikes.map((bike) => (
         <BikeDealCard key={bike.id} bike={bike} />
       ))}

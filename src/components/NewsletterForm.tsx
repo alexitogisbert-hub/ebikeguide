@@ -24,15 +24,18 @@ export function NewsletterForm() {
     >
       <input
         type="email"
+        inputMode="email"
+        autoComplete="email"
+        aria-label="Tu correo electrónico"
         required
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         placeholder="tu@email.com"
-        className="w-full flex-1 rounded-full border border-line bg-white px-4 py-2.5 text-sm outline-none focus-visible:border-acc"
+        className="w-full flex-1 rounded-full border border-line bg-white px-4 py-3 text-sm sm:py-2.5 outline-none focus-visible:border-acc"
       />
       <button
         type="submit"
-        className="shrink-0 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white hover:bg-acc-d"
+        className="shrink-0 rounded-full bg-ink px-5 py-3.5 sm:py-2.5 text-sm font-semibold text-white hover:bg-acc-d"
       >
         Suscribirme
       </button>

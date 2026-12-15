@@ -34,9 +34,9 @@ export default function OfertasPage() {
               : "Todavía no tenemos descuentos verificados que mostrar — los precios de cada ficha son orientativos, investigados por búsqueda web."
           }
         />
-        <div className="mx-auto max-w-[1280px] px-5 pb-16 sm:px-8">
+        <div className="mx-auto max-w-[1280px] px-5 pb-10 sm:px-8 sm:pb-16">
           {bikesConDescuento.length > 0 ? (
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
               {bikesConDescuento.map((bike) => (
                 <BikeDealCard key={bike.id} bike={bike} showBuyCta />
               ))}

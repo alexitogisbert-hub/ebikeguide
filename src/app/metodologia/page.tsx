@@ -32,7 +32,7 @@ export default function MetodologiaPage() {
           intro="Los pesos varían según la categoría de la bici — lo que importa en una plegable no es lo mismo que en una de montaña."
         />
 
-        <section className="mx-auto max-w-[1280px] px-5 pb-12 sm:px-8">
+        <section className="mx-auto max-w-[1280px] px-5 pb-9 sm:px-8 sm:pb-12">
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {Object.entries(pesosPorTipo).map(([tipo, pesos]) => {
               const cat = CATEGORIA_LABELS[tipo];
@@ -78,7 +78,7 @@ export default function MetodologiaPage() {
           </p>
         </section>
 
-        <section className="mx-auto max-w-[1280px] px-5 pb-12 sm:px-8">
+        <section className="mx-auto max-w-[1280px] px-5 pb-9 sm:px-8 sm:pb-12">
           <div className="rounded-2xl border border-line p-6">
             <h2 className="text-lg font-bold text-ink">De dónde sale la evidencia</h2>
             <p className="mt-2 text-sm text-mut">
@@ -95,7 +95,7 @@ export default function MetodologiaPage() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1280px] px-5 pb-16 sm:px-8">
+        <section className="mx-auto max-w-[1280px] px-5 pb-10 sm:px-8 sm:pb-16">
           <h2 className="text-lg font-bold text-ink">Por qué puedes fiarte</h2>
           <ul className="mt-4 flex flex-col gap-2.5">
             {EBG_DATA.trustItems.map((item) => (

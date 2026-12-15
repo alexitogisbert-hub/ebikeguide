@@ -16,7 +16,7 @@ export default function CalculadorasPage() {
       <Header />
       <main>
         <PageHeader eyebrow="Calculadoras" title="Calculadoras" intro="Herramientas rápidas para decidir con datos." />
-        <div className="mx-auto max-w-[1280px] px-5 pb-16 sm:px-8">
+        <div className="mx-auto max-w-[1280px] px-5 pb-10 sm:px-8 sm:pb-16">
           <Link
             href="/calculadoras/autonomia/"
             className="block max-w-sm rounded-2xl border border-line p-6 transition-shadow hover:shadow-lg"

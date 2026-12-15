@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Manrope } from "next/font/google";
 import { FavoritesProvider } from "@/lib/favorites-context";
 import { CookieConsentBanner } from "@/components/CookieConsentBanner";
+import { TabBar } from "@/components/TabBar";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { EBG_DATA } from "@/data/ebg-data";
 import "./globals.css";
@@ -34,11 +35,20 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+  // Deja que la barra inferior llegue hasta el borde en iPhone (usa safe-area-inset).
+  viewportFit: "cover",
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${manrope.variable}`}>
+    <html lang="es" data-scroll-behavior="smooth" className={`${manrope.variable}`}>
       <body className="bg-white text-ink font-sans antialiased">
-        <FavoritesProvider>{children}</FavoritesProvider>
+        <FavoritesProvider>
+          {children}
+          <TabBar />
+        </FavoritesProvider>
         <CookieConsentBanner />
         <GoogleAnalytics />
       </body>

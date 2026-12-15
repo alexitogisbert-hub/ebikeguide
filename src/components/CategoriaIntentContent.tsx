@@ -6,7 +6,7 @@ export function CategoriaIntentContent({ categoriaId }: { categoriaId: string })
   if (!bloques || bloques.length === 0) return null;
 
   return (
-    <section className="mx-auto max-w-[1280px] px-5 pb-16 sm:px-8">
+    <section className="mx-auto max-w-[1280px] px-5 pb-10 sm:px-8 sm:pb-16">
       <div className="flex flex-col gap-8">
         {bloques.map((bloque) => (
           <div key={bloque.heading}>

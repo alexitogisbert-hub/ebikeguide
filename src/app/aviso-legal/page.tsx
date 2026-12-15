@@ -17,7 +17,7 @@ export default function AvisoLegalPage() {
       <Header />
       <main>
         <PageHeader eyebrow="Legal" title="Aviso legal" />
-        <article className="mx-auto max-w-[760px] px-5 pb-16 sm:px-8">
+        <article className="mx-auto max-w-[760px] px-5 pb-10 sm:px-8 sm:pb-16">
           <div className="mb-8 rounded-2xl border border-line bg-surf p-5 text-sm text-mut">
             {EBG_DATA.meta.nombre} es, por ahora, un proyecto demo en construcción: los datos del catálogo son de
             muestra (marcados como <code className="rounded bg-white px-1.5 py-0.5">meta.demo: true</code>) y la

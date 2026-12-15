@@ -35,11 +35,12 @@ export function RangoMapaCanvas({
         center: SPAIN_CENTER,
         zoom: SPAIN_ZOOM,
         scrollWheelZoom: false,
+        // En el móvil un dedo baja la página y dos mueven el mapa: si no, el mapa "atrapa" el scroll.
+        dragging: !L.Browser.mobile,
       });
 
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-        attribution: '&copy; OpenStreetMap &copy; CARTO',
-        subdomains: "abcd",
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
         maxZoom: 19,
       }).addTo(map);
 

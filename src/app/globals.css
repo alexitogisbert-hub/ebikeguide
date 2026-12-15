@@ -126,3 +126,142 @@
     cursor: pointer;
   }
 }
+
+/* ------------------------------------------------------------------
+   Móvil. Todo lo de aquí abajo vive en media queries (o en componentes
+   que solo se muestran en móvil): la versión de ordenador no cambia.
+   ------------------------------------------------------------------ */
+
+:root {
+  /* Altura de la barra inferior (TabBar), sin contar la zona segura del iPhone. */
+  --tabbar: 60px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+a,
+button,
+summary,
+select {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Panel que sube desde abajo (BottomSheet) */
+.hoja {
+  transform: translateY(100%);
+  transition:
+    transform 0.28s cubic-bezier(0.32, 0.72, 0, 1),
+    overlay 0.28s allow-discrete,
+    display 0.28s allow-discrete;
+}
+
+.hoja[open] {
+  transform: none;
+}
+
+.hoja::backdrop {
+  background: rgba(11, 17, 16, 0);
+  transition:
+    background 0.28s,
+    overlay 0.28s allow-discrete,
+    display 0.28s allow-discrete;
+}
+
+.hoja[open]::backdrop {
+  background: rgba(11, 17, 16, 0.5);
+}
+
+@starting-style {
+  .hoja[open] {
+    transform: translateY(100%);
+  }
+
+  .hoja[open]::backdrop {
+    background: rgba(11, 17, 16, 0);
+  }
+}
+
+@media (max-width: 639.98px) {
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  /* iOS hace zoom solo al tocar un campo con letra de menos de 16px. */
+  input:not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  input[type="range"] {
+    height: 36px;
+  }
+
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    width: 28px;
+    height: 28px;
+    margin-top: -11px;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 26px;
+    height: 26px;
+  }
+
+  /* Carrusel que se desliza con el dedo, de borde a borde. En ordenador el mismo
+     elemento conserva su rejilla. --rail-w: ancho de cada tarjeta. */
+  .rail {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    margin-inline: -20px;
+    padding-inline: 20px;
+    scroll-padding-inline: 20px;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rail > * {
+    flex: 0 0 var(--rail-w, 76%);
+    scroll-snap-align: start;
+  }
+
+  main a:active,
+  main button:active,
+  .tactil:active {
+    opacity: 0.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

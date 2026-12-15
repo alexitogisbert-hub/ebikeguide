@@ -4,7 +4,19 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { EBG_DATA } from "@/data/ebg-data";
 import { useFavorites } from "@/lib/favorites-context";
-import { CloseIcon, HeartIcon, MenuIcon, SearchIcon } from "./icons";
+import { BottomSheet } from "./BottomSheet";
+import { ChevronRightIcon, CloseIcon, HeartIcon, MenuIcon, SearchIcon } from "./icons";
+
+/** Menú móvil: lo que no está ya en la barra inferior (TabBar). */
+const MENU_LINKS = [
+  { label: "Ofertas", href: "/ofertas/" },
+  { label: "Las mejores por categoría", href: "/mejores-bicicletas-electricas/" },
+  { label: "Guías y consejos", href: "/guias/" },
+  { label: "Calculadora de autonomía", href: "/calculadoras/autonomia/" },
+  { label: "Accesorios", href: "/accesorios/" },
+  { label: "Cómo puntuamos", href: "/metodologia/" },
+  { label: "Sobre nosotros", href: "/sobre-nosotros/" },
+];
 
 export function Header() {
   const { favoritos } = useFavorites();
@@ -36,8 +48,8 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-[60] border-b border-line bg-white/88 backdrop-blur-md">
-      <div className="mx-auto flex h-[68px] max-w-[1280px] items-center gap-8 px-5 sm:px-8">
-        <Link href="/" className="whitespace-nowrap text-xl font-extrabold tracking-[-0.03em] text-ink">
+      <div className="mx-auto flex h-14 max-w-[1280px] items-center gap-8 px-5 sm:h-[68px] sm:px-8">
+        <Link href="/" className="flex h-11 items-center whitespace-nowrap text-xl font-extrabold tracking-[-0.03em] text-ink">
           eBike<span className="text-acc-d">Guide</span>
         </Link>
 
@@ -61,18 +73,18 @@ export function Header() {
         <div className="flex items-center gap-1.5">
           <button
             type="button"
-            aria-label="Buscar"
+            aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"}
             aria-expanded={searchOpen}
             onClick={() => setSearchOpen((v) => !v)}
-            className="flex size-10 items-center justify-center rounded-full text-ink hover:bg-surf"
+            className="flex size-11 sm:size-10 items-center justify-center rounded-full text-ink hover:bg-surf"
           >
-            <SearchIcon />
+            {searchOpen ? <CloseIcon className="size-5" /> : <SearchIcon />}
           </button>
 
           <Link
             href="/favoritos/"
             aria-label="Favoritos"
-            className="relative flex size-10 items-center justify-center rounded-full text-ink hover:bg-surf"
+            className="relative hidden size-10 items-center justify-center rounded-full text-ink hover:bg-surf lg:flex"
           >
             <HeartIcon />
             {favoritos.length > 0 && (
@@ -93,10 +105,13 @@ export function Header() {
             type="button"
             aria-label="Abrir menú"
             aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((v) => !v)}
-            className="flex size-10 items-center justify-center rounded-full text-ink hover:bg-surf lg:hidden"
+            onClick={() => {
+              setSearchOpen(false);
+              setMenuOpen(true);
+            }}
+            className="-mr-2.5 flex size-11 items-center justify-center rounded-full text-ink hover:bg-surf lg:hidden"
           >
-            {menuOpen ? <CloseIcon /> : <MenuIcon />}
+            <MenuIcon />
           </button>
         </div>
       </div>
@@ -107,6 +122,8 @@ export function Header() {
             <input
               autoFocus
               type="search"
+              enterKeyHint="search"
+              aria-label="Buscar bicis, marcas o guías"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Busca una bici, una marca o una guía…"
@@ -140,36 +157,24 @@ export function Header() {
         </div>
       )}
 
-      {menuOpen && (
-        <div className="border-t border-line bg-white lg:hidden">
-          <nav aria-label="Navegación móvil" className="mx-auto flex max-w-[1280px] flex-col gap-1 px-5 py-4 sm:px-8">
-            {EBG_DATA.navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMenuOpen(false)}
-                className="rounded-xl px-3 py-2.5 text-[15px] font-medium text-ink hover:bg-surf"
-              >
-                {link.label}
-              </Link>
+      <BottomSheet open={menuOpen} onClose={() => setMenuOpen(false)} title="Menú">
+        <nav aria-label="Navegación móvil">
+          <ul className="divide-y divide-line">
+            {MENU_LINKS.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="tactil flex min-h-[52px] items-center justify-between text-base font-semibold text-ink"
+                >
+                  {link.label}
+                  <ChevronRightIcon className="size-4 text-mut" />
+                </Link>
+              </li>
             ))}
-            <Link
-              href="/sobre-nosotros/"
-              onClick={() => setMenuOpen(false)}
-              className="rounded-xl px-3 py-2.5 text-[15px] font-medium text-ink hover:bg-surf"
-            >
-              Sobre nosotros
-            </Link>
-            <Link
-              href="/encontrar-bicicleta/"
-              onClick={() => setMenuOpen(false)}
-              className="mt-2 rounded-full bg-ink px-5 py-3 text-center text-sm font-semibold text-white hover:bg-acc-d"
-            >
-              Encontrar mi e-bike
-            </Link>
-          </nav>
-        </div>
-      )}
+          </ul>
+        </nav>
+      </BottomSheet>
     </header>
   );
 }

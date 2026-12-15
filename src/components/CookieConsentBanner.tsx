@@ -39,30 +39,32 @@ export function CookieConsentBanner() {
     <div
       role="region"
       aria-label="Aviso de cookies"
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-white/95 backdrop-blur-md"
+      className="fixed z-50 border-line bg-white max-sm:inset-x-3 max-sm:bottom-[calc(var(--tabbar)+var(--safe-b)+12px)] max-sm:rounded-3xl max-sm:border max-sm:shadow-[0_8px_30px_rgba(11,17,16,0.18)] sm:inset-x-0 sm:bottom-0 sm:border-t sm:bg-white/95 sm:backdrop-blur-md sm:max-lg:bottom-[calc(var(--tabbar)+var(--safe-b))]"
     >
-      <div className="mx-auto flex max-w-[1280px] flex-col items-center gap-3 px-5 py-4 sm:flex-row sm:justify-between sm:px-8">
+      <div className="mx-auto flex max-w-[1280px] flex-col gap-3 p-4 sm:flex-row sm:items-center sm:px-8 sm:justify-between">
         <p className="text-sm text-mut">
-          Usamos Google Analytics para saber cuánta gente visita la web, solo si lo aceptas. Tus favoritos se
-          guardan en este navegador sin necesidad de cookies. Al seguir un enlace hacia una tienda, esa tienda puede
-          usar sus propias cookies.{" "}
+          Usamos Google Analytics para saber cuánta gente visita la web, solo si lo aceptas.{" "}
+          <span className="max-sm:hidden">
+            Tus favoritos se guardan en este navegador sin necesidad de cookies. Al seguir un enlace hacia una tienda,
+            esa tienda puede usar sus propias cookies.{" "}
+          </span>
           <Link href="/cookies/" className="underline hover:text-ink">
             Más información sobre cookies
           </Link>
           .
         </p>
-        <div className="flex shrink-0 gap-2">
+        <div className="grid shrink-0 grid-cols-2 gap-2 sm:flex">
           <button
             type="button"
             onClick={() => choose("denied")}
-            className="rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-ink hover:border-ink"
+            className="rounded-full border border-line px-5 py-3 sm:py-2.5 text-sm font-semibold text-ink hover:border-ink"
           >
             Rechazar
           </button>
           <button
             type="button"
             onClick={() => choose("granted")}
-            className="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white hover:bg-acc-d"
+            className="rounded-full bg-ink px-5 py-3 sm:py-2.5 text-sm font-semibold text-white hover:bg-acc-d"
           >
             Aceptar
           </button>
