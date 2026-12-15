@@ -23,8 +23,8 @@ export default function PrivacidadPage() {
               <h2 className="text-lg font-bold">Resumen corto</h2>
               <p className="mt-2 text-mut">
                 No tienes que crear una cuenta para usar {EBG_DATA.meta.nombre}. Tus favoritos se guardan solo en tu
-                propio navegador, no en un servidor nuestro, y no usamos cookies de analítica ni de publicidad de
-                terceros en esta demo.
+                propio navegador, no en un servidor nuestro. Usamos Google Analytics para medir las visitas solo si lo
+                aceptas en el aviso de cookies; si lo rechazas, no se carga. No usamos cookies de publicidad.
               </p>
             </section>
 
@@ -39,6 +39,15 @@ export default function PrivacidadPage() {
                 <li>
                   <span className="font-medium text-ink">Preferencia de cookies</span> — si cierras el aviso de
                   cookies, guardamos esa elección igualmente en tu navegador para no volver a mostrártelo.
+                </li>
+                <li>
+                  <span className="font-medium text-ink">Analítica</span> — solo si pulsas «Aceptar», Google Analytics
+                  instala sus cookies y recoge datos de uso, como las páginas que visitas o si pulsas un botón de
+                  compra. Esos datos los trata Google. Tienes el detalle en la{" "}
+                  <Link href="/cookies/" className="underline hover:text-acc-d">
+                    política de cookies
+                  </Link>
+                  .
                 </li>
               </ul>
             </section>
@@ -60,8 +69,10 @@ export default function PrivacidadPage() {
               <p className="mt-2 text-mut">
                 Como no recogemos datos personales identificables en nuestros propios servidores, no hay un perfil
                 tuyo que solicitar, rectificar o eliminar: basta con borrar los datos del sitio desde los ajustes de
-                tu navegador para eliminar tus favoritos y preferencias guardadas. Si en el futuro añadimos registro
-                de usuarios o analítica, actualizaremos esta página antes de activarlo.
+                tu navegador para eliminar tus favoritos y preferencias guardadas. Si aceptaste la analítica y quieres
+                retirar el permiso, al borrar esos datos se eliminan también las cookies de Google Analytics y el
+                aviso te volverá a preguntar. Si en el futuro añadimos registro de usuarios, actualizaremos esta
+                página antes de activarlo.
               </p>
             </section>
 
