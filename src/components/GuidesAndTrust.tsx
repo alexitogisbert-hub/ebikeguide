@@ -3,10 +3,9 @@ import Link from "next/link";
 import { EBG_DATA } from "@/data/ebg-data";
 import { ImagePlaceholder } from "./ImagePlaceholder";
 import { SinCortar } from "@/components/SinCortar";
-import { NewsletterForm } from "./NewsletterForm";
 import { ArrowRightIcon } from "./icons";
 
-export function GuidesNewsletterTrust() {
+export function GuidesAndTrust() {
   const featured = EBG_DATA.guias.find((g) => g.destacada) ?? EBG_DATA.guias[0];
   const rest = EBG_DATA.guias.filter((g) => g.id !== featured.id).slice(0, 3);
 
@@ -75,14 +74,6 @@ export function GuidesNewsletterTrust() {
         </div>
 
         <div className="flex flex-col gap-6">
-          <div className="rounded-3xl bg-surf p-6 sm:p-8">
-            <h3 className="text-lg font-bold text-ink">Únete a la comunidad</h3>
-            <p className="mt-2 text-sm text-mut">
-              Recibe una guía nueva al mes y avisos cuando bajen de precio las bicis de tu lista.
-            </p>
-            <NewsletterForm />
-          </div>
-
           <div className="rounded-3xl border border-line p-6 sm:p-8">
             <h3 className="text-lg font-bold text-ink">Por qué puedes fiarte</h3>
             <p className="mt-2 text-sm text-mut">

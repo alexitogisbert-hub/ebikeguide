@@ -5,7 +5,7 @@ import { Toolbar } from "@/components/Toolbar";
 import { Categories } from "@/components/Categories";
 import { QuizAndAutonomy } from "@/components/QuizAndAutonomy";
 import { FeaturedDeals } from "@/components/FeaturedDeals";
-import { GuidesNewsletterTrust } from "@/components/GuidesNewsletterTrust";
+import { GuidesAndTrust } from "@/components/GuidesAndTrust";
 import { FaqSection } from "@/components/FaqSection";
 import { Footer } from "@/components/Footer";
 import { FAQ_GENERAL } from "@/lib/seoContent";
@@ -28,7 +28,7 @@ export default function Home() {
         <Categories />
         <QuizAndAutonomy />
         <FeaturedDeals />
-        <GuidesNewsletterTrust />
+        <GuidesAndTrust />
         <FaqSection items={FAQ_GENERAL} />
       </main>
       <Footer />

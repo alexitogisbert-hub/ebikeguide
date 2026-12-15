@@ -40,10 +40,6 @@ export default function PrivacidadPage() {
                   <span className="font-medium text-ink">Preferencia de cookies</span> — si cierras el aviso de
                   cookies, guardamos esa elección igualmente en tu navegador para no volver a mostrártelo.
                 </li>
-                <li>
-                  <span className="font-medium text-ink">Formulario de newsletter</span> — en esta demo, el
-                  formulario de suscripción del Home no envía tu email a ningún servidor: es una simulación visual.
-                </li>
               </ul>
             </section>
 
