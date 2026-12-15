@@ -7,10 +7,6 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   // Hay un layout raíz por idioma, así que la página 404 general va aparte (app/global-not-found.tsx).
   experimental: { globalNotFound: true },
-  async redirects() {
-    // La portada en inglés es "/"; /en/ no existe como página propia.
-    return [{ source: "/en", destination: "/", permanent: true }];
-  },
   images: {
     // bike.imagen is empty today (BikeImage falls back to a placeholder), but
     // the agreed next step is stock photos from Unsplash/Pexels — next/image

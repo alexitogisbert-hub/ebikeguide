@@ -29,7 +29,7 @@ export function pageMetadata({
     twitter: { card: "summary_large_image", title, description, images },
     alternates: {
       canonical: localHref(lang, path),
-      languages: { en: localHref("en", path), es: localHref("es", path), "x-default": localHref("en", path) },
+      languages: { en: localHref("en", path), es: localHref("es", path), "x-default": localHref("es", path) },
     },
   };
 }

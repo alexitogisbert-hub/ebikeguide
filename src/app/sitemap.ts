@@ -27,8 +27,8 @@ function porIdioma(entries: MetadataRoute.Sitemap): MetadataRoute.Sitemap {
     const path = entry.url.slice(BASE_URL.length) || "/";
     const languages = { en: BASE_URL + localHref("en", path), es: BASE_URL + localHref("es", path) };
     return [
-      { ...entry, url: languages.en, alternates: { languages } },
       { ...entry, url: languages.es, alternates: { languages } },
+      { ...entry, url: languages.en, alternates: { languages } },
     ];
   });
 }

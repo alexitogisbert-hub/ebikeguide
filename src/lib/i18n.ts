@@ -16,22 +16,16 @@ export type Lang = "es" | "en";
 export const LANG_STORAGE_KEY = "ebg:idioma";
 
 /**
- * Direcciones por idioma. El inglés es el idioma de entrada (portada en "/"); el resto de
- * páginas en español conservan las direcciones que Google ya tenía indexadas:
- *
- *            portada   resto
- *   inglés   /         /en/comparador/
- *   español  /es/      /comparador/
+ * Direcciones por idioma: el español va en la raíz, con las direcciones de siempre (las que
+ * Google tiene indexadas: no cambiarlas), y el inglés repite las mismas debajo de "/en".
  */
 export function localHref(lang: Lang, path: string): string {
-  if (path === "/") return lang === "en" ? "/" : "/es/";
   return lang === "en" ? `/en${path}` : path;
 }
 
 /** Ruta sin idioma ("/comparador/"), para enlazar la misma página en el otro idioma. */
 export function neutralPath(pathname: string): string {
-  if (pathname === "/es" || pathname === "/es/" || pathname === "/en" || pathname === "/en/") return "/";
-  return pathname.startsWith("/en/") ? pathname.slice(3) : pathname;
+  return pathname.replace(/^\/en(?=\/|$)/, "") || "/";
 }
 
 /** Textos cortos que devuelve el dominio (puntuación, comparador…), que no sabe de idiomas. */

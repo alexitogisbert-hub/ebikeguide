@@ -55,7 +55,7 @@ export function Header() {
           eBike<span className="text-acc-d">Guide</span>
         </Link>
 
-        <nav aria-label={t("Navegación principal", "Main navigation")} className="ml-1.5 hidden items-center gap-6 lg:flex">
+        <nav aria-label={t("Navegación principal", "Main navigation")} className="ml-1.5 hidden items-center gap-4 whitespace-nowrap lg:flex xl:gap-6">
           {data.navLinks.map((link) => (
             <Link
               key={link.href}
@@ -73,7 +73,7 @@ export function Header() {
         <div className="flex-1" />
 
         <div className="flex items-center gap-0.5 sm:gap-1.5">
-          <LanguageSwitch className="h-11 rounded-full px-2.5 hover:bg-surf hover:text-ink sm:h-10" />
+          <LanguageSwitch corto className="h-11 rounded-full px-2.5 hover:bg-surf hover:text-ink sm:h-10" />
           <button
             type="button"
             aria-label={searchOpen ? t("Cerrar búsqueda", "Close search") : t("Buscar", "Search")}
@@ -99,7 +99,7 @@ export function Header() {
 
           <Link
             href={l("/encontrar-bicicleta/")}
-            className="ml-1 hidden items-center rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white hover:bg-acc-d sm:flex"
+            className="ml-1 hidden items-center whitespace-nowrap rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white hover:bg-acc-d sm:flex lg:hidden xl:flex"
           >
             {t("Encontrar mi e-bike", "Find my e-bike")}
           </Link>
@@ -175,6 +175,9 @@ export function Header() {
                 </Link>
               </li>
             ))}
+            <li>
+              <LanguageSwitch className="min-h-[52px] w-full" />
+            </li>
           </ul>
         </nav>
       </BottomSheet>
