@@ -1,13 +1,16 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { EBG_DATA } from "@/data/ebg-data";
 import { ImagePlaceholder } from "./ImagePlaceholder";
 import { SinCortar } from "@/components/SinCortar";
 import { ArrowRightIcon } from "./icons";
+import { useI18n } from "@/lib/use-i18n";
 
 export function GuidesAndTrust() {
-  const featured = EBG_DATA.guias.find((g) => g.destacada) ?? EBG_DATA.guias[0];
-  const rest = EBG_DATA.guias.filter((g) => g.id !== featured.id).slice(0, 3);
+  const { data, t, l } = useI18n();
+  const featured = data.guias.find((g) => g.destacada) ?? data.guias[0];
+  const rest = data.guias.filter((g) => g.id !== featured.id).slice(0, 3);
 
   return (
     <section className="mx-auto max-w-[1280px] px-5 py-7 sm:px-8 sm:py-16">
@@ -15,18 +18,18 @@ export function GuidesAndTrust() {
         <div>
           <div className="flex items-center justify-between sm:items-end gap-4">
             <h2 className="text-[22px] leading-[1.333] font-extrabold tracking-[-0.02em] text-ink sm:text-[28px]">
-              Guías y consejos
+              {t("Guías y consejos", "Guides and tips")}
             </h2>
             <Link
-              href="/guias/"
+              href={l("/guias/")}
               className="-my-2 flex shrink-0 items-center gap-1 py-2 text-sm sm:my-0 sm:py-0 font-semibold text-acc-d hover:text-ink"
             >
-              Ver todas <ArrowRightIcon className="size-3.5" />
+              {t("Ver todas", "See all")} <ArrowRightIcon className="size-3.5" />
             </Link>
           </div>
 
           <Link
-            href={`/guias/${featured.slug}/`}
+            href={l(`/guias/${featured.slug}/`)}
             className="mt-4 block overflow-hidden sm:mt-6 rounded-2xl border border-line transition-shadow duration-200 hover:shadow-lg"
           >
             {featured.imagen ? (
@@ -42,7 +45,7 @@ export function GuidesAndTrust() {
               </p>
               <h3 className="mt-1.5 text-lg font-bold text-ink"><SinCortar>{featured.titulo}</SinCortar></h3>
               <p className="mt-2 text-sm text-mut">{featured.resumen}</p>
-              <p className="mt-3 text-xs font-medium text-mut">{featured.minutosLectura} min de lectura</p>
+              <p className="mt-3 text-xs font-medium text-mut">{featured.minutosLectura} {t("min de lectura", "min read")}</p>
             </div>
           </Link>
 
@@ -50,7 +53,7 @@ export function GuidesAndTrust() {
             {rest.map((guia) => (
               <li key={guia.id}>
                 <Link
-                  href={`/guias/${guia.slug}/`}
+                  href={l(`/guias/${guia.slug}/`)}
                   className="flex items-center gap-4 py-4 hover:bg-surf"
                 >
                   {guia.imagen ? (
@@ -65,7 +68,7 @@ export function GuidesAndTrust() {
                       {guia.categoria}
                     </p>
                     <h4 className="line-clamp-2 text-[15px] max-sm:leading-snug sm:line-clamp-1 sm:text-sm font-semibold text-ink"><SinCortar>{guia.titulo}</SinCortar></h4>
-                    <p className="mt-0.5 text-xs text-mut">{guia.minutosLectura} min de lectura</p>
+                    <p className="mt-0.5 text-xs text-mut">{guia.minutosLectura} {t("min de lectura", "min read")}</p>
                   </div>
                 </Link>
               </li>
@@ -75,12 +78,12 @@ export function GuidesAndTrust() {
 
         <div className="flex flex-col gap-6">
           <div className="rounded-3xl border border-line p-6 sm:p-8">
-            <h3 className="text-lg font-bold text-ink">Por qué puedes fiarte</h3>
+            <h3 className="text-lg font-bold text-ink">{t("Por qué puedes fiarte", "Why you can trust us")}</h3>
             <p className="mt-2 text-sm text-mut">
-              Ganamos comisión de las tiendas, nunca de las marcas. La puntuación no se compra.
+              {t("Ganamos comisión de las tiendas, nunca de las marcas. La puntuación no se compra.", "We earn commission from shops, never from brands. Scores cannot be bought.")}
             </p>
             <ul className="mt-4 flex flex-col gap-2.5">
-              {EBG_DATA.trustItems.map((item) => (
+              {data.trustItems.map((item) => (
                 <li key={item} className="flex items-start gap-2 text-sm text-ink">
                   <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-acc-s text-[10px] font-bold text-acc-d">
                     ✓
@@ -90,10 +93,10 @@ export function GuidesAndTrust() {
               ))}
             </ul>
             <Link
-              href="/metodologia/"
+              href={l("/metodologia/")}
               className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-acc-d hover:text-ink"
             >
-              Leer nuestra metodología <ArrowRightIcon className="size-3.5" />
+              {t("Leer nuestra metodología", "Read our methodology")} <ArrowRightIcon className="size-3.5" />
             </Link>
           </div>
         </div>

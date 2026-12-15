@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { CloseIcon } from "./icons";
+import { useI18n } from "@/lib/use-i18n";
 
 /**
  * Panel deslizante desde abajo para móvil. Usa <dialog> nativo: el navegador se encarga
@@ -20,6 +21,7 @@ export function BottomSheet({
   children: ReactNode;
   footer?: ReactNode;
 }) {
+  const { t } = useI18n();
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -43,7 +45,7 @@ export function BottomSheet({
         <p className="text-lg font-extrabold tracking-[-0.02em]">{title}</p>
         <button
           type="button"
-          aria-label="Cerrar"
+          aria-label={t("Cerrar", "Close")}
           onClick={onClose}
           className="-mr-2 flex size-11 items-center justify-center rounded-full bg-surf text-ink"
         >

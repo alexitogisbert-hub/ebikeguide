@@ -1,8 +1,13 @@
+"use client";
+
 import { CATEGORY_INTENT_CONTENT } from "@/lib/seoContent";
+import { CATEGORY_INTENT_CONTENT_EN } from "@/lib/seoContent.en";
+import { useI18n } from "@/lib/use-i18n";
 
 /** Bloques de contenido con encabezados de intención de búsqueda, solo para categorías con datos que los respalden. */
 export function CategoriaIntentContent({ categoriaId }: { categoriaId: string }) {
-  const bloques = CATEGORY_INTENT_CONTENT[categoriaId];
+  const { lang } = useI18n();
+  const bloques = (lang === "en" ? CATEGORY_INTENT_CONTENT_EN : CATEGORY_INTENT_CONTENT)[categoriaId];
   if (!bloques || bloques.length === 0) return null;
 
   return (

@@ -2,26 +2,20 @@
 
 import Link from "next/link";
 import type { Bike } from "@/data/ebg-data";
-import { EBG_DATA } from "@/data/ebg-data";
 import { obtenerBadgePrincipal } from "@/domain/scoring";
 import { useFavorites } from "@/lib/favorites-context";
 import { AffiliateLink } from "./AffiliateLink";
 import { ofertaCtaLabel } from "@/lib/affiliate";
+import { i18n, type I18n } from "@/lib/i18n";
 import { BikeImage } from "./BikeImage";
 import { HeartIcon } from "./icons";
-
-const priceFormatter = new Intl.NumberFormat("es-ES", {
-  style: "currency",
-  currency: "EUR",
-  minimumFractionDigits: 0,
-  maximumFractionDigits: 2,
-});
+import { useI18n } from "@/lib/use-i18n";
 
 /** Datos clave en una línea, solo en móvil: allí se decide sin abrir la ficha. */
-function datosClave(bike: Bike): string {
+function datosClave(bike: Bike, { t, num }: I18n): string {
   return [
-    bike.autonomiaMax !== null ? `Hasta ${bike.autonomiaMax} km` : null,
-    bike.pesoKg !== null ? `${bike.pesoKg.toLocaleString("es-ES")} kg` : null,
+    bike.autonomiaMax !== null ? `${t("Hasta", "Up to")} ${bike.autonomiaMax} km` : null,
+    bike.pesoKg !== null ? `${num(bike.pesoKg)} kg` : null,
   ]
     .filter(Boolean)
     .join(" · ");
@@ -46,6 +40,7 @@ export function BikeDealCard({
   showBuyCta?: boolean;
   movil?: "fila" | "tarjeta";
 }) {
+  const { lang, data, t, l, label, precio } = useI18n();
   const { isFavorito, toggleFavorito } = useFavorites();
   const favorited = isFavorito(bike.id);
   const discountPct = bike.precioAnterior
@@ -54,10 +49,10 @@ export function BikeDealCard({
   const badge = obtenerBadgePrincipal(bike);
   const ofertaPrincipal = bike.ofertas[0];
   const merchantPrincipal = ofertaPrincipal
-    ? (EBG_DATA.merchants.find((m) => m.id === ofertaPrincipal.merchantId)?.nombre ?? ofertaPrincipal.merchantId)
+    ? (data.merchants.find((m) => m.id === ofertaPrincipal.merchantId)?.nombre ?? ofertaPrincipal.merchantId)
     : "";
   const fila = movil === "fila";
-  const href = `/bicicletas-electricas/${bike.slug}/`;
+  const href = l(`/bicicletas-electricas/${bike.slug}/`);
 
   return (
     <div
@@ -85,7 +80,7 @@ export function BikeDealCard({
       </div>
       <button
         type="button"
-        aria-label={favorited ? "Quitar de favoritos" : "Añadir a favoritos"}
+        aria-label={favorited ? t("Quitar de favoritos", "Remove from favourites") : t("Añadir a favoritos", "Add to favourites")}
         aria-pressed={favorited}
         onClick={() => toggleFavorito(bike.id)}
         className={`absolute z-10 flex size-11 items-center justify-center rounded-full hover:bg-white sm:right-3 sm:top-3 sm:size-8 sm:bg-white/90 sm:text-ink ${
@@ -109,33 +104,33 @@ export function BikeDealCard({
 
           <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-sm sm:mt-2">
             <span className="inline-flex items-center rounded-full bg-ink px-2 py-0.5 text-xs font-bold text-white sm:hidden">
-              <span className="sr-only">Puntuación </span>
+              <span className="sr-only">{t("Puntuación", "Score")} </span>
               {bike.puntuacion.toFixed(1)}
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-acc-s px-2 py-0.5 text-xs font-bold text-acc-d">
               <span aria-hidden="true">{badge.emoji}</span>
-              {badge.etiqueta}
+              {label(badge.etiqueta)}
             </span>
             {discountPct !== null && (
               <span className="hidden items-center rounded-full bg-sale-s px-2 py-0.5 text-xs font-bold text-sale-d sm:inline-flex">
-                En oferta
+                {t("En oferta", "On sale")}
               </span>
             )}
-            {bike.esTriciclo && <span className="text-xs font-medium text-mut">Triciclo</span>}
+            {bike.esTriciclo && <span className="text-xs font-medium text-mut">{t("Triciclo", "Tricycle")}</span>}
             {bike.ofertas[0]?.disponibilidad === "pocas" && (
               <span className="inline-flex items-center rounded-full bg-sale-s px-2 py-0.5 text-xs font-bold text-sale-d">
-                Pocas unidades
+                {t("Pocas unidades", "Few left")}
               </span>
             )}
           </div>
 
-          <p className="mt-1.5 text-[13px] text-mut sm:hidden">{datosClave(bike)}</p>
+          <p className="mt-1.5 text-[13px] text-mut sm:hidden">{datosClave(bike, i18n(lang))}</p>
 
           <div className="mt-1 flex items-baseline gap-2 sm:mt-3">
-            <span className="text-xl font-extrabold text-ink sm:text-lg">{priceFormatter.format(bike.precio)}</span>
+            <span className="text-xl font-extrabold text-ink sm:text-lg">{precio(bike.precio)}</span>
             {bike.precioAnterior && (
               <span className="text-sm text-mut line-through">
-                {priceFormatter.format(bike.precioAnterior)}
+                {precio(bike.precioAnterior)}
               </span>
             )}
           </div>
@@ -152,7 +147,7 @@ export function BikeDealCard({
                 fila ? "max-sm:order-last max-sm:flex-1" : ""
               }`}
             >
-              {ofertaCtaLabel(ofertaPrincipal, { discountPct })}
+              {ofertaCtaLabel(ofertaPrincipal, { lang, discountPct })}
             </AffiliateLink>
             <Link
               href={href}
@@ -160,11 +155,11 @@ export function BikeDealCard({
             >
               {fila ? (
                 <>
-                  <span className="sm:hidden">Análisis</span>
-                  <span className="max-sm:hidden">Leer análisis</span>
+                  <span className="sm:hidden">{t("Análisis", "Review")}</span>
+                  <span className="max-sm:hidden">{t("Leer análisis", "Read review")}</span>
                 </>
               ) : (
-                "Leer análisis"
+                t("Leer análisis", "Read review")
               )}
             </Link>
           </div>
@@ -174,7 +169,7 @@ export function BikeDealCard({
               href={href}
               className="mt-4 flex items-center justify-center rounded-full border border-line py-3 text-sm font-semibold text-ink hover:border-ink sm:py-2.5"
             >
-              Ver análisis y precios
+              {t("Ver análisis y precios", "See review and prices")}
             </Link>
           </div>
         )}

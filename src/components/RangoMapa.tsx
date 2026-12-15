@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { SearchIcon } from "./icons";
+import { useI18n } from "@/lib/use-i18n";
 
 const RangoMapaCanvas = dynamic(() => import("./RangoMapaCanvas").then((m) => m.RangoMapaCanvas), {
   ssr: false,
@@ -12,6 +13,7 @@ const RangoMapaCanvas = dynamic(() => import("./RangoMapaCanvas").then((m) => m.
 type CityResult = { label: string; lat: number; lon: number };
 
 export function RangoMapa({ estimadoKm }: { estimadoKm: number }) {
+  const { t } = useI18n();
   const [query, setQuery] = useState("");
   const [suggestions, setSuggestions] = useState<CityResult[]>([]);
   const [selected, setSelected] = useState<CityResult | null>(null);
@@ -59,11 +61,11 @@ export function RangoMapa({ estimadoKm }: { estimadoKm: number }) {
         body: JSON.stringify({ lat: city.lat, lon: city.lon, rangeMeters: rangeKm * 1000 }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? "Error desconocido");
+      if (!res.ok) throw new Error(t(data.error ?? "Error desconocido", "We could not calculate the reach. Please try again later."));
       setGeojson(data.geojson);
       setShownRangeKm(Math.round(rangeKm));
     } catch (e) {
-      setError(e instanceof Error ? e.message : "No se pudo calcular el alcance.");
+      setError(e instanceof Error ? e.message : t("No se pudo calcular el alcance.", "We could not calculate the reach."));
       setGeojson(null);
     } finally {
       setLoading(false);
@@ -78,8 +80,8 @@ export function RangoMapa({ estimadoKm }: { estimadoKm: number }) {
     setError(null);
     setSuggestions([]);
     setGeojson(null);
-    setQuery("Buscando lugar…");
-    setSelected({ label: "Ubicación seleccionada", lat, lon });
+    setQuery(t("Buscando lugar…", "Finding place…"));
+    setSelected({ label: t("Ubicación seleccionada", "Selected location"), lat, lon });
 
     let label = `${lat.toFixed(3)}, ${lon.toFixed(3)}`;
     try {
@@ -98,10 +100,12 @@ export function RangoMapa({ estimadoKm }: { estimadoKm: number }) {
 
   return (
     <div className="animate-ebg-in flex h-full flex-col rounded-3xl border border-line bg-dark p-5 text-white sm:p-8">
-      <h2 className="text-xl font-extrabold tracking-[-0.02em] sm:text-2xl">Alcance real en el mapa</h2>
+      <h2 className="text-xl font-extrabold tracking-[-0.02em] sm:text-2xl">{t("Alcance real en el mapa", "Real reach on the map")}</h2>
       <p className="mt-2 text-sm text-white/60">
-        Elige una ciudad y verás la zona que podrías cubrir con los {estimadoKm} km estimados, siguiendo carreteras
-        reales — no un simple círculo.
+        {t(
+          `Elige una ciudad y verás la zona que podrías cubrir con los ${estimadoKm} km estimados, siguiendo carreteras reales — no un simple círculo.`,
+          `Choose a city to see the area you could cover with the estimated ${estimadoKm} km, following real roads rather than a simple circle.`,
+        )}
       </p>
 
       <div className="relative mt-5 flex flex-wrap items-center gap-2">
@@ -114,7 +118,7 @@ export function RangoMapa({ estimadoKm }: { estimadoKm: number }) {
               setQuery(e.target.value);
               setSelected(null);
             }}
-            placeholder="Busca una ciudad de España…"
+            placeholder={t("Busca una ciudad de España…", "Search for a city in Spain…")}
             className="w-full rounded-full border border-white/15 bg-white/5 py-3 pl-9 pr-3 sm:py-2.5 text-sm text-white outline-none placeholder:text-white/40 focus-visible:border-acc"
           />
           {suggestions.length > 0 && (
@@ -141,7 +145,7 @@ export function RangoMapa({ estimadoKm }: { estimadoKm: number }) {
             onClick={() => setRoundTrip(true)}
             className={`px-3 py-2.5 transition-colors ${roundTrip ? "bg-acc text-dark" : "text-white/60 hover:text-white"}`}
           >
-            Ida y vuelta
+            {t("Ida y vuelta", "Round trip")}
           </button>
           <button
             type="button"
@@ -149,7 +153,7 @@ export function RangoMapa({ estimadoKm }: { estimadoKm: number }) {
             onClick={() => setRoundTrip(false)}
             className={`px-3 py-2.5 transition-colors ${!roundTrip ? "bg-acc text-dark" : "text-white/60 hover:text-white"}`}
           >
-            Solo ida
+            {t("Solo ida", "One way")}
           </button>
         </div>
 
@@ -159,7 +163,7 @@ export function RangoMapa({ estimadoKm }: { estimadoKm: number }) {
           disabled={!selected || loading}
           className="rounded-full bg-acc px-4 py-2.5 text-xs max-sm:min-h-11 font-semibold text-dark transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
         >
-          {loading ? "Calculando…" : "Ver alcance"}
+          {loading ? t("Calculando…", "Calculating…") : t("Ver alcance", "See reach")}
         </button>
       </div>
 
@@ -167,8 +171,8 @@ export function RangoMapa({ estimadoKm }: { estimadoKm: number }) {
         <RangoMapaCanvas center={selected} geojson={geojson} onMapClick={handleMapClick} />
       </div>
       <p className="mt-2 text-xs text-white/40">
-        <span className="max-sm:hidden">O haz clic en cualquier punto del mapa para ver su alcance.</span>
-        <span className="sm:hidden">Toca cualquier punto para ver su alcance. Usa dos dedos para mover el mapa.</span>
+        <span className="max-sm:hidden">{t("O haz clic en cualquier punto del mapa para ver su alcance.", "Or click anywhere on the map to see its reach.")}</span>
+        <span className="sm:hidden">{t("Toca cualquier punto para ver su alcance. Usa dos dedos para mover el mapa.", "Tap anywhere to see its reach. Use two fingers to move the map.")}</span>
       </p>
 
       {error && (
@@ -180,15 +184,14 @@ export function RangoMapa({ estimadoKm }: { estimadoKm: number }) {
       {geojson && shownRangeKm !== null && selected && (
         <p className="mt-4 flex items-center gap-2 text-sm text-white/80">
           <span className="size-2.5 rounded-full bg-acc" aria-hidden="true" />
-          {estimadoKm} km estimados · {roundTrip ? "ida y vuelta" : "solo ida"} → {shownRangeKm} km desde{" "}
+          {estimadoKm} {t("km estimados", "km estimated")} ·{" "}
+          {roundTrip ? t("ida y vuelta", "round trip") : t("solo ida", "one way")} → {shownRangeKm} {t("km desde", "km from")}{" "}
           {selected.label.split(",")[0]}
         </p>
       )}
 
       <p className="mt-3 text-xs text-white/40">
-        En «ida y vuelta» la zona se calcula con la mitad de la autonomía (para poder regresar); en «solo ida», con
-        la autonomía completa. Estimada sobre la red de carreteras (isócrona vía openrouteservice); la autonomía
-        real varía según el modo, el terreno, el peso y el viento.
+        {t("En «ida y vuelta» la zona se calcula con la mitad de la autonomía (para poder regresar); en «solo ida», con la autonomía completa. Estimada sobre la red de carreteras (isócrona vía openrouteservice); la autonomía real varía según el modo, el terreno, el peso y el viento.", "“Round trip” uses half the range (so you can get back); “One way” uses the full range. Estimated over the road network (isochrone from openrouteservice); real range varies with the mode, terrain, weight and wind.")}
       </p>
     </div>
   );

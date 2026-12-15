@@ -2,19 +2,13 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { EBG_DATA } from "@/data/ebg-data";
 import { MAX_BIKES_COMPARADOR, type Comparativa } from "@/domain/comparator";
 import { ofertaCtaLabel } from "@/lib/affiliate";
 import { AffiliateLink } from "./AffiliateLink";
 import { BikeImage } from "./BikeImage";
 import { BottomSheet } from "./BottomSheet";
 import { CheckIcon, CloseIcon, PlusIcon } from "./icons";
-
-const priceFormatter = new Intl.NumberFormat("es-ES", {
-  style: "currency",
-  currency: "EUR",
-  maximumFractionDigits: 0,
-});
+import { useI18n } from "@/lib/use-i18n";
 
 /** Comparador para pantallas estrechas: cuatro huecos, selector en panel y tabla por bloques. */
 export function ComparadorMovil({
@@ -24,6 +18,7 @@ export function ComparadorMovil({
   comparativa: Comparativa;
   onToggle?: (id: string) => void;
 }) {
+  const { lang, data, t, l, label, precio0 } = useI18n();
   const [pickerOpen, setPickerOpen] = useState(false);
   const { bikes, filas } = comparativa;
   const ids = new Set(bikes.map((b) => b.id));
@@ -43,7 +38,7 @@ export function ComparadorMovil({
               <BikeImage bike={bike} sizes="90px" className="aspect-square w-full rounded-2xl" />
               <button
                 type="button"
-                aria-label={`Quitar ${bike.marca} ${bike.modelo}`}
+                aria-label={`${t("Quitar", "Remove")} ${bike.marca} ${bike.modelo}`}
                 onClick={() => onToggle?.(bike.id)}
                 className="absolute -right-2.5 -top-2.5 flex size-11 items-center justify-center"
               >
@@ -56,7 +51,7 @@ export function ComparadorMovil({
             <button
               key={`hueco-${i}`}
               type="button"
-              aria-label="Añadir una bici"
+              aria-label={t("Añadir una bici", "Add a bike")}
               onClick={() => setPickerOpen(true)}
               className="flex aspect-square w-full items-center justify-center rounded-2xl border-2 border-dashed border-line text-mut"
             >
@@ -72,7 +67,7 @@ export function ComparadorMovil({
           onClick={() => setPickerOpen(true)}
           className="mt-4 w-full rounded-full bg-ink py-4 text-base font-semibold text-white"
         >
-          {bikes.length === 0 ? "Elegir bicis" : "Añadir otra para comparar"}
+          {bikes.length === 0 ? t("Elegir bicis", "Choose bikes") : t("Añadir otra para comparar", "Add another to compare")}
         </button>
       )}
 
@@ -81,7 +76,7 @@ export function ComparadorMovil({
           <div style={{ width: anchoTabla }}>
             <div className="grid gap-3 px-5 pb-4" style={columnas}>
               {bikes.map((bike) => (
-                <Link key={bike.id} href={`/bicicletas-electricas/${bike.slug}/`} className="text-ink">
+                <Link key={bike.id} href={l(`/bicicletas-electricas/${bike.slug}/`)} className="text-ink">
                   <span className="block text-xs font-semibold uppercase tracking-wide text-mut">{bike.marca}</span>
                   <span className="block font-bold leading-snug">{bike.modelo}</span>
                 </Link>
@@ -91,7 +86,7 @@ export function ComparadorMovil({
             <dl>
               {filas.map((fila) => (
                 <div key={fila.campo} className="border-t border-line pb-3 pt-2.5">
-                  <dt className="sticky left-0 w-fit px-5 text-xs font-medium text-mut">{fila.label}</dt>
+                  <dt className="sticky left-0 w-fit px-5 text-xs font-medium text-mut">{label(fila.label)}</dt>
                   <dd className="mt-0.5 grid gap-3 px-5" style={columnas}>
                     {fila.valores.map((valor, i) => (
                       <span
@@ -99,10 +94,10 @@ export function ComparadorMovil({
                         className={`font-semibold text-ink ${fila.campo === "precio" ? "text-lg font-extrabold" : "text-[15px] leading-snug"}`}
                       >
                         {fila.campo === "precio"
-                          ? priceFormatter.format(Number(valor))
+                          ? precio0(Number(valor))
                           : fila.campo === "puntuacion"
                             ? `${Number(valor).toFixed(1)}/10`
-                            : valor}
+                            : label(String(valor))}
                       </span>
                     ))}
                   </dd>
@@ -113,8 +108,8 @@ export function ComparadorMovil({
             <div className="grid gap-3 border-t border-line px-5 pt-4" style={columnas}>
               {bikes.map((bike) => {
                 const oferta = bike.ofertas[0];
-                if (!oferta) return <span key={bike.id} className="text-sm text-mut">Sin oferta</span>;
-                const merchant = EBG_DATA.merchants.find((m) => m.id === oferta.merchantId);
+                if (!oferta) return <span key={bike.id} className="text-sm text-mut">{t("Sin oferta", "No offer")}</span>;
+                const merchant = data.merchants.find((m) => m.id === oferta.merchantId);
                 return (
                   <AffiliateLink
                     key={bike.id}
@@ -122,7 +117,7 @@ export function ComparadorMovil({
                     merchantName={merchant?.nombre ?? oferta.merchantId}
                     className="flex min-h-12 items-center justify-center rounded-full bg-acc px-3 text-center text-[13px] font-bold leading-tight text-dark"
                   >
-                    {oferta.affiliateUrl || oferta.urlProducto ? "Ver precio" : ofertaCtaLabel(oferta)}
+                    {oferta.affiliateUrl || oferta.urlProducto ? t("Ver precio", "See price") : ofertaCtaLabel(oferta, { lang })}
                   </AffiliateLink>
                 );
               })}
@@ -134,19 +129,19 @@ export function ComparadorMovil({
       <BottomSheet
         open={pickerOpen}
         onClose={() => setPickerOpen(false)}
-        title={`Elige bicis (${bikes.length}/${MAX_BIKES_COMPARADOR})`}
+        title={`${t("Elige bicis", "Choose bikes")} (${bikes.length}/${MAX_BIKES_COMPARADOR})`}
         footer={
           <button
             type="button"
             onClick={() => setPickerOpen(false)}
             className="w-full rounded-full bg-ink py-4 text-base font-semibold text-white"
           >
-            {bikes.length > 1 ? `Comparar ${bikes.length} bicis` : "Listo"}
+            {bikes.length > 1 ? t(`Comparar ${bikes.length} bicis`, `Compare ${bikes.length} bikes`) : t("Listo", "Done")}
           </button>
         }
       >
         <ul className="divide-y divide-line">
-          {EBG_DATA.bikes.map((bike) => {
+          {data.bikes.map((bike) => {
             const selected = ids.has(bike.id);
             return (
               <li key={bike.id}>
@@ -162,7 +157,7 @@ export function ComparadorMovil({
                     <span className="block truncate font-semibold text-ink">
                       {bike.marca} {bike.modelo}
                     </span>
-                    <span className="block text-sm text-mut">{priceFormatter.format(bike.precio)}</span>
+                    <span className="block text-sm text-mut">{precio0(bike.precio)}</span>
                   </span>
                   <span
                     className={`flex size-7 shrink-0 items-center justify-center rounded-full border-2 ${

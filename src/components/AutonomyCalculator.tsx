@@ -2,20 +2,21 @@
 
 import { useMemo } from "react";
 import { calcularAutonomia, type NivelAsistencia, type TipoTerreno } from "@/domain/autonomy";
+import { useI18n } from "@/lib/use-i18n";
 
 const BATTERY_OPTIONS = [300, 375, 500, 625, 750];
 
-const ASSIST_LEVELS: Array<{ id: NivelAsistencia; label: string }> = [
-  { id: "eco", label: "Eco" },
-  { id: "medio", label: "Medio" },
-  { id: "alto", label: "Alto" },
-  { id: "turbo", label: "Turbo" },
+const ASSIST_LEVELS: Array<{ id: NivelAsistencia; label: string; en: string }> = [
+  { id: "eco", label: "Eco", en: "Eco" },
+  { id: "medio", label: "Medio", en: "Medium" },
+  { id: "alto", label: "Alto", en: "High" },
+  { id: "turbo", label: "Turbo", en: "Turbo" },
 ];
 
-const TERRAIN_OPTIONS: Array<{ id: TipoTerreno; label: string }> = [
-  { id: "llano", label: "Llano" },
-  { id: "mixto", label: "Mixto" },
-  { id: "montanoso", label: "Montañoso" },
+const TERRAIN_OPTIONS: Array<{ id: TipoTerreno; label: string; en: string }> = [
+  { id: "llano", label: "Llano", en: "Flat" },
+  { id: "mixto", label: "Mixto", en: "Mixed" },
+  { id: "montanoso", label: "Montañoso", en: "Hilly" },
 ];
 
 export function AutonomyCalculator({
@@ -37,6 +38,7 @@ export function AutonomyCalculator({
   terrainId: TipoTerreno;
   setTerrainId: (id: TipoTerreno) => void;
 }) {
+  const { t } = useI18n();
   const { minKm: min, maxKm: max, estimadoKm: estimado } = useMemo(
     () => calcularAutonomia({ bateriaWh, pesoKg, asistencia: assistId, terreno: terrainId }),
     [bateriaWh, pesoKg, assistId, terrainId],
@@ -82,17 +84,17 @@ export function AutonomyCalculator({
   return (
     <div className="animate-ebg-in flex h-full flex-col rounded-3xl border border-line p-5 sm:p-10">
       <h2 className="text-2xl font-extrabold tracking-[-0.02em] text-ink sm:text-[28px]">
-        Calcula tu autonomía
+        {t("Calcula tu autonomía", "Calculate your range")}
       </h2>
       <p className="mt-2 text-sm text-mut">
-        Ajusta la batería, tu peso, el nivel de asistencia y el terreno.
+        {t("Ajusta la batería, tu peso, el nivel de asistencia y el terreno.", "Set the battery, your weight, the assistance level and the terrain.")}
       </p>
 
       <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:gap-5">
         <label className="block text-sm">
           <span className="font-medium text-ink">
-            <span className="max-sm:hidden">Capacidad de batería</span>
-            <span className="sm:hidden">Batería</span>
+            <span className="max-sm:hidden">{t("Capacidad de batería", "Battery capacity")}</span>
+            <span className="sm:hidden">{t("Batería", "Battery")}</span>
           </span>
           <select
             value={bateriaWh}
@@ -108,15 +110,15 @@ export function AutonomyCalculator({
         </label>
 
         <label className="block text-sm">
-          <span className="font-medium text-ink">Terreno</span>
+          <span className="font-medium text-ink">{t("Terreno", "Terrain")}</span>
           <select
             value={terrainId}
             onChange={(e) => setTerrainId(e.target.value as typeof terrainId)}
             className="mt-1.5 w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm outline-none focus-visible:border-acc"
           >
-            {TERRAIN_OPTIONS.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.label}
+            {TERRAIN_OPTIONS.map((op) => (
+              <option key={op.id} value={op.id}>
+                {t(op.label, op.en)}
               </option>
             ))}
           </select>
@@ -125,7 +127,7 @@ export function AutonomyCalculator({
 
       <label className="mt-5 block text-sm">
         <span className="flex justify-between font-medium text-ink">
-          <span>Peso del ciclista + carga</span>
+          <span>{t("Peso del ciclista + carga", "Rider weight + load")}</span>
           <span className="text-mut">{pesoKg} kg</span>
         </span>
         <input
@@ -139,7 +141,7 @@ export function AutonomyCalculator({
       </label>
 
       <div className="mt-5">
-        <span className="text-sm font-medium text-ink">Nivel de asistencia</span>
+        <span className="text-sm font-medium text-ink">{t("Nivel de asistencia", "Assistance level")}</span>
         <div className="mt-1.5 grid grid-cols-4 gap-2">
           {ASSIST_LEVELS.map((level) => (
             <button
@@ -153,7 +155,7 @@ export function AutonomyCalculator({
                   : "border-line text-mut hover:border-ink hover:text-ink"
               }`}
             >
-              {level.label}
+              {t(level.label, level.en)}
             </button>
           ))}
         </div>
@@ -162,9 +164,9 @@ export function AutonomyCalculator({
       <div className="mt-6 flex flex-col gap-3 border-t border-line pt-5 sm:mt-7 sm:gap-6 sm:pt-6 sm:flex-row sm:items-center">
         <div>
           <span className="text-5xl font-extrabold sm:text-4xl text-ink">{estimado}</span>
-          <span className="ml-1 text-sm font-semibold text-mut">km estimados</span>
+          <span className="ml-1 text-sm font-semibold text-mut">{t("km estimados", "km estimated")}</span>
           <p className="mt-1 text-sm text-mut">
-            Rango probable: {min}–{max} km
+            {t("Rango probable:", "Likely range:")} {min}–{max} km
           </p>
         </div>
 
@@ -172,7 +174,10 @@ export function AutonomyCalculator({
           viewBox={`0 0 ${curveWidth} ${curveHeight}`}
           className="w-full sm:ml-auto sm:max-w-[240px]"
           role="img"
-          aria-label={`Descarga estimada de la batería: de 100% a 0% en ${estimado} km, rango probable ${min}-${max} km`}
+          aria-label={t(
+            `Descarga estimada de la batería: de 100% a 0% en ${estimado} km, rango probable ${min}-${max} km`,
+            `Estimated battery drain: from 100% to 0% in ${estimado} km, likely range ${min}-${max} km`,
+          )}
         >
           <defs>
             <linearGradient id="autonomyFade" x1="0" y1="0" x2="0" y2="1">
@@ -208,7 +213,7 @@ export function AutonomyCalculator({
       </div>
 
       <p className="mt-4 text-xs text-mut">
-        Estimación simplificada: consumo base 8,5 Wh/km ajustado por peso, terreno y asistencia.
+        {t("Estimación simplificada: consumo base 8,5 Wh/km ajustado por peso, terreno y asistencia.", "Simplified estimate: base consumption of 8.5 Wh/km, adjusted for weight, terrain and assistance.")}
       </p>
     </div>
   );

@@ -1,9 +1,12 @@
+"use client";
+
 import Link from "next/link";
-import { EBG_DATA } from "@/data/ebg-data";
+import { useI18n } from "@/lib/use-i18n";
 
 export type BreadcrumbItem = { label: string; href?: string };
 
 export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
+  const { data, l } = useI18n();
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -11,7 +14,7 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
       "@type": "ListItem",
       position: i + 1,
       name: item.label,
-      ...(item.href ? { item: `${EBG_DATA.meta.dominio}${item.href}` } : {}),
+      ...(item.href ? { item: `${data.meta.dominio}${l(item.href)}` } : {}),
     })),
   };
 
@@ -26,7 +29,7 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
               <li key={item.label} className={`flex items-center gap-1.5 ${isLast ? "max-sm:min-w-0" : "max-sm:shrink-0"}`}>
                 {i > 0 && <span aria-hidden="true" className="text-line">/</span>}
                 {item.href && !isLast ? (
-                  <Link href={item.href} className="hover:text-ink max-sm:py-2">
+                  <Link href={l(item.href)} className="hover:text-ink max-sm:py-2">
                     {item.label}
                   </Link>
                 ) : (

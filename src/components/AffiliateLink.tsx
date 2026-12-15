@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import type { OfertaBike } from "@/data/ebg-data";
 import { trackEvent } from "@/lib/analytics";
+import { useI18n } from "@/lib/use-i18n";
 
 /**
  * Every outbound merchant link in the site should go through this component:
@@ -20,6 +21,7 @@ export function AffiliateLink({
   children: ReactNode;
   className?: string;
 }) {
+  const { t } = useI18n();
   function handleClick() {
     trackEvent("click_buy_button", {
       merchant: merchantName,
@@ -59,7 +61,7 @@ export function AffiliateLink({
   }
 
   return (
-    <span className={className} aria-disabled="true" title={`No tenemos una URL de producto en ${merchantName} todavía`}>
+    <span className={className} aria-disabled="true" title={t(`No tenemos una URL de producto en ${merchantName} todavía`, `We do not have a product link at ${merchantName} yet`)}>
       {children}
     </span>
   );

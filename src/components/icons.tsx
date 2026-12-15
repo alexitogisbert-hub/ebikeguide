@@ -143,3 +143,12 @@ export function CheckIcon({ className = "size-5" }: IconProps) {
     </svg>
   );
 }
+
+export function GlobeIcon({ className = "size-5" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.3 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.3-3.8-8.5s1.2-6.1 3.8-8.5z" stroke="currentColor" strokeWidth="1.8" />
+    </svg>
+  );
+}

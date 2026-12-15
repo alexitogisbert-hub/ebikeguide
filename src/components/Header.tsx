@@ -2,23 +2,25 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { EBG_DATA } from "@/data/ebg-data";
 import { useFavorites } from "@/lib/favorites-context";
+import { LanguageSwitch } from "./LanguageSwitch";
 import { BottomSheet } from "./BottomSheet";
 import { ChevronRightIcon, CloseIcon, HeartIcon, MenuIcon, SearchIcon } from "./icons";
+import { useI18n } from "@/lib/use-i18n";
 
 /** Menú móvil: lo que no está ya en la barra inferior (TabBar). */
 const MENU_LINKS = [
-  { label: "Ofertas", href: "/ofertas/" },
-  { label: "Las mejores por categoría", href: "/mejores-bicicletas-electricas/" },
-  { label: "Guías y consejos", href: "/guias/" },
-  { label: "Calculadora de autonomía", href: "/calculadoras/autonomia/" },
-  { label: "Accesorios", href: "/accesorios/" },
-  { label: "Cómo puntuamos", href: "/metodologia/" },
-  { label: "Sobre nosotros", href: "/sobre-nosotros/" },
+  { es: "Ofertas", en: "Deals", href: "/ofertas/" },
+  { es: "Las mejores por categoría", en: "The best by category", href: "/mejores-bicicletas-electricas/" },
+  { es: "Guías y consejos", en: "Guides and tips", href: "/guias/" },
+  { es: "Calculadora de autonomía", en: "Range calculator", href: "/calculadoras/autonomia/" },
+  { es: "Accesorios", en: "Accessories", href: "/accesorios/" },
+  { es: "Cómo puntuamos", en: "How we score", href: "/metodologia/" },
+  { es: "Sobre nosotros", en: "About us", href: "/sobre-nosotros/" },
 ];
 
 export function Header() {
+  const { data, t, l, label } = useI18n();
   const { favoritos } = useFavorites();
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -27,53 +29,54 @@ export function Header() {
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return [];
-    const bikeResults = EBG_DATA.bikes
-      .filter((b) => `${b.marca} ${b.modelo} ${b.tipo}`.toLowerCase().includes(q))
+    const bikeResults = data.bikes
+      .filter((b) => `${b.marca} ${b.modelo} ${b.tipo} ${label(b.tipo)}`.toLowerCase().includes(q))
       .map((b) => ({
-        type: "bici" as const,
-        href: `/bicicletas-electricas/${b.slug}/`,
+        type: t("bici", "bike"),
+        href: l(`/bicicletas-electricas/${b.slug}/`),
         title: `${b.marca} ${b.modelo}`,
-        subtitle: b.tipo,
+        subtitle: label(b.tipo),
       }));
-    const guiaResults = EBG_DATA.guias
+    const guiaResults = data.guias
       .filter((g) => `${g.titulo} ${g.categoria}`.toLowerCase().includes(q))
       .map((g) => ({
-        type: "guía" as const,
-        href: `/guias/${g.slug}/`,
+        type: t("guía", "guide"),
+        href: l(`/guias/${g.slug}/`),
         title: g.titulo,
         subtitle: g.categoria,
       }));
     return [...bikeResults, ...guiaResults].slice(0, 6);
-  }, [query]);
+  }, [query, data, l, label, t]);
 
   return (
     <header className="sticky top-0 z-[60] border-b border-line bg-white/88 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-[1280px] items-center gap-8 px-5 sm:h-[68px] sm:px-8">
-        <Link href="/" className="flex h-11 items-center whitespace-nowrap text-xl font-extrabold tracking-[-0.03em] text-ink">
+      <div className="mx-auto flex h-14 max-w-[1280px] items-center gap-2 px-5 sm:gap-8 sm:h-[68px] sm:px-8">
+        <Link href={l("/")} className="flex h-11 items-center whitespace-nowrap text-xl font-extrabold tracking-[-0.03em] text-ink">
           eBike<span className="text-acc-d">Guide</span>
         </Link>
 
-        <nav aria-label="Navegación principal" className="ml-1.5 hidden items-center gap-6 lg:flex">
-          {EBG_DATA.navLinks.map((link) => (
+        <nav aria-label={t("Navegación principal", "Main navigation")} className="ml-1.5 hidden items-center gap-6 lg:flex">
+          {data.navLinks.map((link) => (
             <Link
               key={link.href}
-              href={link.href}
+              href={l(link.href)}
               className="text-[15px] font-medium text-ink/80 hover:text-ink"
             >
               {link.label}
             </Link>
           ))}
-          <Link href="/sobre-nosotros/" className="text-[15px] font-medium text-ink/80 hover:text-ink">
-            Sobre nosotros
+          <Link href={l("/sobre-nosotros/")} className="text-[15px] font-medium text-ink/80 hover:text-ink">
+            {t("Sobre nosotros", "About us")}
           </Link>
         </nav>
 
         <div className="flex-1" />
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-0.5 sm:gap-1.5">
+          <LanguageSwitch className="h-11 rounded-full px-2.5 hover:bg-surf hover:text-ink sm:h-10" />
           <button
             type="button"
-            aria-label={searchOpen ? "Cerrar búsqueda" : "Buscar"}
+            aria-label={searchOpen ? t("Cerrar búsqueda", "Close search") : t("Buscar", "Search")}
             aria-expanded={searchOpen}
             onClick={() => setSearchOpen((v) => !v)}
             className="flex size-11 sm:size-10 items-center justify-center rounded-full text-ink hover:bg-surf"
@@ -82,8 +85,8 @@ export function Header() {
           </button>
 
           <Link
-            href="/favoritos/"
-            aria-label="Favoritos"
+            href={l("/favoritos/")}
+            aria-label={t("Favoritos", "Favourites")}
             className="relative hidden size-10 items-center justify-center rounded-full text-ink hover:bg-surf lg:flex"
           >
             <HeartIcon />
@@ -95,15 +98,15 @@ export function Header() {
           </Link>
 
           <Link
-            href="/encontrar-bicicleta/"
+            href={l("/encontrar-bicicleta/")}
             className="ml-1 hidden items-center rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white hover:bg-acc-d sm:flex"
           >
-            Encontrar mi e-bike
+            {t("Encontrar mi e-bike", "Find my e-bike")}
           </Link>
 
           <button
             type="button"
-            aria-label="Abrir menú"
+            aria-label={t("Abrir menú", "Open menu")}
             aria-expanded={menuOpen}
             onClick={() => {
               setSearchOpen(false);
@@ -123,10 +126,10 @@ export function Header() {
               autoFocus
               type="search"
               enterKeyHint="search"
-              aria-label="Buscar bicis, marcas o guías"
+              aria-label={t("Buscar bicis, marcas o guías", "Search bikes, brands or guides")}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Busca una bici, una marca o una guía…"
+              placeholder={t("Busca una bici, una marca o una guía…", "Search for a bike, a brand or a guide…")}
               className="w-full rounded-2xl border border-line bg-surf px-4 py-3 text-sm outline-none focus-visible:border-acc"
             />
             {results.length > 0 && (
@@ -151,23 +154,23 @@ export function Header() {
               </ul>
             )}
             {query && results.length === 0 && (
-              <p className="mt-3 text-sm text-mut">Sin resultados para “{query}”.</p>
+              <p className="mt-3 text-sm text-mut">{t("Sin resultados para", "No results for")} “{query}”.</p>
             )}
           </div>
         </div>
       )}
 
-      <BottomSheet open={menuOpen} onClose={() => setMenuOpen(false)} title="Menú">
-        <nav aria-label="Navegación móvil">
+      <BottomSheet open={menuOpen} onClose={() => setMenuOpen(false)} title={t("Menú", "Menu")}>
+        <nav aria-label={t("Navegación móvil", "Mobile navigation")}>
           <ul className="divide-y divide-line">
             {MENU_LINKS.map((link) => (
               <li key={link.href}>
                 <Link
-                  href={link.href}
+                  href={l(link.href)}
                   onClick={() => setMenuOpen(false)}
                   className="tactil flex min-h-[52px] items-center justify-between text-base font-semibold text-ink"
                 >
-                  {link.label}
+                  {t(link.es, link.en)}
                   <ChevronRightIcon className="size-4 text-mut" />
                 </Link>
               </li>

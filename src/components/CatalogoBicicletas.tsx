@@ -6,12 +6,13 @@ import { filtrarYOrdenarBikes, type OrdenCriterio } from "@/domain/filters";
 import { BikeDealCard } from "./BikeDealCard";
 import { BottomSheet } from "./BottomSheet";
 import { FilterIcon } from "./icons";
+import { useI18n } from "@/lib/use-i18n";
 
-const ORDEN_OPTIONS: Array<{ id: OrdenCriterio; label: string; direccion: "asc" | "desc" }> = [
-  { id: "precio", label: "Precio: menor a mayor", direccion: "asc" },
-  { id: "autonomia", label: "Autonomía", direccion: "desc" },
-  { id: "peso", label: "Peso: menor a mayor", direccion: "asc" },
-  { id: "valor", label: "Mejor relación calidad-precio", direccion: "desc" },
+const ORDEN_OPTIONS: Array<{ id: OrdenCriterio; label: string; en: string; direccion: "asc" | "desc" }> = [
+  { id: "precio", label: "Precio: menor a mayor", en: "Price: low to high", direccion: "asc" },
+  { id: "autonomia", label: "Autonomía", en: "Range", direccion: "desc" },
+  { id: "peso", label: "Peso: menor a mayor", en: "Weight: low to high", direccion: "asc" },
+  { id: "valor", label: "Mejor relación calidad-precio", en: "Best value for money", direccion: "desc" },
 ];
 
 export function CatalogoBicicletas({
@@ -23,6 +24,7 @@ export function CatalogoBicicletas({
   categorias: Categoria[];
   initialCategoriaId?: string | null;
 }) {
+  const { t, precio0 } = useI18n();
   const precioMaxCatalogo = useMemo(() => Math.max(...bikes.map((b) => b.precio)), [bikes]);
   const precioMinCatalogo = useMemo(() => Math.min(...bikes.map((b) => b.precio)), [bikes]);
 
@@ -57,7 +59,7 @@ export function CatalogoBicicletas({
             categoriaId === null ? "border-acc bg-acc-s text-acc-d" : "border-line text-mut hover:border-ink hover:text-ink"
           }`}
         >
-          Todas
+          {t("Todas", "All")}
         </button>
         {categorias.map((cat) => (
           <button
@@ -76,8 +78,8 @@ export function CatalogoBicicletas({
       <div className="mt-6 hidden gap-5 rounded-2xl border border-line p-5 sm:flex sm:flex-row sm:items-center sm:justify-between">
         <label className="block text-sm sm:max-w-xs sm:flex-1">
           <span className="flex justify-between font-medium text-ink">
-            <span>Precio máximo</span>
-            <span className="text-mut">{precioMax.toLocaleString("es-ES")} €</span>
+            <span>{t("Precio máximo", "Maximum price")}</span>
+            <span className="text-mut">{precio0(precioMax)}</span>
           </span>
           <input
             type="range"
@@ -91,7 +93,7 @@ export function CatalogoBicicletas({
         </label>
 
         <label className="block text-sm">
-          <span className="font-medium text-ink">Ordenar por</span>
+          <span className="font-medium text-ink">{t("Ordenar por", "Sort by")}</span>
           <select
             value={ordenId}
             onChange={(e) => setOrdenId(e.target.value as OrdenCriterio)}
@@ -99,7 +101,7 @@ export function CatalogoBicicletas({
           >
             {ORDEN_OPTIONS.map((o) => (
               <option key={o.id} value={o.id}>
-                {o.label}
+                {t(o.label, o.en)}
               </option>
             ))}
           </select>
@@ -108,9 +110,9 @@ export function CatalogoBicicletas({
 
       <div className="mt-3 flex items-center justify-between gap-3 sm:mt-5">
         <p className="text-sm text-mut" aria-live="polite">
-          {resultado.length} {resultado.length === 1 ? "modelo" : "modelos"}
-          <span className="max-sm:hidden">{resultado.length === 1 ? " encontrado" : " encontrados"}</span>
-          {filtroPrecioActivo && <span className="sm:hidden"> · hasta {precioMax.toLocaleString("es-ES")} €</span>}
+          {resultado.length} {resultado.length === 1 ? t("modelo", "model") : t("modelos", "models")}
+          <span className="max-sm:hidden">{resultado.length === 1 ? t(" encontrado", " found") : t(" encontrados", " found")}</span>
+          {filtroPrecioActivo && <span className="sm:hidden"> · {t("hasta", "up to")} {precio0(precioMax)}</span>}
         </p>
         <button
           type="button"
@@ -118,7 +120,7 @@ export function CatalogoBicicletas({
           className="flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-sm font-semibold text-ink sm:hidden"
         >
           <FilterIcon className="size-[18px]" />
-          Filtrar y ordenar
+          {t("Filtrar y ordenar", "Filter and sort")}
           {filtroPrecioActivo && <span className="size-2 rounded-full bg-acc" aria-hidden="true" />}
         </button>
       </div>
@@ -126,21 +128,21 @@ export function CatalogoBicicletas({
       <BottomSheet
         open={filtrosOpen}
         onClose={() => setFiltrosOpen(false)}
-        title="Filtrar y ordenar"
+        title={t("Filtrar y ordenar", "Filter and sort")}
         footer={
           <button
             type="button"
             onClick={() => setFiltrosOpen(false)}
             className="w-full rounded-full bg-ink py-4 text-base font-semibold text-white"
           >
-            Ver {resultado.length} {resultado.length === 1 ? "modelo" : "modelos"}
+            {t("Ver", "See")} {resultado.length} {resultado.length === 1 ? t("modelo", "model") : t("modelos", "models")}
           </button>
         }
       >
         <label className="block pt-2">
           <span className="flex items-baseline justify-between font-semibold text-ink">
-            Precio máximo
-            <span className="text-xl font-extrabold">{precioMax.toLocaleString("es-ES")} €</span>
+            {t("Precio máximo", "Maximum price")}
+            <span className="text-xl font-extrabold">{precio0(precioMax)}</span>
           </span>
           <input
             type="range"
@@ -154,11 +156,11 @@ export function CatalogoBicicletas({
         </label>
 
         <fieldset className="mt-6">
-          <legend className="font-semibold text-ink">Ordenar por</legend>
+          <legend className="font-semibold text-ink">{t("Ordenar por", "Sort by")}</legend>
           <div className="mt-2 divide-y divide-line">
             {ORDEN_OPTIONS.map((o) => (
               <label key={o.id} className="tactil flex min-h-[52px] items-center justify-between gap-4 text-[15px] text-ink">
-                {o.label}
+                {t(o.label, o.en)}
                 <input
                   type="radio"
                   name="orden-movil"
@@ -180,7 +182,7 @@ export function CatalogoBicicletas({
         </div>
       ) : (
         <p className="mt-6 rounded-2xl border border-dashed border-line p-8 sm:mt-10 sm:p-10 text-center text-sm text-mut">
-          Ningún modelo cumple estos filtros. Prueba a subir el precio máximo o cambiar de categoría.
+          {t("Ningún modelo cumple estos filtros. Prueba a subir el precio máximo o cambiar de categoría.", "No models match these filters. Try raising the maximum price or changing category.")}
         </p>
       )}
     </div>

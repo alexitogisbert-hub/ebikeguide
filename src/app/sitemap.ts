@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { EBG_DATA } from "@/data/ebg-data";
+import { localHref } from "@/lib/i18n";
 
 const BASE_URL = EBG_DATA.meta.dominio;
 
@@ -19,6 +20,18 @@ const STATIC_ROUTES = [
 ];
 
 const LEGAL_ROUTES = ["/aviso-legal/", "/privacidad/", "/cookies/"];
+
+/** Cada ruta sale una vez por idioma, con sus equivalentes para que Google muestre la correcta. */
+function porIdioma(entries: MetadataRoute.Sitemap): MetadataRoute.Sitemap {
+  return entries.flatMap((entry) => {
+    const path = entry.url.slice(BASE_URL.length) || "/";
+    const languages = { en: BASE_URL + localHref("en", path), es: BASE_URL + localHref("es", path) };
+    return [
+      { ...entry, url: languages.en, alternates: { languages } },
+      { ...entry, url: languages.es, alternates: { languages } },
+    ];
+  });
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((path) => ({
@@ -57,5 +70,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticEntries, ...legalEntries, ...categoriaEntries, ...bikeEntries, ...guiaEntries, ...mejorEntries];
+  return porIdioma([...staticEntries, ...legalEntries, ...categoriaEntries, ...bikeEntries, ...guiaEntries, ...mejorEntries]);
 }

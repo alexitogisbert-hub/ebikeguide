@@ -1,16 +1,19 @@
+"use client";
+
 import Link from "next/link";
-import { EBG_DATA } from "@/data/ebg-data";
 import { BikeDealCard } from "./BikeDealCard";
 import { ArrowRightIcon } from "./icons";
 import { scoreBikes } from "@/domain/scoring";
+import { useI18n } from "@/lib/use-i18n";
 
 export function FeaturedDeals() {
-  const deals = EBG_DATA.bikes.filter((b) => b.destacada).slice(0, 4);
+  const { data, t, l } = useI18n();
+  const deals = data.bikes.filter((b) => b.destacada).slice(0, 4);
 
-  const topScored = scoreBikes(EBG_DATA.bikes)
+  const topScored = scoreBikes(data.bikes)
     .sort((a, b) => b.puntuacion - a.puntuacion)
     .slice(0, 4)
-    .map((s) => EBG_DATA.bikes.find((b) => b.id === s.bikeId)!)
+    .map((s) => data.bikes.find((b) => b.id === s.bikeId)!)
     .filter((b) => !deals.some((d) => d.id === b.id));
 
   return (
@@ -19,13 +22,13 @@ export function FeaturedDeals() {
         <>
           <div className="flex items-center justify-between sm:items-end gap-4">
             <h2 className="text-[22px] leading-[1.333] font-extrabold tracking-[-0.02em] text-ink sm:text-[28px]">
-              {deals.length === 1 ? "Oferta de la semana" : "Ofertas destacadas"}
+              {deals.length === 1 ? t("Oferta de la semana", "Deal of the week") : t("Ofertas destacadas", "Featured deals")}
             </h2>
             <Link
-              href="/ofertas/"
+              href={l("/ofertas/")}
               className="-my-2 flex shrink-0 items-center gap-1 py-2 text-sm sm:my-0 sm:py-0 font-semibold text-acc-d hover:text-ink"
             >
-              Ver todas <ArrowRightIcon className="size-3.5" />
+              {t("Ver todas", "See all")} <ArrowRightIcon className="size-3.5" />
             </Link>
           </div>
 
@@ -41,13 +44,13 @@ export function FeaturedDeals() {
         <>
           <div className={`flex items-center justify-between sm:items-end gap-4 ${deals.length > 0 ? "mt-10 sm:mt-12" : ""}`}>
             <h2 className="text-[22px] leading-[1.333] font-extrabold tracking-[-0.02em] text-ink sm:text-[28px]">
-              Mejor puntuadas
+              {t("Mejor puntuadas", "Top rated")}
             </h2>
             <Link
-              href="/bicicletas-electricas/"
+              href={l("/bicicletas-electricas/")}
               className="-my-2 flex shrink-0 items-center gap-1 py-2 text-sm sm:my-0 sm:py-0 font-semibold text-acc-d hover:text-ink"
             >
-              Ver catálogo <ArrowRightIcon className="size-3.5" />
+              {t("Ver catálogo", "See catalogue")} <ArrowRightIcon className="size-3.5" />
             </Link>
           </div>
 

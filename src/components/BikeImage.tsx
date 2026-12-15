@@ -1,6 +1,9 @@
+"use client";
+
 import Image from "next/image";
 import type { Bike } from "@/data/ebg-data";
 import { ImagePlaceholder } from "./ImagePlaceholder";
+import { useI18n } from "@/lib/use-i18n";
 
 const TIPO_LABELS: Record<string, string> = {
   urbana: "urbana",
@@ -22,8 +25,9 @@ export function BikeImage({
   sizes?: string;
   preload?: boolean;
 }) {
+  const { t, label } = useI18n();
   const tipoLabel = TIPO_LABELS[bike.tipo] ?? bike.tipo;
-  const alt = `${bike.marca} ${bike.modelo} — e-bike ${tipoLabel}`;
+  const alt = t(`${bike.marca} ${bike.modelo} — e-bike ${tipoLabel}`, `${bike.marca} ${bike.modelo} — ${label(bike.tipo)} e-bike`);
 
   if (bike.imagen) {
     return (

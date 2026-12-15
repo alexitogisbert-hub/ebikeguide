@@ -4,13 +4,7 @@ import { useEffect, useState } from "react";
 import type { OfertaBike } from "@/data/ebg-data";
 import { AffiliateLink } from "./AffiliateLink";
 import { ofertaCtaLabel } from "@/lib/affiliate";
-
-const priceFormatter = new Intl.NumberFormat("es-ES", {
-  style: "currency",
-  currency: "EUR",
-  minimumFractionDigits: 0,
-  maximumFractionDigits: 2,
-});
+import { useI18n } from "@/lib/use-i18n";
 
 export function StickyBuyCta({
   oferta,
@@ -25,6 +19,7 @@ export function StickyBuyCta({
   modelo: string;
   discountPct?: number | null;
 }) {
+  const { lang, precio: formatoPrecio } = useI18n();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -53,7 +48,7 @@ export function StickyBuyCta({
         <div className="min-w-0 flex-1">
           <p className="truncate text-[13px] font-medium text-mut">{modelo}</p>
           <p className="text-lg font-extrabold leading-tight text-ink">
-            {priceFormatter.format(precio)}
+            {formatoPrecio(precio)}
           </p>
         </div>
         <AffiliateLink
@@ -61,7 +56,7 @@ export function StickyBuyCta({
           merchantName={merchantName}
           className="flex min-h-12 max-w-[62%] shrink-0 items-center rounded-full bg-acc px-5 text-center text-sm font-bold leading-tight text-dark transition-opacity hover:opacity-90"
         >
-          {ofertaCtaLabel(oferta, { discountPct })}
+          {ofertaCtaLabel(oferta, { lang, discountPct })}
         </AffiliateLink>
       </div>
     </div>

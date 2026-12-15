@@ -1,16 +1,17 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { EBG_DATA } from "@/data/ebg-data";
 import { recomendarBikes, type QuizAnswers, type QuizKmDiarios, type QuizNecesidad, type QuizPrioridad, type QuizTerreno, type QuizUso } from "@/domain/quiz";
 import { BikeDealCard } from "./BikeDealCard";
+import { useI18n } from "@/lib/use-i18n";
 
 type StepId = "uso" | "terreno" | "kmDiarios" | "presupuestoMax" | "pesoImportante" | "prioridad" | "necesidad";
 
 type Step<T> = {
   id: StepId;
   pregunta: string;
-  opciones: Array<{ value: T; label: string; emoji: string; sublabel?: string }>;
+  en: string;
+  opciones: Array<{ value: T; label: string; en: string; emoji: string; sublabel?: string }>;
 };
 
 const STEPS: [
@@ -24,68 +25,68 @@ const STEPS: [
 ] = [
   {
     id: "uso",
-    pregunta: "¿Para qué la vas a usar sobre todo?",
+    pregunta: "¿Para qué la vas a usar sobre todo?", en: "What will you mainly use it for?",
     opciones: [
-      { value: "ciudad", label: "Ciudad y trayectos cortos", emoji: "🏙️" },
-      { value: "trekking", label: "Rutas largas y cicloturismo", emoji: "🚵" },
-      { value: "montana", label: "Montaña / offroad", emoji: "⛰️" },
-      { value: "cargo", label: "Llevar carga o niños", emoji: "👨‍👩‍👧" },
-      { value: "multimodal", label: "Combinar con tren o metro", emoji: "🚆" },
+      { value: "ciudad", label: "Ciudad y trayectos cortos", en: "City and short trips", emoji: "🏙️" },
+      { value: "trekking", label: "Rutas largas y cicloturismo", en: "Long rides and touring", emoji: "🚵" },
+      { value: "montana", label: "Montaña / offroad", en: "Mountain / off-road", emoji: "⛰️" },
+      { value: "cargo", label: "Llevar carga o niños", en: "Carrying cargo or kids", emoji: "👨‍👩‍👧" },
+      { value: "multimodal", label: "Combinar con tren o metro", en: "Combining with train or metro", emoji: "🚆" },
     ],
   },
   {
     id: "terreno",
-    pregunta: "¿Cómo es el terreno donde más vas a rodar?",
+    pregunta: "¿Cómo es el terreno donde más vas a rodar?", en: "What is the terrain like where you will ride most?",
     opciones: [
-      { value: "llano", label: "Llano", emoji: "🛣️" },
-      { value: "mixto", label: "Mixto", emoji: "🔀" },
-      { value: "montanoso", label: "Con cuestas o montaña", emoji: "⛰️" },
+      { value: "llano", label: "Llano", en: "Flat", emoji: "🛣️" },
+      { value: "mixto", label: "Mixto", en: "Mixed", emoji: "🔀" },
+      { value: "montanoso", label: "Con cuestas o montaña", en: "Hilly or mountainous", emoji: "⛰️" },
     ],
   },
   {
     id: "kmDiarios",
-    pregunta: "¿Cuántos km sueles hacer por salida?",
+    pregunta: "¿Cuántos km sueles hacer por salida?", en: "How many km do you usually ride at a time?",
     opciones: [
-      { value: "corto", label: "Menos de 10 km", emoji: "📍" },
-      { value: "medio", label: "Entre 10 y 30 km", emoji: "🛣️" },
-      { value: "largo", label: "Más de 30 km", emoji: "🗺️" },
+      { value: "corto", label: "Menos de 10 km", en: "Under 10 km", emoji: "📍" },
+      { value: "medio", label: "Entre 10 y 30 km", en: "Between 10 and 30 km", emoji: "🛣️" },
+      { value: "largo", label: "Más de 30 km", en: "Over 30 km", emoji: "🗺️" },
     ],
   },
   {
     id: "presupuestoMax",
-    pregunta: "¿Cuál es tu presupuesto máximo?",
+    pregunta: "¿Cuál es tu presupuesto máximo?", en: "What is your maximum budget?",
     opciones: [
-      { value: 1000, label: "Hasta 1.000 €", emoji: "💶" },
-      { value: 1500, label: "Hasta 1.500 €", emoji: "💶" },
-      { value: 2500, label: "Hasta 2.500 €", emoji: "💰" },
-      { value: 4000, label: "Hasta 4.000 €", emoji: "💰" },
-      { value: 10000, label: "Sin límite estricto", emoji: "🤑" },
+      { value: 1000, label: "Hasta 1.000 €", en: "Up to €1,000", emoji: "💶" },
+      { value: 1500, label: "Hasta 1.500 €", en: "Up to €1,500", emoji: "💶" },
+      { value: 2500, label: "Hasta 2.500 €", en: "Up to €2,500", emoji: "💰" },
+      { value: 4000, label: "Hasta 4.000 €", en: "Up to €4,000", emoji: "💰" },
+      { value: 10000, label: "Sin límite estricto", en: "No strict limit", emoji: "🤑" },
     ],
   },
   {
     id: "pesoImportante",
-    pregunta: "¿Necesitas subirla a un piso, portal o tren a menudo?",
+    pregunta: "¿Necesitas subirla a un piso, portal o tren a menudo?", en: "Will you often carry it upstairs or onto a train?",
     opciones: [
-      { value: true, label: "Sí, el peso me importa mucho", emoji: "🏋️" },
-      { value: false, label: "No, se queda aparcada", emoji: "🅿️" },
+      { value: true, label: "Sí, el peso me importa mucho", en: "Yes, weight matters a lot to me", emoji: "🏋️" },
+      { value: false, label: "No, se queda aparcada", en: "No, it stays parked", emoji: "🅿️" },
     ],
   },
   {
     id: "prioridad",
-    pregunta: "Si tuvieras que priorizar una cosa, ¿cuál sería?",
+    pregunta: "Si tuvieras que priorizar una cosa, ¿cuál sería?", en: "If you had to choose one priority, what would it be?",
     opciones: [
-      { value: "autonomia", label: "Autonomía", emoji: "🔋" },
-      { value: "precio", label: "Precio", emoji: "💰" },
-      { value: "potencia", label: "Potencia del motor", emoji: "⚡" },
+      { value: "autonomia", label: "Autonomía", en: "Range", emoji: "🔋" },
+      { value: "precio", label: "Precio", en: "Price", emoji: "💰" },
+      { value: "potencia", label: "Potencia del motor", en: "Motor power", emoji: "⚡" },
     ],
   },
   {
     id: "necesidad",
-    pregunta: "¿Necesitas que sea plegable o de carga?",
+    pregunta: "¿Necesitas que sea plegable o de carga?", en: "Do you need a folding or cargo bike?",
     opciones: [
-      { value: "ninguna", label: "No, una bici normal", emoji: "🚲" },
-      { value: "plegable", label: "Sí, plegable", emoji: "🧳" },
-      { value: "cargo", label: "Sí, de carga", emoji: "👨‍👩‍👧" },
+      { value: "ninguna", label: "No, una bici normal", en: "No, a normal bike", emoji: "🚲" },
+      { value: "plegable", label: "Sí, plegable", en: "Yes, folding", emoji: "🧳" },
+      { value: "cargo", label: "Sí, de carga", en: "Yes, cargo", emoji: "👨‍👩‍👧" },
     ],
   },
 ];
@@ -95,6 +96,7 @@ type PartialAnswers = Partial<QuizAnswers>;
 const SELECCION_FEEDBACK_MS = 220;
 
 export function EncontrarBicicletaQuiz() {
+  const { data, t } = useI18n();
   const [stepIndex, setStepIndex] = useState(0);
   const [answers, setAnswers] = useState<PartialAnswers>({});
   const [selectedValue, setSelectedValue] = useState<unknown>(null);
@@ -123,8 +125,8 @@ export function EncontrarBicicletaQuiz() {
 
   const recomendaciones = useMemo(() => {
     if (!isComplete) return [];
-    return recomendarBikes(EBG_DATA.bikes, answers as QuizAnswers, 3);
-  }, [isComplete, answers]);
+    return recomendarBikes(data.bikes, answers as QuizAnswers, 3);
+  }, [isComplete, answers, data]);
 
   function selectOption(stepId: StepId, value: unknown) {
     if (selectedValue !== null) return;
@@ -152,9 +154,12 @@ export function EncontrarBicicletaQuiz() {
   if (isComplete) {
     return (
       <div ref={inicioRef} className="scroll-mt-20">
-        <h2 className="text-2xl font-extrabold text-ink sm:text-xl sm:font-bold">Tus recomendaciones</h2>
+        <h2 className="text-2xl font-extrabold text-ink sm:text-xl sm:font-bold">{t("Tus recomendaciones", "Your recommendations")}</h2>
         <p className="mt-2 text-sm text-mut">
-          Según tus respuestas, estas son las {recomendaciones.length} bicis de nuestro catálogo que mejor encajan.
+          {t(
+            `Según tus respuestas, estas son las ${recomendaciones.length} bicis de nuestro catálogo que mejor encajan.`,
+            `Based on your answers, these are the ${recomendaciones.length} bikes in our catalogue that suit you best.`,
+          )}
         </p>
         <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
           {recomendaciones.map((bike) => (
@@ -166,7 +171,7 @@ export function EncontrarBicicletaQuiz() {
           onClick={reiniciar}
           className="mt-6 rounded-full border border-line px-6 py-3.5 text-sm max-sm:w-full sm:mt-8 sm:py-3 font-semibold text-ink hover:border-ink"
         >
-          Volver a empezar
+          {t("Volver a empezar", "Start again")}
         </button>
       </div>
     );
@@ -185,10 +190,10 @@ export function EncontrarBicicletaQuiz() {
         ))}
       </div>
       <p className="mt-3 text-xs font-medium text-mut">
-        Pregunta {stepIndex + 1} de {STEPS.length}
+        {t("Pregunta", "Question")} {stepIndex + 1} {t("de", "of")} {STEPS.length}
       </p>
 
-      <h2 className="mt-2 text-2xl font-bold text-ink max-sm:leading-snug sm:mt-3">{step.pregunta}</h2>
+      <h2 className="mt-2 text-2xl font-bold text-ink max-sm:leading-snug sm:mt-3">{t(step.pregunta, step.en)}</h2>
 
       <div key={step.id} className="mt-4 flex animate-ebg-in flex-col gap-2.5 sm:mt-6 sm:animate-none sm:gap-3">
         {step.opciones.map((opcion) => {
@@ -208,7 +213,7 @@ export function EncontrarBicicletaQuiz() {
               <span aria-hidden="true" className="text-xl">
                 {opcion.emoji}
               </span>
-              {opcion.label}
+              {t(opcion.label, opcion.en)}
             </button>
           );
         })}
@@ -216,7 +221,7 @@ export function EncontrarBicicletaQuiz() {
 
       {stepIndex > 0 && (
         <button type="button" onClick={volverAtras} className="mt-4 text-sm font-medium max-sm:min-h-11 sm:mt-6 text-mut hover:text-ink">
-          ← Pregunta anterior
+          {t("← Pregunta anterior", "← Previous question")}
         </button>
       )}
     </div>
