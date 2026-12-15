@@ -19,10 +19,9 @@ export default function AvisoLegalPage() {
         <PageHeader eyebrow="Legal" title="Aviso legal" />
         <article className="mx-auto max-w-[760px] px-5 pb-10 sm:px-8 sm:pb-16">
           <div className="mb-8 rounded-2xl border border-line bg-surf p-5 text-sm text-mut">
-            {EBG_DATA.meta.nombre} es, por ahora, un proyecto demo en construcción: los datos del catálogo son de
-            muestra (marcados como <code className="rounded bg-white px-1.5 py-0.5">meta.demo: true</code>) y la
-            titularidad legal y datos de contacto de esta página son placeholders pendientes de completar antes de
-            un lanzamiento real.
+            Las bicicletas de {EBG_DATA.meta.nombre} son modelos reales a la venta. Sus especificaciones salen de
+            información publicada por fabricantes y tiendas, no de pruebas propias, y los precios son orientativos:
+            el precio válido es siempre el que muestra la tienda.
           </div>
 
           <div className="flex flex-col gap-8 text-[15px] leading-relaxed text-ink">
@@ -30,8 +29,11 @@ export default function AvisoLegalPage() {
               <h2 className="text-lg font-bold">Titularidad</h2>
               <p className="mt-2 text-mut">
                 {EBG_DATA.meta.nombre} ({EBG_DATA.meta.dominio}) es un comparador independiente de bicicletas
-                eléctricas. Contacto: <span className="font-medium text-ink">contacto@ebikeguide.es</span> (dirección
-                de contacto de muestra).
+                eléctricas. Contacto:{" "}
+                <a href="mailto:alexgisbertsalminen@gmail.com" className="font-medium text-ink underline hover:text-acc-d">
+                  alexgisbertsalminen@gmail.com
+                </a>
+                .
               </p>
             </section>
 

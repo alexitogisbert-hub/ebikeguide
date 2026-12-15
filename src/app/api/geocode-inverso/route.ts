@@ -19,7 +19,7 @@ export async function GET(request: Request) {
 
   const res = await fetch(url, {
     headers: {
-      "User-Agent": "eBikeGuide-demo/1.0 (contacto@ebikeguide.es)",
+      "User-Agent": "eBikeGuide/1.0 (+https://ebikeguide.es)",
     },
   });
 

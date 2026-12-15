@@ -41,7 +41,7 @@ export default function CalculadoraAutonomiaPage() {
 
         <section className="mx-auto max-w-[1280px] px-5 pb-10 sm:px-8 sm:pb-16">
           <div className="rounded-2xl border border-line p-6">
-            <h2 className="text-lg font-bold text-ink">Cómo funciona el modelo DEMO</h2>
+            <h2 className="text-lg font-bold text-ink">Cómo funciona el cálculo</h2>
             <p className="mt-2 text-sm text-mut">
               Partimos de un consumo base de {BASE_WH_POR_KM.toString().replace(".", ",")} Wh/km y lo ajustamos
               multiplicándolo por tres factores: nivel de asistencia, terreno y peso total (ciclista + carga). La
@@ -75,7 +75,7 @@ export default function CalculadoraAutonomiaPage() {
 
             <p className="mt-6 text-xs text-mut">
               El peso ajusta el consumo de forma proporcional a la desviación respecto a 75 kg de referencia (±0,3 %
-              de consumo por cada kg de diferencia, con un suelo del 60 % del consumo base). Es un modelo DEMO
+              de consumo por cada kg de diferencia, con un suelo del 60 % del consumo base). Es un modelo
               simplificado, no una medición real por bici.
             </p>
           </div>

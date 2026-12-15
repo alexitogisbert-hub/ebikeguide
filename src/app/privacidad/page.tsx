@@ -79,8 +79,11 @@ export default function PrivacidadPage() {
             <section>
               <h2 className="text-lg font-bold">Contacto</h2>
               <p className="mt-2 text-mut">
-                Para cualquier duda sobre privacidad: <span className="font-medium text-ink">contacto@ebikeguide.es</span>{" "}
-                (dirección de contacto de muestra).
+                Para cualquier duda sobre privacidad, escríbenos a{" "}
+                <a href="mailto:alexgisbertsalminen@gmail.com" className="font-medium text-ink underline hover:text-acc-d">
+                  alexgisbertsalminen@gmail.com
+                </a>
+                .
               </p>
             </section>
           </div>

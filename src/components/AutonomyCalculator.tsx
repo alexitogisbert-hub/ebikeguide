@@ -208,7 +208,7 @@ export function AutonomyCalculator({
       </div>
 
       <p className="mt-4 text-xs text-mut">
-        Modelo DEMO: consumo base 8,5 Wh/km ajustado por peso, terreno y asistencia.
+        Estimación simplificada: consumo base 8,5 Wh/km ajustado por peso, terreno y asistencia.
       </p>
     </div>
   );
