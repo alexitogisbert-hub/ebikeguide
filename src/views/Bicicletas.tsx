@@ -9,8 +9,8 @@ export function metadata(lang: Lang) {
   const { t } = i18n(lang);
   return pageMetadata({
     lang,
-    title: t("Bicicletas eléctricas — catálogo completo | eBikeGuide", "Electric bikes: full catalogue | eBikeGuide"),
-    description: t("Compara e-bikes reales por categoría, precio, autonomía y puntuación calculada a partir de sus especificaciones.", "Compare real e-bikes by category, price, range and a score calculated from their specifications."),
+    title: t("Bicicletas eléctricas: catálogo completo", "Electric bikes: full catalogue"),
+    description: t("Compara bicicletas eléctricas reales por categoría, precio, autonomía y puntuación calculada a partir de sus especificaciones.", "Compare real e-bikes by category, price, range and a score calculated from their specifications."),
     path: "/bicicletas-electricas/",
   });
 }

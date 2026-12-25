@@ -1,0 +1,3 @@
+# Sitemap de climate.selectra.com a 2026-12-25. Solo URLs sobre bicicletas y patinetes (filtro: bici, ebike, e-bike, patinete, velo-electrique).
+https://climate.selectra.com/es/comparativa/bicicleta-electrica
+https://climate.selectra.com/fr/empreinte-carbone/equipements/velo-electrique

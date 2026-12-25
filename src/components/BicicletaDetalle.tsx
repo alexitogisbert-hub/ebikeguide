@@ -102,7 +102,7 @@ export function BicicletaDetalle({ bikeId }: { bikeId: string }) {
       <Breadcrumbs
         items={[
           { label: t("Inicio", "Home"), href: "/" },
-          { label: t("Bicicletas", "Bikes"), href: "/bicicletas-electricas/" },
+          { label: t("Bicicletas eléctricas", "Electric bikes"), href: "/bicicletas-electricas/" },
           { label: categoria?.nombre ?? t("Categoría", "Category"), href: `/bicicletas-electricas/${bike.categoriaId}/` },
           { label: `${bike.marca} ${bike.modelo}` },
         ]}
@@ -129,9 +129,8 @@ export function BicicletaDetalle({ bikeId }: { bikeId: string }) {
           </div>
 
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wide text-mut">{bike.marca}</p>
-            <h1 className="mt-1 text-[clamp(28px,4vw,40px)] font-extrabold tracking-[-0.02em] text-ink max-sm:leading-tight">
-              {bike.modelo}
+            <h1 className="text-[clamp(28px,4vw,40px)] font-extrabold tracking-[-0.02em] text-ink max-sm:leading-tight">
+              {bike.marca} {bike.modelo}
             </h1>
 
             <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
@@ -226,7 +225,7 @@ export function BicicletaDetalle({ bikeId }: { bikeId: string }) {
       <section className="mx-auto max-w-[1280px] px-5 py-5 sm:px-8 sm:py-8">
         <div className="grid grid-cols-1 gap-6 sm:gap-10 lg:grid-cols-[1.3fr_1fr]">
           <div>
-            <h2 className="text-xl font-bold text-ink">{t("Análisis", "Review")}</h2>
+            <h2 className="text-xl font-bold text-ink">{t("Análisis", "Analysis")}</h2>
             <p className="mt-3 leading-relaxed text-mut">{bike.analisis}</p>
 
             <div className="mt-6 grid grid-cols-1 gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-6">

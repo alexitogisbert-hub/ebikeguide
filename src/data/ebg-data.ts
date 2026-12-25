@@ -18,6 +18,8 @@ export type Categoria = {
   id: string;
   slug: string;
   nombre: string;
+  /** Nombre completo para H1, títulos y enlaces ("Bicicletas eléctricas urbanas"). */
+  nombreCompleto: string;
   claim: string;
   imagen: string;
   imagenPlaceholder: string;
@@ -149,18 +151,32 @@ export async function obtenerImagenAmazonPAAPI(asin: string): Promise<string | n
   );
 }
 
+/** Un párrafo suelto, un subtítulo, una lista o una tabla. */
+export type BloqueGuia =
+  | string
+  | { h2: string }
+  | { lista: string[] }
+  | { tabla: { cabecera: string[]; filas: string[][] } };
+
+export type Fuente = { titulo: string; url: string };
+
 export type Guia = {
   id: string;
   slug: string;
   categoria: string;
+  /** H1 de la guía. */
   titulo: string;
+  /** Título para Google, sin marca: máximo 60 caracteres. */
+  tituloSeo: string;
   resumen: string;
-  minutosLectura: number;
   imagen: string;
   imagenPlaceholder: string;
-  cuerpo: string[];
+  cuerpo: BloqueGuia[];
+  /** Fuentes oficiales en las que se apoya la guía. */
+  fuentes?: Fuente[];
   productos: string[];
   fechaPublicacion: string;
+  fechaActualizacion?: string;
   destacada?: boolean;
 };
 
@@ -182,7 +198,12 @@ export type MejorFaqItem = {
 export type Mejor = {
   id: string;
   slug: string;
+  /** Categoría del catálogo a la que corresponde esta selección, para enlazarlas entre sí. */
+  categoriaId?: string;
+  /** H1 de la página. */
   titulo: string;
+  /** Título para Google, sin marca: máximo 60 caracteres. */
+  tituloSeo: string;
   resumen: string;
   intro: string;
   criterios: MejorCriterio[];
@@ -271,17 +292,17 @@ const BIKES_RAW: BikeRaw[] = [
     carga: false,
     mejorPara: "La urbana más barata del catálogo con batería de 540 Wh y autonomía de 40-80 km.",
     idealPara: "Primer contacto con e-bike urbana con presupuesto muy ajustado.",
-    noEsPara: "Quien busca ligereza: con 39 kg y cuadro de acero, es la más pesada del catálogo.",
+    noEsPara: "Quien busca ligereza: con 39 kg y cuadro de acero, es una de las más pesadas del catálogo.",
     porQue: "600 € con batería de 540 Wh, 7 velocidades, frenos de disco, suspensión delantera y luces.",
     analisis:
-      "Es la urbana más barata del catálogo (600 €) y ofrece una batería de 540 Wh (36V 15Ah) con autonomía estimada de 40 a 80 km según condiciones. Ruedas de 26 × 2,125\", cuadro de acero de alto carbono, 7 velocidades, frenos de disco y horquilla delantera con suspensión. Pesa 39 kg, con diferencia la más pesada del catálogo, consecuencia directa del cuadro de acero. Carga máxima de 120 kg. Incluye bomba, pantalla LCD multifunción y luces delantera y trasera.",
+      "Es la urbana más barata del catálogo (600 €) y ofrece una batería de 540 Wh (36V 15Ah) con autonomía estimada de 40 a 80 km según condiciones. Ruedas de 26 × 2,125\", cuadro de acero de alto carbono, 7 velocidades, frenos de disco y horquilla delantera con suspensión. Pesa 39 kg, la más pesada de las urbanas, consecuencia directa del cuadro de acero. Carga máxima de 120 kg. Incluye bomba, pantalla LCD multifunción y luces delantera y trasera.",
     pros: [
       "600 €, la urbana más barata del catálogo",
       "Batería de 540 Wh con autonomía estimada de 40-80 km",
       "Carga máxima de 120 kg y ruedas de 26\" para estabilidad",
     ],
     contras: [
-      "39 kg, la más pesada del catálogo: cuadro de acero de alto carbono",
+      "39 kg, una de las más pesadas del catálogo: cuadro de acero de alto carbono",
       "Par motor no publicado; frenos de disco sin especificar si hidráulicos o mecánicos",
       "No se confirma si la batería es extraíble",
     ],
@@ -401,11 +422,11 @@ const BIKES_RAW: BikeRaw[] = [
     mejorPara: "El precio de entrada más bajo del catálogo con frenos hidráulicos.",
     idealPara: "Presupuesto muy ajustado sin renunciar a frenos hidráulicos.",
     noEsPara: "Quien quiere una cifra de batería sin discrepancias entre fuentes.",
-    porQue: "El precio más bajo investigado del catálogo (desde 729 €) con motor central de 65 Nm de par.",
+    porQue: "Uno de los precios más bajos que hemos encontrado (desde 729 €) para un motor central de 65 Nm de par.",
     analisis:
-      "Es la bici más barata investigada del catálogo (729-976 € según la oferta) y monta un motor central de 65 Nm de par, el más alto de las tres urbanas. Cambio de 7 velocidades, frenos hidráulicos de 160 mm y horquilla delantera con suspensión. Incluye guardabarros, portaequipajes, luces, bomba, bocina y kit de herramientas. Pesa 24 kg y mide 190 × 67 × 105 cm. Carga máxima de 120 kg.",
+      "Es una de las bicis más baratas que hemos investigado (729-976 € según la oferta) y monta un motor central de 65 Nm de par, el más alto de las tres urbanas. Cambio de 7 velocidades, frenos hidráulicos de 160 mm y horquilla delantera con suspensión. Incluye guardabarros, portaequipajes, luces, bomba, bocina y kit de herramientas. Pesa 24 kg y mide 190 × 67 × 105 cm. Carga máxima de 120 kg.",
     pros: [
-      "El precio más bajo investigado del catálogo",
+      "Uno de los precios más bajos del catálogo",
       "Motor central de 65 Nm, el mayor par de las urbanas",
       "Frenos hidráulicos, 7 velocidades y peso confirmado (24 kg)",
     ],
@@ -860,14 +881,14 @@ const BIKES_RAW: BikeRaw[] = [
     noEsPara: "Quien busca largas distancias: con 360 Wh y rueda de 14\", está pensada para trayectos cortos.",
     porQue: "430 € con batería de 360 Wh, plegado completo con manillar, display de 4,5\" y solo 20,8 kg.",
     analisis:
-      "Mini plegable de 14\" con motor de buje trasero de 250 W. No publica par motor, pero a este precio (430 €) y formato no se espera: está pensada para tramos cortos en llano, no para cuestas cargada. La batería de 360 Wh da una autonomía estimada de 35-45 km según asistencia, suficiente para última milla. Pesa 20,8 kg y pliega manillar además de cuadro, lo que facilita llevarla en metro o autobús. Incluye doble freno de disco mecánico, horquilla delantera con amortiguador central, luces integradas y display LED de 4,5\". Carga máxima de 120 kg. Rango de altura recomendado: 140-185 cm.",
+      "Mini plegable de 14\" con motor de buje trasero de 250 W. A este precio (430 €) y tamaño no esperes una escaladora: está pensada para tramos cortos en llano, no para cuestas con carga. La batería de 360 Wh da una autonomía estimada de 35-45 km según asistencia, suficiente para última milla. Pesa 20,8 kg y pliega manillar además de cuadro, lo que facilita llevarla en metro o autobús. Incluye doble freno de disco mecánico, horquilla delantera con amortiguador central, luces integradas y display LED de 4,5\". Carga máxima de 120 kg. Rango de altura recomendado: 140-185 cm.",
     pros: [
       "430 €, uno de los precios más bajos del catálogo",
       "20,8 kg con plegado completo incluyendo manillar",
       "Rueda de 14\" y formato mini ideal para última milla y transporte público",
     ],
     contras: [
-      "Par motor no publicado y rueda de 14\" — no está pensada para cuestas ni distancias largas",
+      "Par motor bajo y rueda de 14\": no está pensada para cuestas ni distancias largas",
       "Autonomía de 35-45 km, la más corta del catálogo",
       "Frenos de disco mecánicos, no hidráulicos",
     ],
@@ -1025,7 +1046,7 @@ const BIKES_RAW: BikeRaw[] = [
     id: "b14",
     slug: "fafrees-f20-mate",
     marca: "Fafrees",
-    modelo: "F20 Mate [Oficial]",
+    modelo: "F20 Mate",
     tipo: "plegable",
     categoriaId: "plegables",
     precio: 2399,
@@ -1063,7 +1084,7 @@ const BIKES_RAW: BikeRaw[] = [
     ],
     contras: [
       "Es un triciclo, no una bicicleta de dos ruedas — ocupa más espacio y gira de forma distinta",
-      "40 kg, con diferencia el más pesado del catálogo",
+      "40 kg, el más pesado del catálogo",
       "2.399 €, la más cara del catálogo",
     ],
     ofertas: [
@@ -1178,6 +1199,7 @@ const CATEGORIAS_BASE: Omit<Categoria, "modelosCount">[] = [
     id: "urbanas",
     slug: "urbanas",
     nombre: "Urbanas",
+    nombreCompleto: "Bicicletas eléctricas urbanas",
     claim: "Para el día a día en ciudad",
     imagen: "/bikes/colorway-bk15.webp",
     imagenPlaceholder: "Ciclista urbano en e-bike cruzando un carril bici en la ciudad",
@@ -1186,6 +1208,7 @@ const CATEGORIAS_BASE: Omit<Categoria, "modelosCount">[] = [
     id: "plegables",
     slug: "plegables",
     nombre: "Plegables",
+    nombreCompleto: "Bicicletas eléctricas plegables",
     claim: "Se pliegan, caben en cualquier sitio",
     imagen: "/bikes/bodywel-t16pro.webp",
     imagenPlaceholder: "E-bike plegable apoyada junto a una mochila en un andén de tren",
@@ -1194,6 +1217,7 @@ const CATEGORIAS_BASE: Omit<Categoria, "modelosCount">[] = [
     id: "montana",
     slug: "montana",
     nombre: "Montaña",
+    nombreCompleto: "Bicicletas eléctricas de montaña",
     claim: "Motor y suspensión para el barro",
     imagen: "/bikes/antgooat-speedy-29.webp",
     imagenPlaceholder: "E-bike de montaña subiendo un sendero forestal con suspensión activa",
@@ -1202,6 +1226,7 @@ const CATEGORIAS_BASE: Omit<Categoria, "modelosCount">[] = [
     id: "trekking",
     slug: "trekking",
     nombre: "Trekking",
+    nombreCompleto: "Bicicletas eléctricas de trekking",
     claim: "Rutas largas con equipaje",
     imagen: "/bikes/fischer-viator-42i.webp",
     imagenPlaceholder: "E-bike de trekking con alforjas en una ruta de gravilla",
@@ -1210,6 +1235,7 @@ const CATEGORIAS_BASE: Omit<Categoria, "modelosCount">[] = [
     id: "cargo",
     slug: "cargo",
     nombre: "Cargo",
+    nombreCompleto: "Bicicletas eléctricas de carga",
     claim: "Lleva niños o la compra sin sudar",
     imagen: "/bikes/fafrees-ff20-cuv.webp",
     imagenPlaceholder: "E-bike de carga con caja delantera transportando a dos niños",
@@ -1253,7 +1279,7 @@ export const EBG_DATA = {
 
   navLinks: [
     { label: "Inicio", href: "/" },
-    { label: "Bicicletas", href: "/bicicletas-electricas/" },
+    { label: "Bicicletas eléctricas", href: "/bicicletas-electricas/" },
     { label: "Comparador", href: "/comparador/" },
     { label: "Calculadoras", href: "/calculadoras/" },
     { label: "Guías", href: "/guias/" },
@@ -1269,10 +1295,10 @@ export const EBG_DATA = {
       id: "guia-motores-bosch-shimano-yamaha",
       slug: "bosch-vs-shimano-vs-yamaha-que-motor-elegir",
       categoria: "Comparativas",
-      titulo: "Bosch vs Shimano vs Yamaha: qué motor de e-bike elegir en 2026",
+      titulo: "Bosch vs Shimano vs Yamaha: qué motor de bicicleta eléctrica elegir en 2026",
+      tituloSeo: "Bosch vs Shimano vs Yamaha: qué motor elegir (2026)",
       resumen:
         "Comparamos par, peso, ruido y autonomía real de los tres motores más habituales del mercado para que sepas cuál encaja con tu forma de rodar.",
-      minutosLectura: 9,
       imagen: "/guias/bosch-vs-shimano-vs-yamaha-que-motor-elegir.webp",
       imagenPlaceholder: "Primer plano de tres motores de e-bike distintos montados en cuadro",
       cuerpo: [
@@ -1290,10 +1316,10 @@ export const EBG_DATA = {
       id: "guia-autonomia-necesaria",
       slug: "como-elegir-la-autonomia-que-necesitas",
       categoria: "Guía de compra",
-      titulo: "Cómo elegir la autonomía que realmente necesitas",
+      titulo: "Cómo elegir la autonomía que necesitas en tu bicicleta eléctrica",
+      tituloSeo: "Cómo elegir la autonomía de tu bicicleta eléctrica",
       resumen:
         "La autonomía anunciada casi nunca coincide con la real. Te explicamos qué factores la reducen y cuántos Wh necesitas según tu ruta.",
-      minutosLectura: 6,
       imagen: "/guias/como-elegir-la-autonomia-que-necesitas.webp",
       imagenPlaceholder: "Indicador de batería de una e-bike mostrado en un display central",
       cuerpo: [
@@ -1309,10 +1335,10 @@ export const EBG_DATA = {
       id: "guia-cuidado-bateria",
       slug: "cuidados-basicos-bateria-e-bike",
       categoria: "Mantenimiento",
-      titulo: "Cuidados básicos de la batería de tu e-bike para que dure más",
+      titulo: "Cuidados básicos de la batería de tu bicicleta eléctrica para que dure más",
+      tituloSeo: "Cómo cuidar la batería de tu bicicleta eléctrica",
       resumen:
         "Temperatura, ciclos de carga y almacenamiento en invierno: los hábitos que más alargan la vida útil de una batería de litio.",
-      minutosLectura: 5,
       imagen: "/guias/cuidados-basicos-bateria-e-bike.webp",
       imagenPlaceholder: "Batería extraíble de e-bike cargándose sobre una mesa de taller",
       cuerpo: [
@@ -1328,20 +1354,70 @@ export const EBG_DATA = {
       id: "guia-normativa-espana",
       slug: "normativa-e-bikes-espana",
       categoria: "Normativa",
-      titulo: "Qué dice la ley española sobre las e-bikes (y qué pasa con las de 45 km/h)",
+      titulo: "Normativa de bicicletas eléctricas en España (2026): casco, seguro y matrícula",
+      tituloSeo: "Normativa de bicicletas eléctricas en España (2026)",
       resumen:
-        "Repasamos la clasificación legal de las bicicletas eléctricas en España, seguro, casco y en qué casos se consideran ciclomotor.",
-      minutosLectura: 7,
+        "Casco, seguro, matrícula y edad mínima para bicicleta eléctrica (EPAC), S-pedelec y patinete, con los cambios de 2026 y enlaces al BOE.",
       imagen: "/guias/normativa-e-bikes-espana.webp",
       imagenPlaceholder: "Señal de tráfico de carril bici junto a una e-bike aparcada",
       cuerpo: [
-        "En España y la UE, una e-bike homologada como EPAC (pedaleo asistido) tiene un motor de hasta 250 W que deja de asistir a partir de 25 km/h. Todas las bicis de dos ruedas de este catálogo, como la COLORWAY BK15 o la ENGWE P275 SE, son de este tipo: legalmente se consideran bicicletas normales.",
-        "Eso significa que no necesitan matrícula, seguro obligatorio ni casco (aunque se recomienda) para circular, y pueden usar carriles bici igual que una bicicleta convencional.",
-        "Las e-bikes de hasta 45 km/h (conocidas como S-pedelec) son una categoría distinta: se consideran ciclomotor, exigen matrícula, seguro, casco homologado de ciclomotor y no pueden circular por carriles bici urbanos en la mayoría de casos. Ninguna bici de este catálogo entra en esta categoría — el triciclo Fafrees F20 Mate tampoco: su límite de 25 km/h lo mantiene dentro del mismo marco EPAC, aunque conviene verificarlo antes de circular con él por ser un vehículo de 3 ruedas.",
-        "Recomendación general aunque no sea obligatoria por ley: un seguro de responsabilidad civil es barato y cubre a terceros en caso de accidente, algo especialmente relevante si la e-bike pesa 20-40 kg y circula a más velocidad media que una bici convencional.",
+        "Una bicicleta eléctrica de pedaleo asistido (EPAC, hasta 250 W y 25 km/h) no necesita matrícula, seguro obligatorio ni carné en España. El casco sí es obligatorio desde el 1 de octubre de 2026 en vías interurbanas para todo el mundo, y en cualquier vía para los menores de 16 años y para quienes trabajan en bici.",
+        { h2: "EPAC, S-pedelec y patinete: qué exige la ley a cada uno" },
+        {
+          tabla: {
+            cabecera: ["", "Bicicleta eléctrica (EPAC)", "S-pedelec (hasta 45 km/h)", "Patinete eléctrico (VMP)"],
+            filas: [
+              ["Qué es", "Ciclo con pedales y motor de hasta 250 W que deja de ayudar antes de los 25 km/h o si dejas de pedalear", "Ciclomotor", "Vehículo de una plaza movido solo por motor eléctrico, de 6 a 25 km/h"],
+              ["Casco", "Obligatorio en vías interurbanas; en cualquier vía si tienes menos de 16 años o trabajas en bici", "Obligatorio y homologado en cualquier vía", "Obligatorio"],
+              ["Seguro", "No obligatorio", "Obligatorio", "Obligatorio para los vehículos personales ligeros"],
+              ["Matrícula", "No", "Sí", "No lleva matrícula, pero sí inscripción en la DGT y etiqueta identificativa"],
+              ["Carné", "No", "Permiso AM o superior", "No"],
+              ["Edad mínima", "Sin edad mínima general", "15 años (permiso AM)", "15 años"],
+              ["Carril bici", "Sí", "Solo si la señalización lo autoriza", "En ciudad, según la ordenanza municipal; fuera de ella, solo por vías ciclistas o vías sin tráfico a motor"],
+            ],
+          },
+        },
+        { h2: "Cuándo es obligatorio el casco en bicicleta eléctrica" },
+        "El Real Decreto 518/2026 cambió el artículo 118 del Reglamento General de Circulación. Desde el 1 de octubre de 2026, el conductor y los ocupantes de una bicicleta deben llevar casco homologado o certificado, bien abrochado, en estos casos:",
+        {
+          lista: [
+            "En vías interurbanas, tengas la edad que tengas. Ya no valen las excepciones anteriores, que el real decreto suprime.",
+            "En todo tipo de vías, también en ciudad, si tienes menos de 16 años.",
+            "En vías urbanas y travesías, si usas la bicicleta para trabajar, por ejemplo como repartidor.",
+          ],
+        },
+        "Si tienes 16 años o más y circulas por ciudad sin que sea tu trabajo, el casco no es obligatorio. Lo recomendamos igualmente.",
+        { h2: "Seguro y matrícula: por qué una EPAC no los necesita" },
+        "La Ley 5/2025 creó un seguro obligatorio para los vehículos personales ligeros, como la mayoría de patinetes, pero excluye de forma expresa a las bicicletas de pedaleo asistido de hasta 250 W y 25 km/h. El Real Decreto 52/2026, en vigor desde el 30 de enero de 2026, creó el registro de esos vehículos en la DGT y también deja fuera a las EPAC.",
+        "Es decir: el seguro y el registro de los patinetes son de enero de 2026, no de octubre, y no afectan a tu bicicleta eléctrica. Aun así, un seguro de responsabilidad civil voluntario puede cubrir los daños que causes a otras personas.",
+        { h2: "Cuándo una bicicleta eléctrica deja de ser una bicicleta" },
+        "Si el motor supera los 250 W, sigue ayudando por encima de 25 km/h o mueve la bici sin que pedalees, no cumple la definición legal de EPAC. Las que asisten hasta 45 km/h (S-pedelec) son ciclomotores: necesitan matrícula, seguro, permiso AM y casco de moto homologado. Además, como cualquier ciclomotor, exigen calzado cerrado en todo tipo de vías y guantes en las interurbanas.",
+        "Todas las bicis de dos ruedas de este catálogo se anuncian con asistencia limitada a 25 km/h. El triciclo Fafrees F20 Mate también, y la definición legal habla de ciclos, no solo de dos ruedas; aun así, comprueba la potencia nominal en su documentación antes de circular con él.",
+        { h2: "Qué más cambió para las bicicletas en octubre de 2026" },
+        {
+          lista: [
+            "En ciudad circularás preferentemente por el centro del carril. Los vehículos a motor que vayan detrás deben dejar al menos 5 metros.",
+            "Si hay carril bici, su uso es preferente, y solo es obligatorio cuando lo indica la señal R-407a.",
+            "Por la acera no se puede circular. Los ayuntamientos pueden permitirlo a niños de hasta 12 años que vayan con un adulto a pie.",
+            "Para llevar a un niño en una bici de una plaza debes ser mayor de edad. El niño puede pesar hasta 22 kg y debe ir en un asiento adicional homologado.",
+            "De noche o con poca visibilidad, en vías interurbanas necesitas al menos un elemento luminoso o reflectante visible a 150 metros.",
+          ],
+        },
+        { h2: "Patinete eléctrico: en qué se diferencia" },
+        "El patinete no es una bicicleta para la ley, sino un vehículo de movilidad personal. Desde el 1 de octubre de 2026 hay que tener 15 años para conducirlo y llevar casco. También debe tener certificado de circulación, estar inscrito en la DGT y llevar etiqueta identificativa. Los que no están certificados y se vendieron antes del 22 de enero de 2024 pueden circular hasta el 22 de enero de 2027, pero también deben inscribirse.",
+        "Esta guía resume la norma estatal y no es asesoramiento legal. Tu ayuntamiento puede añadir reglas sobre aparcamiento, zonas peatonales o aceras-bici, así que consulta su ordenanza.",
+      ],
+      fuentes: [
+        { titulo: "Real Decreto 518/2026: casco, circulación en bicicleta y patinete (BOE)", url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-13889" },
+        { titulo: "Reglamento General de Circulación, texto consolidado (BOE)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514" },
+        { titulo: "Reglamento General de Vehículos: definición de EPAC, ciclomotor y VMP (BOE)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826" },
+        { titulo: "Ley 5/2025: seguro obligatorio de vehículos personales ligeros (BOE)", url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-15424" },
+        { titulo: "Real Decreto 52/2026: registro de vehículos personales ligeros (BOE)", url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-2140" },
+        { titulo: "Reglamento General de Conductores: permiso AM (BOE)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481" },
       ],
       productos: ["b01", "b02"],
       fechaPublicacion: "2026-04-09",
+      fechaActualizacion: "2026-12-25",
     },
   ] as Guia[],
 
@@ -1349,10 +1425,12 @@ export const EBG_DATA = {
     {
       id: "mejores-ebikes-urbanas-2026",
       slug: "mejores-ebikes-urbanas",
-      titulo: "Las mejores e-bikes urbanas de 2026",
+      categoriaId: "urbanas",
+      titulo: "Las mejores bicicletas eléctricas urbanas de 2026",
+      tituloSeo: "Mejores bicicletas eléctricas urbanas de 2026",
       resumen: "Tres perfiles distintos para moverte por ciudad, según lo que dice su ficha técnica: la de más autonomía, la de más par y la de entrada.",
       intro:
-        "No existe «la mejor» e-bike urbana: existe la mejor para tu trayecto y tu presupuesto. Aquí comparamos las tres urbanas de nuestro catálogo según sus especificaciones publicadas, en vez de forzar un único ganador.",
+        "No existe «la mejor» bicicleta eléctrica urbana: existe la mejor para tu trayecto y tu presupuesto. Aquí comparamos las tres urbanas de nuestro catálogo según sus especificaciones publicadas, en vez de forzar un único ganador.",
       criterios: [
         { titulo: "Autonomía anunciada", descripcion: "Km que declara el fabricante para cada modelo." },
         { titulo: "Par motor", descripcion: "Nm del motor, cuando el fabricante lo publica." },
@@ -1383,10 +1461,11 @@ export const EBG_DATA = {
     {
       id: "mejores-ebikes-menos-2000-euros",
       slug: "mejores-ebikes-menos-de-2000-euros",
-      titulo: "Las mejores e-bikes por menos de 2.000 € (2026)",
+      titulo: "Las mejores bicicletas eléctricas por menos de 2.000 € (2026)",
+      tituloSeo: "Mejores bicicletas eléctricas por menos de 2.000 €",
       resumen: "Dónde se recorta a este precio, y qué modelos de nuestro catálogo recortan mejor según sus especificaciones publicadas.",
       intro:
-        "Por debajo de 2.000 € toda e-bike recorta en algo: frenos, batería, componentes o equipamiento. La pregunta útil no es «cuál es perfecta» sino «cuál recorta lo que menos te importa a ti».",
+        "Por debajo de 2.000 € toda bicicleta eléctrica recorta en algo: frenos, batería, componentes o equipamiento. La pregunta útil no es «cuál es perfecta» sino «cuál recorta lo que menos te importa a ti».",
       criterios: [
         { titulo: "Relación autonomía/precio", descripcion: "Km de autonomía estimados por cada euro invertido." },
         { titulo: "Par motor", descripcion: "Nm publicados, cuando el fabricante los confirma." },
@@ -1412,10 +1491,12 @@ export const EBG_DATA = {
     {
       id: "mejores-ebikes-montana-2026",
       slug: "mejores-ebikes-montana-y-gravel",
-      titulo: "Las mejores e-bikes de montaña de 2026",
-      resumen: "La eMTB de nuestro catálogo: 720 Wh, 80 Nm de par y frenos hidráulicos por 1.299 €.",
+      categoriaId: "montana",
+      titulo: "Las mejores bicicletas eléctricas de montaña de 2026",
+      tituloSeo: "Mejores bicicletas eléctricas de montaña (2026)",
+      resumen: "De momento solo hemos analizado una bicicleta eléctrica de montaña: 720 Wh, 80 Nm de par y frenos hidráulicos por 1.299 €.",
       intro:
-        "Nuestra selección de eMTB analizada por lo que realmente publica el fabricante — batería, suspensión, frenos y precio.",
+        "Por ahora esta selección tiene una sola candidata: la Antgooat Speedy 29\", la única bicicleta eléctrica de montaña que hemos analizado. Te contamos qué publica el fabricante sobre batería, suspensión, frenos y precio, y qué mirar si la comparas con otras.",
       criterios: [
         { titulo: "Batería y suspensión", descripcion: "Wh disponibles y si la suspensión es delantera o doble." },
         { titulo: "Frenos y transmisión", descripcion: "Tipo de frenos y número de marchas, cuando están confirmados." },
@@ -1439,7 +1520,9 @@ export const EBG_DATA = {
     {
       id: "mejores-ebikes-plegables-maletero-2026",
       slug: "mejores-ebikes-plegables-para-el-maletero",
-      titulo: "Las 3 mejores e-bikes plegables para meter en el maletero",
+      categoriaId: "plegables",
+      titulo: "Las 3 mejores bicicletas eléctricas plegables para el maletero",
+      tituloSeo: "Mejores bicicletas eléctricas plegables para el maletero",
       resumen: "Las plegables de nuestro catálogo ordenadas por lo que de verdad importa para el coche: cuánto pesan al levantarlas y si se pliegan al 100 %.",
       intro:
         "Para el maletero, la ficha que más importa no es la autonomía: es el peso (lo que vas a levantar cada vez) y si el fabricante la llama «plegable» de verdad o «semiplegable». Aquí van las tres plegables destacadas de nuestro catálogo con esos datos claros, sin asumir tamaños de maletero que no hemos podido confirmar.",
@@ -1464,7 +1547,7 @@ export const EBG_DATA = {
         },
         {
           pregunta: "¿Cuánto pesa una e-bike plegable normal?",
-          respuesta: "Entre las plegables de nuestro catálogo, el rango va de 18 a 25 kg. Cuanto menos peses tú, más relevante es fijarte en ese dato antes de elegir.",
+          respuesta: "Las tres plegables de esta selección van de 19 a 29 kg. Si vas a levantarla a menudo, mira ese dato antes de elegir.",
         },
       ],
       imagenPlaceholder: "E-bike plegable junto al maletero abierto de un coche",
@@ -1472,10 +1555,12 @@ export const EBG_DATA = {
     {
       id: "mejores-ebikes-cargo-ninos-2026",
       slug: "mejores-ebikes-de-carga-para-llevar-ninos",
-      titulo: "Las mejores e-bikes de carga para llevar niños al cole",
-      resumen: "Triciclo o cargo compacta: las dos cargo de nuestro catálogo comparadas por estabilidad y carga máxima, no solo por precio.",
+      categoriaId: "cargo",
+      titulo: "Las mejores bicicletas eléctricas de carga para llevar niños al cole",
+      tituloSeo: "Mejores bicicletas eléctricas de carga para llevar niños",
+      resumen: "Triciclo o cargo compacta: dos opciones de nuestro catálogo comparadas por estabilidad y carga máxima, no solo por precio.",
       intro:
-        "Para llevar niños, la pregunta no es solo «cuánto carga» — es si necesitas mantener el equilibrio con ese peso detrás o delante. Comparamos las dos cargo de nuestro catálogo por carga máxima, tipo de cuadro y lo que declara cada fabricante.",
+        "Para llevar niños, la pregunta no es solo «cuánto carga» — es si necesitas mantener el equilibrio con ese peso detrás o delante. Comparamos dos modelos de carga de nuestro catálogo por carga máxima, tipo de cuadro y lo que declara cada fabricante.",
       criterios: [
         { titulo: "Estabilidad", descripcion: "Triciclo (no requiere equilibrio) frente a cargo de dos ruedas longtail o compacta." },
         { titulo: "Carga máxima", descripcion: "Kg que admite el fabricante entre conductor, niños y carga." },
@@ -1492,7 +1577,7 @@ export const EBG_DATA = {
         },
         {
           pregunta: "¿Qué carga máxima necesito para dos niños?",
-          respuesta: "Depende del peso de los niños y de si además llevas mochilas o compra. Las cargo de este catálogo admiten hasta 200 kg entre conductor, niños y carga; comprueba siempre la cifra del fabricante para tu caso concreto.",
+          respuesta: "Depende del peso de los niños y de si además llevas mochilas o compra. Los modelos de esta selección admiten hasta 180 o 200 kg entre conductor, niños y carga; comprueba siempre la cifra del fabricante para tu caso concreto.",
         },
         {
           pregunta: "¿Necesito más par motor si llevo niños?",
@@ -1504,7 +1589,8 @@ export const EBG_DATA = {
     {
       id: "mejores-ebikes-baratas-frenos-hidraulicos-2026",
       slug: "mejores-ebikes-baratas-con-frenos-hidraulicos",
-      titulo: "Las e-bikes más baratas con frenos hidráulicos confirmados",
+      titulo: "Las bicicletas eléctricas más baratas con frenos hidráulicos confirmados",
+      tituloSeo: "Bicicletas eléctricas baratas con frenos hidráulicos",
       resumen: "No todas las e-bikes de entrada tienen frenos hidráulicos — muchas fichas ni siquiera confirman el tipo. Estas tres sí lo confirman, ordenadas de menor a mayor precio.",
       intro:
         "En e-bikes de entrada, los frenos son de lo primero que se recorta: muchas fichas económicas ni siquiera especifican si son hidráulicos o mecánicos. Estas son las tres bicis más baratas de nuestro catálogo con frenos hidráulicos confirmados por el fabricante, no asumidos.",
@@ -1539,7 +1625,7 @@ export const EBG_DATA = {
       nombre: "Casco urbano homologado",
       categoria: "Seguridad",
       precioAprox: 45,
-      nota: "No es obligatorio por ley en e-bikes de hasta 25 km/h, pero reduce muchísimo el riesgo en caso de caída.",
+      nota: "Desde octubre de 2026 es obligatorio en vías interurbanas, y en cualquier vía para menores de 16 años. En ciudad no lo es para el resto, salvo que trabajes en bici, pero reduce el riesgo de lesión en una caída.",
       paraQue: "Protección en trayectos urbanos y commuting diario.",
       imagenPlaceholder: "Casco de bicicleta urbano en color mate sobre una mesa",
     },

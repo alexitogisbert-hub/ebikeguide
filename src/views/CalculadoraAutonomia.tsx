@@ -10,7 +10,7 @@ export function metadata(lang: Lang) {
   const { t } = i18n(lang);
   return pageMetadata({
     lang,
-    title: t("Calculadora de autonomía de e-bikes | eBikeGuide", "E-bike range calculator | eBikeGuide"),
+    title: t("Calculadora de autonomía de bicicletas eléctricas", "E-bike range calculator"),
     description: t("Estima cuántos km puedes hacer con tu e-bike según la batería, tu peso, el terreno y el nivel de asistencia.", "Estimate how many km you can ride on your e-bike based on the battery, your weight, the terrain and the assistance level."),
     path: "/calculadoras/autonomia/",
   });
@@ -37,7 +37,7 @@ export function CalculadoraAutonomia({ lang }: { lang: Lang }) {
       <main>
         <PageHeader
           eyebrow={t("Calculadora", "Calculator")}
-          title={t("Calcula la autonomía real de una e-bike", "Calculate the real range of an e-bike")}
+          title={t("Calcula la autonomía real de una bicicleta eléctrica", "Calculate the real range of an e-bike")}
           intro={t("La cifra de autonomía de una ficha técnica rara vez coincide con la real. Ajusta batería, peso, terreno y asistencia para ver un rango más realista.", "The range on a spec sheet rarely matches the real one. Set the battery, weight, terrain and assistance to see a more realistic figure.")}
         />
 

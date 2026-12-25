@@ -34,7 +34,7 @@ export function BikeShowcaseCard() {
     <div className="animate-ebg-in flex h-full flex-col justify-between rounded-3xl bg-dark p-5 text-white sm:p-10">
       <div>
         <h2 className="text-2xl font-extrabold tracking-[-0.02em] sm:text-[28px]">
-          <SinCortar>{t("Las mejores e-bikes según tu perfil", "The best e-bikes for you")}</SinCortar>
+          <SinCortar>{t("Las mejores bicicletas eléctricas según tu perfil", "The best e-bikes for you")}</SinCortar>
         </h2>
         <p className="mt-2 max-w-[38ch] text-[15px] text-white/70 sm:mt-3 sm:text-sm sm:text-white/65">
           {t("Responde 7 preguntas sobre tu uso y presupuesto y te mostramos las bicicletas mejor puntuadas para ti, con el desglose completo de la nota.", "Answer 7 questions about how you ride and your budget, and we will show you the top-rated bikes for you, with a full breakdown of the score.")}

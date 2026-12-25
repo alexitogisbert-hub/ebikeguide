@@ -9,8 +9,8 @@ export function metadata(lang: Lang) {
   const { t } = i18n(lang);
   return pageMetadata({
     lang,
-    title: t("Metodología | eBikeGuide", "Methodology | eBikeGuide"),
-    description: t("Cómo calculamos la puntuación de cada e-bike: los criterios, sus pesos y de dónde sale la evidencia.", "How we calculate each e-bike's score: the criteria, their weights and where the evidence comes from."),
+    title: t("Metodología", "Methodology"),
+    description: t("Cómo calculamos la puntuación de cada bicicleta eléctrica: los criterios, sus pesos y de dónde sale la evidencia.", "How we calculate each e-bike's score: the criteria, their weights and where the evidence comes from."),
     path: "/metodologia/",
   });
 }
@@ -33,7 +33,7 @@ export function Metodologia({ lang }: { lang: Lang }) {
       <main>
         <PageHeader
           eyebrow={t("Metodología", "Methodology")}
-          title={t("Cómo puntuamos cada e-bike", "How we score each e-bike")}
+          title={t("Cómo puntuamos cada bicicleta eléctrica", "How we score each e-bike")}
           intro={t("Los pesos varían según la categoría de la bici — lo que importa en una plegable no es lo mismo que en una de montaña.", "The weights depend on the bike's category: what matters on a folding bike is not the same as on a mountain bike.")}
         />
 

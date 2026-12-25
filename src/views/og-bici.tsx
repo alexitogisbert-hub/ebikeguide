@@ -62,7 +62,7 @@ export function ogBici(lang: Lang, slug: string) {
               letterSpacing: -2,
             }}
           >
-            {t(`E-bikes ${categoria.nombre.toLowerCase()}`, `${categoria.nombre} e-bikes`)}
+            {categoria.nombreCompleto}
           </div>
 
           <div
@@ -74,7 +74,7 @@ export function ogBici(lang: Lang, slug: string) {
               maxWidth: 820,
             }}
           >
-            {`${categoria.modelosCount} ${t("modelos comparados", "models compared")}`}
+            {`${categoria.modelosCount} ${categoria.modelosCount === 1 ? t("modelo en el catálogo", "model in the catalogue") : t("modelos en el catálogo", "models in the catalogue")}`}
           </div>
         </div>
       ),
