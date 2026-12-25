@@ -1,0 +1,1 @@
+# 2026-12-25: sin instantánea. Su robots.txt no declara sitemap y /sitemap.xml no devolvió ninguna URL.

@@ -9,8 +9,8 @@ export function metadata(lang: Lang) {
   const { t } = i18n(lang);
   return pageMetadata({
     lang,
-    title: t("Calculadoras para e-bikes | eBikeGuide", "E-bike calculators | eBikeGuide"),
-    description: t("Herramientas para estimar la autonomía real de una e-bike según tu peso, terreno y nivel de asistencia.", "Tools to estimate the real range of an e-bike based on your weight, terrain and assistance level."),
+    title: t("Calculadoras para bicicletas eléctricas", "E-bike calculators"),
+    description: t("Herramientas para estimar la autonomía real de una bicicleta eléctrica según tu peso, terreno y nivel de asistencia.", "Tools to estimate the real range of an e-bike based on your weight, terrain and assistance level."),
     path: "/calculadoras/",
   });
 }
@@ -21,7 +21,7 @@ export function Calculadoras({ lang }: { lang: Lang }) {
     <>
       <Header />
       <main>
-        <PageHeader eyebrow={t("Calculadoras", "Calculators")} title={t("Calculadoras", "Calculators")} intro={t("Herramientas rápidas para decidir con datos.", "Quick tools to help you decide with data.")} />
+        <PageHeader eyebrow={t("Calculadoras", "Calculators")} title={t("Calculadoras para bicicletas eléctricas", "E-bike calculators")} intro={t("Herramientas rápidas para decidir con datos.", "Quick tools to help you decide with data.")} />
         <div className="mx-auto max-w-[1280px] px-5 pb-10 sm:px-8 sm:pb-16">
           <Link
             href={l("/calculadoras/autonomia/")}

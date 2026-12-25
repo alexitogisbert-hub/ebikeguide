@@ -10,7 +10,7 @@ export function metadata(lang: Lang) {
   const { t } = i18n(lang);
   return pageMetadata({
     lang,
-    title: t("Política de cookies | eBikeGuide", "Cookie policy | eBikeGuide"),
+    title: t("Política de cookies", "Cookie policy"),
     description: t("Qué guardamos en tu navegador, por qué, y qué pasa cuando sales hacia una tienda.", "What we store in your browser, why, and what happens when you leave for a shop."),
     path: "/cookies/",
   });

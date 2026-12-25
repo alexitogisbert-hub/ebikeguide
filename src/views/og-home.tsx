@@ -36,7 +36,7 @@ export function ogHome(lang: Lang) {
             letterSpacing: -2,
           }}
         >
-          {t("Encuentra tu e-bike ideal", "Find your ideal e-bike")}
+          {t("Encuentra tu bicicleta eléctrica ideal", "Find your ideal e-bike")}
         </div>
 
         <div

@@ -3,3 +3,11 @@
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
+
+# El subdominio de Netlify sirve la misma web: se redirige al dominio propio. Solo coincide con este
+# host exacto, así que los deploy previews (deploy-preview-N--ebike-guide.netlify.app) no cambian.
+[[redirects]]
+  from = "https://ebike-guide.netlify.app/*"
+  to = "https://ebikeguide.es/:splat"
+  status = 301
+  force = true

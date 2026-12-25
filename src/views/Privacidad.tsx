@@ -10,7 +10,7 @@ export function metadata(lang: Lang) {
   const { t } = i18n(lang);
   return pageMetadata({
     lang,
-    title: t("Política de privacidad | eBikeGuide", "Privacy policy | eBikeGuide"),
+    title: t("Política de privacidad", "Privacy policy"),
     description: t("Qué datos guardamos, dónde se guardan y qué pasa cuando sigues un enlace hacia una tienda.", "What data we store, where it is kept and what happens when you follow a link to a shop."),
     path: "/privacidad/",
   });

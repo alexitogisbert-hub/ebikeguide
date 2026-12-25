@@ -25,7 +25,7 @@ export const BIKES_EN: Record<string, BikeTexto> = {
     noEsPara: "Anyone who wants a light bike: at 39 kg with a steel frame, it is one of the heaviest in the catalogue.",
     porQue: "€600 with a 540 Wh battery, 7 speeds, disc brakes, front suspension and lights.",
     analisis:
-      "This is the cheapest city bike in the catalogue (€600) and it comes with a 540 Wh battery (36V 15Ah) and an estimated range of 40 to 80 km depending on conditions. It has 26 × 2.125\" wheels, a high-carbon steel frame, 7 speeds, disc brakes and a front suspension fork. It weighs 39 kg, by far the heaviest of the city bikes, a direct result of the steel frame. Maximum load is 120 kg. A pump, a multifunction LCD display and front and rear lights are included.",
+      "This is the cheapest city bike in the catalogue (€600) and it comes with a 540 Wh battery (36V 15Ah) and an estimated range of 40 to 80 km depending on conditions. It has 26 × 2.125\" wheels, a high-carbon steel frame, 7 speeds, disc brakes and a front suspension fork. It weighs 39 kg, the heaviest of the city bikes, a direct result of the steel frame. Maximum load is 120 kg. A pump, a multifunction LCD display and front and rear lights are included.",
     pros: [
       "€600, the cheapest city bike in the catalogue",
       "540 Wh battery with an estimated range of 40-80 km",
@@ -281,7 +281,6 @@ export const BIKES_EN: Record<string, BikeTexto> = {
     imagenPlaceholder: "Fafrees FF20 CUV with wide tyres on a residential street",
   },
   b14: {
-    modelo: "F20 Mate [Official]",
     motor: "Rear hub motor with differential, 65 Nm",
     cambios: "Single speed",
     frenos: "Hydraulic disc, 180 mm + parking brake (triple)",
@@ -325,18 +324,19 @@ export const BIKES_EN: Record<string, BikeTexto> = {
   },
 };
 
-export const CATEGORIAS_EN: Record<string, Pick<Categoria, "nombre" | "claim" | "imagenPlaceholder">> = {
-  urbanas: { nombre: "City", claim: "For everyday city riding", imagenPlaceholder: "City cyclist on an e-bike crossing a bike lane" },
-  plegables: { nombre: "Folding", claim: "They fold and fit anywhere", imagenPlaceholder: "Folding e-bike next to a backpack on a train platform" },
-  montana: { nombre: "Mountain", claim: "Motor and suspension for the mud", imagenPlaceholder: "Mountain e-bike climbing a forest trail" },
-  trekking: { nombre: "Trekking", claim: "Long rides with luggage", imagenPlaceholder: "Trekking e-bike with panniers on a gravel route" },
-  cargo: { nombre: "Cargo", claim: "Carry kids or shopping without breaking a sweat", imagenPlaceholder: "Cargo e-bike carrying children" },
+export const CATEGORIAS_EN: Record<string, Pick<Categoria, "nombre" | "nombreCompleto" | "claim" | "imagenPlaceholder">> = {
+  urbanas: { nombre: "City", nombreCompleto: "City e-bikes", claim: "For everyday city riding", imagenPlaceholder: "City cyclist on an e-bike crossing a bike lane" },
+  plegables: { nombre: "Folding", nombreCompleto: "Folding e-bikes", claim: "They fold and fit anywhere", imagenPlaceholder: "Folding e-bike next to a backpack on a train platform" },
+  montana: { nombre: "Mountain", nombreCompleto: "Mountain e-bikes", claim: "Motor and suspension for the mud", imagenPlaceholder: "Mountain e-bike climbing a forest trail" },
+  trekking: { nombre: "Trekking", nombreCompleto: "Trekking e-bikes", claim: "Long rides with luggage", imagenPlaceholder: "Trekking e-bike with panniers on a gravel route" },
+  cargo: { nombre: "Cargo", nombreCompleto: "Cargo e-bikes", claim: "Carry kids or shopping without breaking a sweat", imagenPlaceholder: "Cargo e-bike carrying children" },
 };
 
-export const GUIAS_EN: Record<string, Pick<Guia, "categoria" | "titulo" | "resumen" | "cuerpo" | "imagenPlaceholder">> = {
+export const GUIAS_EN: Record<string, Pick<Guia, "categoria" | "titulo" | "tituloSeo" | "resumen" | "cuerpo" | "fuentes" | "imagenPlaceholder">> = {
   "guia-motores-bosch-shimano-yamaha": {
     categoria: "Comparisons",
     titulo: "Bosch vs Shimano vs Yamaha: which e-bike motor to choose in 2026",
+    tituloSeo: "Bosch vs Shimano vs Yamaha: Which E-Bike Motor?",
     resumen:
       "We compare the torque, weight, noise and real range of the three most common motors on the market, so you know which one suits the way you ride.",
     imagenPlaceholder: "Close-up of three different e-bike motors mounted on frames",
@@ -350,7 +350,8 @@ export const GUIAS_EN: Record<string, Pick<Guia, "categoria" | "titulo" | "resum
   },
   "guia-autonomia-necesaria": {
     categoria: "Buying guide",
-    titulo: "How to choose the range you really need",
+    titulo: "How to choose the range you really need on your e-bike",
+    tituloSeo: "How to Choose the Right E-Bike Range",
     resumen:
       "The advertised range almost never matches the real one. We explain what reduces it and how many Wh you need for your route.",
     imagenPlaceholder: "E-bike battery indicator shown on a central display",
@@ -364,6 +365,7 @@ export const GUIAS_EN: Record<string, Pick<Guia, "categoria" | "titulo" | "resum
   "guia-cuidado-bateria": {
     categoria: "Maintenance",
     titulo: "Basic e-bike battery care to make it last longer",
+    tituloSeo: "How to Look After Your E-Bike Battery",
     resumen: "Temperature, charging cycles and winter storage: the habits that do most to extend the life of a lithium battery.",
     imagenPlaceholder: "Removable e-bike battery charging on a workshop table",
     cuerpo: [
@@ -375,19 +377,70 @@ export const GUIAS_EN: Record<string, Pick<Guia, "categoria" | "titulo" | "resum
   },
   "guia-normativa-espana": {
     categoria: "Regulations",
-    titulo: "What Spanish law says about e-bikes (and what about the 45 km/h ones)",
-    resumen: "We go through the legal classification of electric bikes in Spain, insurance, helmets and when they count as a moped.",
+    titulo: "E-bike laws in Spain (2026): helmet, insurance and number plate",
+    tituloSeo: "E-Bike Laws in Spain (2026): Helmet and Insurance",
+    resumen:
+      "Helmet, insurance, number plate and minimum age for e-bikes (EPAC), S-pedelecs and e-scooters in Spain, with the 2026 changes and links to the official gazette.",
     imagenPlaceholder: "Bike lane road sign next to a parked e-bike",
     cuerpo: [
-      "In Spain and the EU, an e-bike approved as an EPAC (pedal-assisted) has a motor of up to 250 W that stops assisting above 25 km/h. All the two-wheeled bikes in this catalogue, such as the COLORWAY BK15 or the ENGWE P275 SE, are of this type: legally, they count as normal bicycles.",
-      "That means they do not need a number plate, compulsory insurance or a helmet (although one is recommended) to be ridden, and they can use bike lanes just like a conventional bicycle.",
-      "E-bikes that assist up to 45 km/h (known as S-pedelecs) are a different category: they count as mopeds, require a number plate, insurance and an approved moped helmet, and cannot use city bike lanes in most cases. No bike in this catalogue falls into this category, and neither does the Fafrees F20 Mate tricycle: its 25 km/h limit keeps it within the same EPAC framework, although it is worth checking before riding it because it is a 3-wheeled vehicle.",
-      "One general recommendation, even if the law does not require it: third-party liability insurance is cheap and covers other people in an accident. That matters more when the e-bike weighs 20-40 kg and travels at a higher average speed than a conventional bike.",
+      "A pedal-assisted electric bike (EPAC, up to 250 W and 25 km/h) needs no number plate, compulsory insurance or licence in Spain. A helmet has been compulsory since 1 October 2026 for everyone on interurban roads, and on every road for under-16s and for people who ride for work.",
+      { h2: "EPAC, S-pedelec and e-scooter: what the law requires" },
+      {
+        tabla: {
+          cabecera: ["", "Electric bike (EPAC)", "S-pedelec (up to 45 km/h)", "E-scooter (VMP)"],
+          filas: [
+            ["What it is", "A cycle with pedals and a motor of up to 250 W that stops helping before 25 km/h or when you stop pedalling", "A moped", "A single-seat vehicle driven only by an electric motor, from 6 to 25 km/h"],
+            ["Helmet", "Compulsory on interurban roads; on every road if you are under 16 or ride for work", "Compulsory and type-approved on every road", "Compulsory"],
+            ["Insurance", "Not compulsory", "Compulsory", "Compulsory for “light personal vehicles”"],
+            ["Number plate", "No", "Yes", "No plate, but it must be registered with the DGT and carry an ID label"],
+            ["Licence", "No", "AM licence or higher", "No"],
+            ["Minimum age", "No general minimum age", "15 (AM licence)", "15"],
+            ["Bike lanes", "Yes", "Only where signs allow it", "In town, depending on local by-laws; elsewhere, only on cycle routes or roads closed to motor traffic"],
+          ],
+        },
+      },
+      { h2: "When a helmet is compulsory on an electric bike" },
+      "Royal Decree 518/2026 changed article 118 of Spain's General Traffic Regulations. Since 1 October 2026, the rider and any passengers on a bicycle must wear an approved or certified helmet, properly fastened, in these cases:",
+      {
+        lista: [
+          "On interurban roads, whatever your age. The previous exceptions no longer apply: the decree removes them.",
+          "On every type of road, including in town, if you are under 16.",
+          "On urban roads and through-roads, if you use the bicycle for work, for example as a courier.",
+        ],
+      },
+      "If you are 16 or over and ride in town, and it is not your job, a helmet is not compulsory. We still recommend one.",
+      { h2: "Insurance and number plate: why an EPAC does not need them" },
+      "Law 5/2025 created compulsory insurance for light personal vehicles, such as most e-scooters, but it expressly excludes pedal-assisted bicycles of up to 250 W and 25 km/h. Royal Decree 52/2026, in force since 30 January 2026, created the DGT register for those vehicles and also leaves EPACs out.",
+      "In other words, the insurance and register for e-scooters date from January 2026, not October, and do not affect your electric bike. Even so, voluntary third-party liability insurance can cover damage you cause to other people.",
+      { h2: "When an electric bike stops being a bicycle" },
+      "If the motor exceeds 250 W, keeps helping above 25 km/h or moves the bike without pedalling, it does not meet the legal definition of an EPAC. Bikes that assist up to 45 km/h (S-pedelecs) are mopeds: they need a number plate, insurance, an AM licence and a type-approved motorcycle helmet. Like any moped, they also require closed shoes on every road and gloves on interurban roads.",
+      "All the two-wheeled bikes in this catalogue are advertised with assistance limited to 25 km/h. So is the Fafrees F20 Mate tricycle, and the legal definition refers to cycles, not only two-wheelers; even so, check the rated power in its documents before riding it.",
+      { h2: "What else changed for bicycles in October 2026" },
+      {
+        lista: [
+          "In town you should preferably ride in the centre of the lane. Motor vehicles behind you must keep at least 5 metres away.",
+          "If there is a bike lane, using it is preferred, and it is compulsory only where the R-407a sign says so.",
+          "Riding on the pavement is not allowed. Town councils may allow it for children up to 12 accompanied by an adult on foot.",
+          "To carry a child on a single-seat bike you must be an adult. The child can weigh up to 22 kg and must ride in an approved additional seat.",
+          "At night or in poor visibility, on interurban roads you need at least one light or reflective item visible from 150 metres.",
+        ],
+      },
+      { h2: "E-scooters: how they differ" },
+      "In law, an e-scooter is not a bicycle but a personal mobility vehicle. Since 1 October 2026 you must be 15 to ride one and wear a helmet. It must also have a circulation certificate, be registered with the DGT and carry an ID label. Uncertified ones sold before 22 January 2024 can be used until 22 January 2027, but they must be registered too.",
+      "This guide summarises national rules and is not legal advice. Your town council can add rules on parking, pedestrian areas or pavement bike lanes, so check its by-laws.",
+    ],
+    fuentes: [
+      { titulo: "Royal Decree 518/2026: helmets, cycling and e-scooters (BOE, in Spanish)", url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-13889" },
+      { titulo: "General Traffic Regulations, consolidated text (BOE, in Spanish)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514" },
+      { titulo: "General Vehicle Regulations: definitions of EPAC, moped and VMP (BOE, in Spanish)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-1999-1826" },
+      { titulo: "Law 5/2025: compulsory insurance for light personal vehicles (BOE, in Spanish)", url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-15424" },
+      { titulo: "Royal Decree 52/2026: register of light personal vehicles (BOE, in Spanish)", url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-2140" },
+      { titulo: "General Driver Regulations: AM licence (BOE, in Spanish)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481" },
     ],
   },
 };
 
-type MejorTexto = Pick<Mejor, "titulo" | "resumen" | "intro" | "criterios" | "faq" | "imagenPlaceholder"> & {
+type MejorTexto = Pick<Mejor, "titulo" | "tituloSeo" | "resumen" | "intro" | "criterios" | "faq" | "imagenPlaceholder"> & {
   /** Motivo de cada ganadora, por id de bici. */
   motivos: Record<string, string>;
 };
@@ -395,6 +448,7 @@ type MejorTexto = Pick<Mejor, "titulo" | "resumen" | "intro" | "criterios" | "fa
 export const MEJORES_EN: Record<string, MejorTexto> = {
   "mejores-ebikes-urbanas-2026": {
     titulo: "The best city e-bikes of 2026",
+    tituloSeo: "Best City E-Bikes of 2026",
     resumen: "Three different profiles for getting around town, based on their specs: the longest range, the highest torque and the entry-level pick.",
     intro:
       "There is no single “best” city e-bike: there is a best one for your route and your budget. Here we compare the three city bikes in our catalogue by their published specs instead of forcing a single winner.",
@@ -427,6 +481,7 @@ export const MEJORES_EN: Record<string, MejorTexto> = {
   },
   "mejores-ebikes-menos-2000-euros": {
     titulo: "The best e-bikes under €2,000 (2026)",
+    tituloSeo: "Best E-Bikes Under €2,000 (2026)",
     resumen: "Where corners are cut at this price, and which models in our catalogue cut them best according to their published specs.",
     intro:
       "Under €2,000, every e-bike cuts corners somewhere: brakes, battery, components or equipment. The useful question is not “which one is perfect” but “which one cuts what matters least to you”.",
@@ -454,8 +509,9 @@ export const MEJORES_EN: Record<string, MejorTexto> = {
   },
   "mejores-ebikes-montana-2026": {
     titulo: "The best mountain e-bikes of 2026",
-    resumen: "The e-MTB in our catalogue: 720 Wh, 80 Nm of torque and hydraulic brakes for €1,299.",
-    intro: "Our e-MTB pick, analysed by what the manufacturer actually publishes: battery, suspension, brakes and price.",
+    tituloSeo: "Best Mountain E-Bikes (2026)",
+    resumen: "So far we have analysed only one mountain e-bike: 720 Wh, 80 Nm of torque and hydraulic brakes for €1,299.",
+    intro: "For now this selection has a single candidate: the Antgooat Speedy 29\", the only mountain e-bike we have analysed. Here is what the manufacturer publishes about its battery, suspension, brakes and price, and what to look at if you compare it with others.",
     criterios: [
       { titulo: "Battery and suspension", descripcion: "Available Wh and whether the suspension is front-only or full." },
       { titulo: "Brakes and drivetrain", descripcion: "Brake type and number of gears, when confirmed." },
@@ -476,6 +532,7 @@ export const MEJORES_EN: Record<string, MejorTexto> = {
   },
   "mejores-ebikes-plegables-maletero-2026": {
     titulo: "The 3 best folding e-bikes for your car boot",
+    tituloSeo: "Best Folding E-Bikes for Your Car Boot",
     resumen: "Folding bikes from our catalogue, ordered by what really matters for the car: how much they weigh when you lift them and whether they fold completely.",
     intro:
       "For a car boot, the spec that matters most is not range: it is the weight (what you will lift every time) and whether the bike really folds or is only “semi-folding”. Here are three standout folding bikes from our catalogue with those facts made clear, without assuming boot sizes we could not confirm.",
@@ -507,6 +564,7 @@ export const MEJORES_EN: Record<string, MejorTexto> = {
   },
   "mejores-ebikes-cargo-ninos-2026": {
     titulo: "The best cargo e-bikes for the school run",
+    tituloSeo: "Best Cargo E-Bikes for Carrying Children",
     resumen: "Tricycle or compact cargo bike: two options from our catalogue compared by stability and maximum load, not just price.",
     intro:
       "When you carry children, the question is not just “how much can it carry”: it is whether you need to keep your balance with that weight behind or in front of you. We compare two load-carrying models from our catalogue by maximum load, frame type and what each manufacturer claims.",
@@ -537,6 +595,7 @@ export const MEJORES_EN: Record<string, MejorTexto> = {
   },
   "mejores-ebikes-baratas-frenos-hidraulicos-2026": {
     titulo: "The cheapest e-bikes with confirmed hydraulic brakes",
+    tituloSeo: "Cheap E-Bikes with Hydraulic Brakes",
     resumen: "Not every entry-level e-bike has hydraulic brakes, and many listings do not even confirm the type. These three do, ordered from lowest to highest price.",
     intro:
       "On entry-level e-bikes, brakes are one of the first things to be cut: many budget listings do not even say whether they are hydraulic or mechanical. These are three of the most affordable bikes in our catalogue with hydraulic brakes confirmed by the manufacturer, not assumed.",
@@ -568,7 +627,7 @@ export const ACCESORIOS_EN: Record<string, Pick<Accesorio, "nombre" | "categoria
   "acc-casco-urbano": {
     nombre: "Certified city helmet",
     categoria: "Safety",
-    nota: "Not required by law on e-bikes limited to 25 km/h, but it greatly reduces the risk in a fall.",
+    nota: "Since October 2026 it is compulsory on interurban roads, and on every road for under-16s. In town it is not for everyone else, unless you ride for work, but it reduces the risk of injury in a fall.",
     paraQue: "Protection on city trips and daily commutes.",
     imagenPlaceholder: "Matt city bike helmet on a table",
   },
@@ -632,7 +691,7 @@ export const TRUST_ITEMS_EN = [
 
 export const NAV_EN: Record<string, string> = {
   "/": "Home",
-  "/bicicletas-electricas/": "Bikes",
+  "/bicicletas-electricas/": "Electric bikes",
   "/comparador/": "Compare",
   "/calculadoras/": "Calculators",
   "/guias/": "Guides",

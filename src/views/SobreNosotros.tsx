@@ -10,7 +10,7 @@ export function metadata(lang: Lang) {
   const { t } = i18n(lang);
   return pageMetadata({
     lang,
-    title: t("Sobre Nosotros y Transparencia | eBikeGuide", "About Us and Transparency | eBikeGuide"),
+    title: t("Sobre Nosotros y Transparencia", "About Us and Transparency"),
     description:
       t("Quiénes hay detrás de eBikeGuide, cómo puntuamos cada bicicleta eléctrica con nuestro propio algoritmo y cómo nos financiamos de forma transparente a través de Amazon Associates.", "Who is behind eBikeGuide, how we score each electric bike with our own algorithm and how we are openly funded through Amazon Associates."),
     path: "/sobre-nosotros/",
@@ -84,7 +84,7 @@ export function SobreNosotros({ lang }: { lang: Lang }) {
             <section>
               <h2 className="text-lg font-bold text-ink">¿Cómo analizamos y puntuamos las bicicletas?</h2>
               <p className="mt-2 text-mut">
-                En internet hay muchas comparativas donde las notas se ponen "a ojo". Nosotros no
+                En internet hay muchas comparativas donde las notas se ponen «a ojo». Nosotros no
                 hacemos eso. Hemos desarrollado un{" "}
                 <strong className="font-semibold text-ink">algoritmo de evaluación propio</strong> que
                 juzga cada bicicleta de forma justa y rigurosa según su categoría.

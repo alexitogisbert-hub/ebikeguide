@@ -9,7 +9,7 @@ export function metadata(lang: Lang) {
   const { t } = i18n(lang);
   return pageMetadata({
     lang,
-    title: t("Accesorios para e-bikes | eBikeGuide", "E-bike accessories | eBikeGuide"),
+    title: t("Accesorios para bicicletas eléctricas", "E-bike accessories"),
     description: t("Casco, candado, luces, alforjas y otros accesorios recomendados para tu bicicleta eléctrica.", "Helmet, lock, lights, panniers and other recommended accessories for your electric bike."),
     path: "/accesorios/",
   });
@@ -23,7 +23,7 @@ export function Accesorios({ lang }: { lang: Lang }) {
       <main>
         <PageHeader
           eyebrow={t("Accesorios", "Accessories")}
-          title={t("Accesorios para tu e-bike", "Accessories for your e-bike")}
+          title={t("Accesorios para tu bicicleta eléctrica", "Accessories for your e-bike")}
           intro={t("Lo esencial para usar tu bicicleta eléctrica con más seguridad y comodidad, con precio aproximado orientativo.", "The essentials for riding your electric bike more safely and comfortably, with approximate prices.")}
         />
         <div className="mx-auto max-w-[1280px] px-5 pb-10 sm:px-8 sm:pb-16">

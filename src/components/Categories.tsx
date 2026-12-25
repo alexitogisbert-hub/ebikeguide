@@ -26,7 +26,7 @@ export function Categories() {
         {data.categorias.map((cat) => (
           <Link
             key={cat.id}
-            href={l(`/bicicletas-electricas/?categoria=${cat.slug}`)}
+            href={l(`/bicicletas-electricas/${cat.slug}/`)}
             className="group overflow-hidden rounded-2xl border border-line transition-transform duration-200 hover:-translate-y-1 hover:shadow-lg"
           >
             {cat.imagen ? (
@@ -37,7 +37,7 @@ export function Categories() {
               <ImagePlaceholder label={cat.imagenPlaceholder} className="h-[132px] w-full" />
             )}
             <div className="p-4">
-              <h3 className="font-semibold text-ink">{cat.nombre}</h3>
+              <h3 className="font-semibold text-ink">{cat.nombreCompleto}</h3>
               <p className="mt-1 text-sm text-mut">{cat.claim}</p>
               <p className="mt-2 text-xs font-medium text-acc-d">
                 {cat.modelosCount} {cat.modelosCount === 1 ? t("modelo", "model") : t("modelos", "models")}

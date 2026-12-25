@@ -25,7 +25,7 @@ export function metadata(lang: Lang, slug: string): Metadata {
 
   return pageMetadata({
     lang,
-    title: `${mejor.titulo} | eBikeGuide`,
+    title: mejor.tituloSeo,
     description: mejor.resumen,
     path: `/mejores-bicicletas-electricas/${mejor.slug}/`,
   });
@@ -39,6 +39,8 @@ export function MejorDetalle({ lang, slug }: { lang: Lang; slug: string }) {
   const ganadores = mejor.ganadores
     .map((g) => ({ ...g, bike: data.bikes.find((b) => b.id === g.bikeId) }))
     .filter((g): g is typeof g & { bike: NonNullable<typeof g.bike> } => Boolean(g.bike));
+
+  const categoria = data.categorias.find((c) => c.id === mejor.categoriaId);
 
   const comparadorHref = l(`/comparador/?ids=${ganadores.map((g) => g.bike.id).join(",")}`);
 
@@ -72,6 +74,17 @@ export function MejorDetalle({ lang, slug }: { lang: Lang; slug: string }) {
             <SinCortar>{mejor.titulo}</SinCortar>
           </h1>
           <p className="mt-3 max-w-[70ch] text-[15px] max-sm:leading-relaxed sm:text-lg text-mut">{mejor.intro}</p>
+          {categoria && (
+            <Link
+              href={l(`/bicicletas-electricas/${categoria.slug}/`)}
+              className="mt-4 inline-block text-sm font-semibold text-acc-d hover:text-ink"
+            >
+              {t(
+                `Ver el catálogo de ${categoria.nombreCompleto.toLowerCase()} con precios y filtros →`,
+                `See the ${categoria.nombreCompleto.toLowerCase()} catalogue with prices and filters →`,
+              )}
+            </Link>
+          )}
         </div>
 
         <ImagePlaceholder
