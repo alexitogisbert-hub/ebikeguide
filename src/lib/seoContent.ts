@@ -28,7 +28,7 @@ export const CATEGORY_INTENT_CONTENT: Record<string, IntentBlock[]> = {
   urbanas: [
     {
       heading: "Peso, par motor y precio de las bicicletas eléctricas urbanas",
-      body: "En nuestro catálogo, la ONESPORT OT07 combina el mismo peso que la más ligera de la categoría (24 kg) con el par motor más alto de las tres urbanas (65 Nm), a 729 €. La ENGWE P275 SE pesa igual (24 kg) pero con menos par (42 Nm) y algo más cara (899 €). Si el precio es lo único que importa, la COLORWAY BK15 es la más barata (600 €), aunque también la más pesada (39 kg) y sin par motor confirmado por el fabricante.",
+      body: "Las tres pesan casi lo mismo, unos 24 kg, así que lo que las separa es el motor y el precio. La ONESPORT OT07 tiene el par más alto (65 Nm) y cuesta 729 €. La ENGWE P275 SE tiene menos par (42 Nm) y es algo más cara (899 €). La COLORWAY BK15 es la más barata (600 €), pero el fabricante no publica su par motor y su peso procede de tiendas, no de la marca.",
     },
   ],
   trekking: [

@@ -14,7 +14,7 @@ export const CATEGORY_INTENT_CONTENT_EN: Record<string, IntentBlock[]> = {
   urbanas: [
     {
       heading: "Weight, torque and price of the city e-bikes",
-      body: "In our catalogue, the ONESPORT OT07 matches the lightest weight in the category (24 kg) and has the highest torque of the three city bikes (65 Nm), for €729. The ENGWE P275 SE weighs the same (24 kg) but has less torque (42 Nm) and costs a little more (€899). If price is all that matters, the COLORWAY BK15 is the cheapest (€600), although it is also the heaviest (39 kg) and the manufacturer does not confirm its torque.",
+      body: "All three weigh almost the same, about 24 kg, so what sets them apart is the motor and the price. The ONESPORT OT07 has the highest torque (65 Nm) and costs €729. The ENGWE P275 SE has less torque (42 Nm) and costs a little more (€899). The COLORWAY BK15 is the cheapest (€600), but the manufacturer does not publish its torque, and its weight comes from shops, not from the brand.",
     },
   ],
   trekking: [

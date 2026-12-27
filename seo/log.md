@@ -16,3 +16,5 @@ Lo del 2026-12-25 se publicó el 2026-12-27 (PR 1). Lo del 2026-12-27 está pend
 - 2026-12-27: nueva guía de ayudas. https://ebikeguide.es/guias/ayudas-comprar-bicicleta-electrica/
 - 2026-12-27: ranking de montaña fusionado con su categoría mediante un 301, en español e inglés. https://ebikeguide.es/bicicletas-electricas/montana/
 - 2026-12-27: bloque «Sigue leyendo» en guías y rankings.
+- 2026-12-27: guía de Bosch, Shimano y Yamaha reescrita con cifras de los fabricantes. https://ebikeguide.es/guias/bosch-vs-shimano-vs-yamaha-que-motor-elegir/
+- 2026-12-27: peso de la COLORWAY BK15 y carga máxima de la Bodywel T16PRO corregidos. https://ebikeguide.es/bicicletas-electricas/colorway-bk15/

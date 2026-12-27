@@ -31,7 +31,9 @@ Construido el 2026-12-25 leyendo el código. Cada dato lleva su fuente. Si el c�
 - Título de 60 caracteres como máximo; la marca se añade sola si cabe (`conMarca` en `src/lib/seo.ts`).
 
 ## Dudas de datos abiertas
-- COLORWAY BK15: los 39 kg no están confirmados. Otras fichas del modelo indican unos 23-24 kg netos.
+- COLORWAY BK15: corregida de 39 a 23,8 kg el 2026-12-27. Es el peso neto que dan varias tiendas; colorwayebike.com solo publica el del envío (30,5 kg).
+- Bodywel T16PRO: carga máxima corregida de 120 a 100 kg, la que publica bodywel.com. Algunas tiendas siguen indicando 120.
+- Motores Shimano: su web bloquea la lectura automática. Las cifras de la guía salen de extractos de sus fichas oficiales en el buscador.
 - HITWAY BK6SL1: el texto dice «par motor no publicado» y la ficha pone 55 Nm.
 - Touroll J1/J2 ST: el texto dice que no publica el peso y la ficha pone 27 kg.
 - `meta.mensajeEstado` dice «sin afiliación activa», pero hay enlaces con etiqueta de afiliado.

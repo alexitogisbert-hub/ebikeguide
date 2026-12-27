@@ -11,7 +11,7 @@ https://ebikeguide.es/mejores-bicicletas-electricas/para-mas-de-120-kg/
 
 La carga máxima de una bicicleta eléctrica no es solo tu peso: incluye la ropa, la mochila y lo que lleves en el portaequipajes.
 
-De las 14 bicis de nuestro catálogo, cuatro publican 150 kg o más, siete se quedan en 120 kg y tres no dan el dato.
+De las 14 bicis de nuestro catálogo, cuatro publican 150 kg o más, siete se quedan en 120 kg o menos y tres no dan el dato.
 
 Hemos comparado las cuatro y explicamos qué margen dejar.
 
