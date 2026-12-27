@@ -31,6 +31,14 @@ export const CATEGORY_INTENT_CONTENT_EN: Record<string, IntentBlock[]> = {
   ],
   montana: [
     {
+      heading: "Which is the best electric mountain bike we have analysed?",
+      body: "So far we have analysed only one: the Antgooat Speedy 29\", with a removable 720 Wh battery, 80 Nm of torque, hydraulic brakes and a suspension fork for €1,299. One model does not make a ranking; when we add more, we will compare them here.",
+    },
+    {
+      heading: "Do you need full suspension?",
+      body: "Only if the terrain is technical or the descents are demanding. For tracks and paths, a hardtail with a good front fork is usually enough.",
+    },
+    {
       heading: "The figure to check for hills: torque",
       body: "Torque (Nm) is what really decides how an e-bike responds on a climb, not nominal power, which is limited by law to 250 W in most cases. In our catalogue, the Antgooat Speedy 29\" has 80 Nm of torque, the highest figure in the catalogue, level with the Fischer Viator 4.2i trekking bike.",
     },

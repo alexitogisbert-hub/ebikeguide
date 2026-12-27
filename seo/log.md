@@ -1,6 +1,6 @@
 # Registro
 
-Cambios pendientes de publicar hasta que el dueño fusione el PR.
+Lo del 2026-12-25 se publicó el 2026-12-27 (PR 1). Lo del 2026-12-27 está pendiente de que el dueño fusione su PR.
 
 - 2026-12-25: casco corregido en guía de normativa, preguntas frecuentes y accesorios, en español e inglés. https://ebikeguide.es/guias/normativa-e-bikes-espana/
 - 2026-12-25: guía de normativa reescrita con fuentes del BOE. https://ebikeguide.es/guias/normativa-e-bikes-espana/
@@ -9,3 +9,10 @@ Cambios pendientes de publicar hasta que el dueño fusione el PR.
 - 2026-12-25: fichas con marca y modelo en el H1 y sin «Opiniones» en el título. https://ebikeguide.es/bicicletas-electricas/colorway-bk15/
 - 2026-12-25: títulos de 60 caracteres como máximo. Todo el sitio.
 - 2026-12-25: redirección 301 de ebike-guide.netlify.app. https://ebikeguide.es/
+- 2026-12-27: nuevo ranking de menos de 1.000 €. https://ebikeguide.es/mejores-bicicletas-electricas/menos-de-1000-euros/
+- 2026-12-27: nuevo ranking para más de 120 kg. https://ebikeguide.es/mejores-bicicletas-electricas/para-mas-de-120-kg/
+- 2026-12-27: nueva guía de plegables en el tren. https://ebikeguide.es/guias/bicicleta-electrica-plegable-en-el-tren/
+- 2026-12-27: nueva guía de motor central o de buje. https://ebikeguide.es/guias/motor-central-o-de-buje/
+- 2026-12-27: nueva guía de ayudas. https://ebikeguide.es/guias/ayudas-comprar-bicicleta-electrica/
+- 2026-12-27: ranking de montaña fusionado con su categoría mediante un 301, en español e inglés. https://ebikeguide.es/bicicletas-electricas/montana/
+- 2026-12-27: bloque «Sigue leyendo» en guías y rankings.

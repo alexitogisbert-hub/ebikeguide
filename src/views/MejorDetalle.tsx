@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SinCortar } from "@/components/SinCortar";
 import { BikeImage } from "@/components/BikeImage";
+import { Relacionados } from "@/components/Relacionados";
 import { FaqItemRow } from "@/components/FaqItemRow";
 import { ImagePlaceholder } from "@/components/ImagePlaceholder";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -165,6 +166,11 @@ export function MejorDetalle({ lang, slug }: { lang: Lang; slug: string }) {
               </FaqItemRow>
             ))}
           </div>
+          {mejor.relacionados && (
+            <div className="mt-10">
+              <Relacionados lang={lang} ids={mejor.relacionados} />
+            </div>
+          )}
         </section>
       </main>
       <Footer />

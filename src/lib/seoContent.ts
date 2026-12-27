@@ -45,6 +45,14 @@ export const CATEGORY_INTENT_CONTENT: Record<string, IntentBlock[]> = {
   ],
   montana: [
     {
+      heading: "¿Cuál es la mejor bicicleta eléctrica de montaña que hemos analizado?",
+      body: "De momento solo hemos analizado una: la Antgooat Speedy 29\", con 720 Wh de batería extraíble, 80 Nm de par, frenos hidráulicos y horquilla delantera por 1.299 €. Con un solo modelo no hay ranking posible; cuando sumemos más, los compararemos aquí.",
+    },
+    {
+      heading: "¿Hace falta doble suspensión?",
+      body: "Solo si el terreno es técnico o el descenso es exigente. Para pistas y caminos, una rígida con buena horquilla delantera suele bastar.",
+    },
+    {
       heading: "Qué dato mirar para subir cuestas: el par motor",
       body: "El par motor (Nm) es lo que de verdad determina cómo responde una bicicleta eléctrica en rampa, no la potencia nominal, limitada por ley a 250 W en la mayoría de casos. En nuestro catálogo, la Antgooat Speedy 29\" tiene 80 Nm de par, el valor más alto del catálogo, empatada con la Fischer Viator 4.2i de trekking.",
     },

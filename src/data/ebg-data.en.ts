@@ -108,7 +108,7 @@ export const BIKES_EN: Record<string, BikeTexto> = {
     tallas: ["One size"],
     dimensiones: "85 × 48 × 67 cm (folded)",
     mejorPara: "A light folding bike with belt drive, NFC and a high-quality finish.",
-    idealPara: "Combining train or metro with cycling, where every kilo counts and zero drivetrain maintenance is a plus.",
+    idealPara: "Anyone who often folds and carries the bike: every kilo counts and the belt needs no oil.",
     noEsPara: "Anyone who puts long range above everything: 100 km claimed, with no details of the test conditions.",
     porQue: "19 kg with a carbon belt drive, 50 Nm Bafang motor with torque sensor, IPS display with NFC, and IPX6.",
     analisis:
@@ -119,7 +119,11 @@ export const BIKES_EN: Record<string, BikeTexto> = {
       "50 Nm Bafang motor with torque sensor and automatic internal 2-speed gears",
       "IPS display with NFC, IPX6, and MIK basket and rack included",
     ],
-    contras: ["Claimed range (100 km) with no details of the test conditions", "Hub motor, not mid-drive"],
+    contras: [
+      "Claimed range (100 km) with no details of the test conditions",
+      "Folded, it adds up to 200 cm (85 × 48 × 67): over the 180 cm that Renfe accepts as hand luggage",
+      "Hub motor, not mid-drive",
+    ],
     imagenPlaceholder: "ADO Air20 Pro folded on a train platform",
   },
   b06: {
@@ -218,7 +222,7 @@ export const BIKES_EN: Record<string, BikeTexto> = {
     frenos: "Dual mechanical disc",
     suspension: "Front fork + central shock",
     mejorPara: "Last-mile city trips and public transport: ultra-compact, with 14\" wheels and 20.8 kg.",
-    idealPara: "Anyone who needs an e-bike that folds completely, handlebar included, fits on public transport and costs under €450.",
+    idealPara: "Anyone who needs an e-bike that folds completely, handlebar included, and costs under €450. If you plan to take it on public transport, ask for its folded size first.",
     noEsPara: "Anyone riding long distances: with 360 Wh and 14\" wheels, it is made for short trips.",
     porQue: "€430 with a 360 Wh battery, a full fold including the handlebar, a 4.5\" display and only 20.8 kg.",
     analisis:
@@ -438,6 +442,191 @@ export const GUIAS_EN: Record<string, Pick<Guia, "categoria" | "titulo" | "titul
       { titulo: "General Driver Regulations: AM licence (BOE, in Spanish)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481" },
     ],
   },
+  "guia-plegable-tren": {
+    categoria: "Buying guide",
+    titulo: "Taking a folding e-bike on the train in Spain: Renfe's rules and sizes",
+    tituloSeo: "Folding E-Bikes on Spanish Trains: Renfe's Rules",
+    resumen:
+      "Renfe accepts folding bikes whose measurements add up to 180 cm at most. We check which models in our catalogue fit, and what to do if yours does not.",
+    imagenPlaceholder: "Folding electric bike on a platform next to a train",
+    cuerpo: [
+      "On Renfe, a folding bike travels as hand luggage if it is completely folded and its height, length and width add up to 180 cm at most. Renfe's page says nothing about electric bikes, so check with them before buying one with the train in mind.",
+      { h2: "What Renfe asks for on each train" },
+      {
+        tabla: {
+          cabecera: ["", "Folded", "Dismantled", "Whole"],
+          filas: [
+            ["Maximum size", "180 cm adding height, length and width", "140 × 90 × 40 cm", "200 cm long"],
+            ["Cover", "Optional", "Compulsory", "Not required"],
+            ["Cercanías and Regional without reservation", "Free", "Free", "Free"],
+            ["Regional with reservation and Avant", "Free", "Free", "With a bicycle extra, at no cost"],
+            ["AVE, Euromed and Intercity", "Free", "With a bicycle extra, at no cost", "Not allowed"],
+            ["Avlo", "With a paid luggage extra", "With a paid luggage extra", "Not allowed"],
+          ],
+        },
+      },
+      "On Rodalies de Catalunya, the Catalan government sets the conditions, not Renfe.",
+      { h2: "Do the folding bikes in our catalogue fit?" },
+      "Only two publish their folded measurements, and neither is under 180 cm:",
+      {
+        tabla: {
+          cabecera: ["Model", "Folded size", "Total", "Within 180 cm?"],
+          filas: [
+            ["ADO Air20 Pro", "85 × 48 × 67 cm", "200 cm", "No"],
+            ["LEGEND EBIKES Siena", "86.5 × 79.8 × 46 cm", "212.3 cm", "No"],
+          ],
+        },
+      },
+      "They do not fit in the 140 × 90 × 40 cm cover either, because their narrowest side measures 48 and 46 cm. With those figures, they do not meet the sizes Renfe publishes for AVE, Euromed, Intercity and Avlo.",
+      "The HITWAY BK6SL1, Nilox X8 Plus, Bodywel T16PRO and ENGWE EP-2 BOOST do not publish their folded measurements. Ask the seller for them and add up the three sides before buying.",
+      { h2: "What options you have left" },
+      {
+        lista: [
+          "Cercanías and Regional without reservation: they take the whole bike, unfolded, if it is no longer than 200 cm. It is free and you do not need to book.",
+          "Regional with reservation and Avant: you can take it whole if you add the bicycle extra to your ticket. On Avant it depends on the spaces available.",
+          "Tricycles: Renfe does not accept them. That rules out the Fafrees F20 Mate, even though it folds.",
+        ],
+      },
+      "At rush hour there may be no room, and Renfe forbids using the train's sockets to charge electric vehicles.",
+      { h2: "Do not confuse it with an e-scooter" },
+      "Since 7 September 2026 Renfe has accepted e-scooters and other battery-powered personal mobility vehicles again, with a limit of 120 × 50 × 55 cm and compulsory insurance. A pedal-assisted electric bike is not a personal mobility vehicle, so do not assume those rules cover you.",
+      "Metro and bus operators have their own rules in each city, and we have not reviewed them here. Renfe's details are those published on 27 December 2026.",
+    ],
+    fuentes: [
+      { titulo: "Renfe: taking your bicycle or scooter on the train (in Spanish)", url: "https://www.renfe.com/es/es/viajar/informacion-util/equipajes/bicicletas-y-patinetes" },
+      { titulo: "Renfe: special luggage (in Spanish)", url: "https://www.renfe.com/es/es/viajar/informacion-util/equipajes/equipajes-especiales" },
+    ],
+  },
+  "guia-motor-central-buje": {
+    categoria: "Buying guide",
+    titulo: "Mid-drive or hub motor: which one to choose on an e-bike",
+    tituloSeo: "Mid-Drive or Hub Motor: Which E-Bike to Choose?",
+    resumen:
+      "The differences between mid-drive and hub motors, with the motor type and torque of the 14 electric bikes in our catalogue.",
+    imagenPlaceholder: "Trekking electric bike with a mid-drive motor on a mountain track",
+    cuerpo: [
+      "Choose a mid-drive motor if you often climb hills or carry weight, and a hub motor if you ride on flat ground and want a simple bike. But look at the torque and the sensor too: sometimes they tell you more than the motor type.",
+      { h2: "How they differ" },
+      {
+        tabla: {
+          cabecera: ["", "Mid-drive motor", "Hub motor"],
+          filas: [
+            ["Where it sits", "At the pedal axle", "In the centre of a wheel, almost always the rear one"],
+            ["How it pushes", "Through the chain and gears", "It turns the wheel directly"],
+            ["On hills", "Uses the gears: in a low gear it climbs with less effort", "Does not use the gears"],
+            ["Weight", "Central and low", "In the wheel"],
+            ["Maintenance", "The chain and sprockets work harder", "Changing the motor wheel takes more work"],
+          ],
+        },
+      },
+      { h2: "Torque: why a hub motor can match a mid-drive one" },
+      "Torque, in Nm, measures how hard the motor pushes. The highest figure in our catalogue is 80 Nm, and one bike of each type shares it: the Fischer Viator 4.2i, with a mid-drive motor, and the Antgooat Speedy 29\", with a hub motor. They are not equivalent on a long climb, because the mid-drive motor is helped by the gears, but the figure shows that “hub” does not mean “weak”.",
+      "Nor is a mid-drive motor always expensive: the ONESPORT OT07 has one and is among the cheapest bikes in the catalogue.",
+      { h2: "The sensor: what you feel when you pedal" },
+      "A torque sensor measures how hard you push and adjusts the assistance. A speed sensor only detects that you are pedalling, and the assistance comes in more abruptly. Mid-drive motors usually have a torque sensor, but so do several bikes with a hub motor: the ENGWE P275 SE, the ADO Air20 Pro, the ENGWE EP-2 BOOST and the Fafrees FF20 CUV. The LEGEND EBIKES Siena uses a speed sensor.",
+      { h2: "Which motor each bike in the catalogue has" },
+      {
+        tabla: {
+          cabecera: ["Model", "Motor", "Torque"],
+          filas: [
+            ["Fischer Viator 4.2i", "Mid-drive", "80 Nm"],
+            ["ONESPORT OT07", "Mid-drive", "65 Nm"],
+            ["Antgooat Speedy 29\"", "Hub", "80 Nm"],
+            ["Fafrees FF20 CUV", "Hub", "75 Nm"],
+            ["Fafrees F20 Mate (tricycle)", "Hub", "65 Nm"],
+            ["ENGWE EP-2 BOOST", "Hub", "55 Nm"],
+            ["HITWAY BK6SL1", "Hub", "55 Nm"],
+            ["ADO Air20 Pro", "Hub", "50 Nm"],
+            ["ENGWE P275 SE", "Hub", "42 Nm"],
+            ["LEGEND EBIKES Siena", "Hub", "40 Nm"],
+            ["Bodywel T16PRO", "Hub", "38 Nm"],
+            ["COLORWAY BK15", "Hub", "Not published"],
+            ["Touroll J1/J2 ST", "Not published", "45 Nm"],
+            ["Nilox X8 Plus", "Not published", "Not published"],
+          ],
+        },
+      },
+      { h2: "Which one suits you" },
+      {
+        lista: [
+          "Flat city and short trips: a hub motor of around 40 Nm is enough.",
+          "Frequent hills, panniers or long routes: a mid-drive motor, or a high-torque hub motor if your budget does not stretch.",
+          "If you want smooth assistance when setting off: look for a torque sensor, whatever the motor.",
+        ],
+      },
+      "The figures are the ones each manufacturer publishes. We have not measured the torque or ridden the bikes.",
+    ],
+  },
+  "guia-ayudas-compra": {
+    categoria: "Grants",
+    titulo: "Grants for buying an electric bike in Spain in 2027",
+    tituloSeo: "Grants for Buying an Electric Bike in Spain (2027)",
+    resumen:
+      "Madrid gives up to €600 and Barcelona up to €400, or €800 for cargo bikes. Requirements, deadlines and how much you would get, with official sources.",
+    imagenPlaceholder: "City electric bike parked next to a bike lane",
+    cuerpo: [
+      "For 2027 we have confirmed two grants in official sources: the Region of Madrid gives up to €600 for an electric bike, and Barcelona City Council up to €400, or €800 for a cargo bike. As of 27 December 2026 we have found no national scheme open for applications.",
+      { h2: "Madrid and Barcelona compared" },
+      {
+        tabla: {
+          cabecera: ["", "Region of Madrid", "City of Barcelona"],
+          filas: [
+            ["Amount", "Up to 50% of the price before tax, €600 maximum", "Up to 40% of the price before VAT, €400 maximum (€800 for cargo bikes)"],
+            ["Who can apply", "Adults registered as residents in the region", "Registered residents and companies based in the city"],
+            ["Purchases covered", "From 1 January 2024 to 31 December 2028", "From 1 December 2026"],
+            ["When to apply", "Until 31 December 2028 if you buy on or after 27 November 2026", "When the first call opens, expected in early 2027"],
+            ["How many", "One per person over the whole programme", "One per person; up to five per company"],
+          ],
+        },
+      },
+      "In Madrid, if you bought before 27 November 2026, the deadline is three months from the purchase. Tricycles have their own grant: up to 30% of the price before tax, with a maximum of €1,500.",
+      { h2: "How much you would get" },
+      "The percentage applies to the price before VAT, so cheap bikes do not reach the maximum. These examples are our own calculation with 21% VAT:",
+      {
+        tabla: {
+          cabecera: ["Price with VAT", "Madrid", "Barcelona (city bike)"],
+          filas: [
+            ["€700", "Up to €289", "Up to €231"],
+            ["€1,000", "Up to €413", "Up to €331"],
+            ["€1,500", "€600, the maximum", "€400, the maximum"],
+          ],
+        },
+      },
+      { h2: "What the bike must have in Madrid" },
+      {
+        lista: [
+          "A motor of up to 250 W that stops helping before 25 km/h or when you stop pedalling.",
+          "A lithium battery of 248 Wh or more.",
+          "Front and rear lights. Lights bought after you apply do not count.",
+          "A rigid frame, without full suspension.",
+          "An invoice under €3,000, including VAT.",
+        ],
+      },
+      "Watch out for full suspension. According to their specs, the Fafrees FF20 CUV, the Fafrees F20 Mate tricycle and the Bodywel T16PRO have a shock absorber as well as a suspension fork, so they would not meet that requirement. If your bike folds, ask first how they interpret “rigid frame”.",
+      "The invoice must be in your name and show the brand, model and serial or frame number. If you buy online, check first that the shop will include those details.",
+      { h2: "What the bike must have in Barcelona" },
+      {
+        lista: [
+          "Be new, with a bell, lights and reflectors.",
+          "A motor of up to 250 W that cuts out at 25 km/h and only works while you pedal.",
+          "Be registered in the Biciregistro, according to the rules given initial approval in October 2026.",
+        ],
+      },
+      "Applications are not open yet, and the call may add conditions. Keep the invoice if you buy earlier.",
+      { h2: "Is there a national grant?" },
+      "Royal Decree-law 1/2025 created a grant programme for buying pedal-assisted bikes, but left its conditions to a later regulation that we have not found published. Do not confuse it with the 2026 Auto+ Programme: that is for other electric vehicles and does not include bicycles.",
+      { h2: "What about the rest of Spain?" },
+      "This list is not complete. Other regions and town councils may have grants; here we include only the ones we have read on their official websites. Ask in yours before buying, because some require you to apply within a short period.",
+    ],
+    fuentes: [
+      { titulo: "Region of Madrid: Plan Mueve Madrid (in Spanish)", url: "https://www.comunidad.madrid/medio-ambiente/plan-mueve-madrid-ayudas-fomento-movilidad-sostenible-accesible-todos-comunidad-madrid" },
+      { titulo: "BOCM, 26 November 2026: extension of Plan Mueve Madrid (in Spanish)", url: "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/11/26/BOCM-20261126-11.PDF" },
+      { titulo: "Barcelona City Council: electric bike grants, 11 December 2026 (in Spanish)", url: "https://www.barcelona.cat/infobarcelona/es/tema/movilidad-y-transportes/luz-verde-a-las-ayudas-para-la-adquisicion-de-bicicletas-electricas_42223.html" },
+      { titulo: "Barcelona City Council: initial approval of the rules (in Catalan)", url: "https://ajuntament.barcelona.cat/premsa/2026/10/24/lajuntament-aprova-inicialment-les-bases-reguladores-dels-ajuts-de-400-euros-per-a-ladquisicio-de-bicicletes-electriques/" },
+      { titulo: "Royal Decree-law 1/2025, articles 29 to 33 (BOE, in Spanish)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2025-1560" },
+      { titulo: "Royal Decree 609/2026, Auto+ Programme (BOE, in Spanish)", url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-16010" },
+    ],
+  },
 };
 
 type MejorTexto = Pick<Mejor, "titulo" | "tituloSeo" | "resumen" | "intro" | "criterios" | "faq" | "imagenPlaceholder"> & {
@@ -479,6 +668,73 @@ export const MEJORES_EN: Record<string, MejorTexto> = {
     ],
     imagenPlaceholder: "Three different city e-bikes parked side by side on a street",
   },
+  "mejores-ebikes-menos-1000-euros": {
+    titulo: "The best e-bikes under €1,000 (2026)",
+    tituloSeo: "Best E-Bikes Under €1,000 (2026)",
+    resumen: "Seven of the 14 bikes in our catalogue cost less than €1,000. These four stand out for their specs, and we tell you where each one cuts corners.",
+    intro:
+      "For the city, the ONESPORT OT07 offers the most under €1,000 according to its specs: a mid-drive motor and hydraulic brakes. If you need to fold it, look at the HITWAY BK6SL1, and if you want to spend as little as possible, the Bodywel T16PRO.",
+    criterios: [
+      { titulo: "Brakes", descripcion: "Only two of the seven confirm hydraulic brakes." },
+      { titulo: "Motor", descripcion: "Motor type and torque in Nm, when the manufacturer publishes them." },
+      { titulo: "Battery", descripcion: "Capacity in Wh, more reliable than the claimed km." },
+      { titulo: "Complete data", descripcion: "We leave out listings with no torque or battery figure." },
+    ],
+    motivos: {
+      b03: "A 65 Nm mid-drive motor and hydraulic brakes, unusual at this price. In exchange, its 374 Wh battery is one of the smallest. We have seen offers between €729 and €976.",
+      b02: "Hydraulic brakes, a torque sensor and a claimed 120 km, the longest range of the city bikes in the catalogue. It was out of stock when we last checked.",
+      b04: "The folding bike with the largest battery under €1,000: 562 Wh. It weighs 29 kg and its disc brakes are mechanical.",
+      b11: "The cheapest in the catalogue. A 20.8 kg folding bike for short, flat trips: its range is 35 to 45 km.",
+    },
+    faq: [
+      {
+        pregunta: "Which other e-bikes in the catalogue cost less than €1,000?",
+        respuesta: "The COLORWAY BK15 (€600), the Touroll J1/J2 ST (€699) and the Nilox X8 Plus (€999). They are not in the selection because an important figure is missing: the torque on the COLORWAY and the Nilox, and the battery's Wh on the Touroll.",
+      },
+      {
+        pregunta: "Where do e-bikes under €1,000 cut corners?",
+        respuesta: "Mainly on brakes and information. Of the seven we have below that price, only the ONESPORT OT07 and the ENGWE P275 SE confirm hydraulic brakes.",
+      },
+      {
+        pregunta: "Are there grants for buying a cheap e-bike in Spain?",
+        respuesta: "In the Region of Madrid and in Barcelona, yes, but they are a percentage of the price before VAT. For a €700 bike you would get at most about €289 in Madrid or €231 in Barcelona, if it meets the requirements.",
+      },
+    ],
+    imagenPlaceholder: "Affordable city e-bike parked on the street",
+  },
+  "mejores-ebikes-mas-de-120-kg": {
+    titulo: "E-bikes for riders over 120 kg",
+    tituloSeo: "E-Bikes for Riders Over 120 kg",
+    resumen: "Only four of the 14 bikes in our catalogue publish a maximum load of 150 kg or more. We compare them and explain how much margin to leave.",
+    intro:
+      "If you weigh more than 120 kg, look for a published maximum load of 150 kg or more. Four models in our catalogue have it. Of the other ten, seven stop at 120 kg and three do not publish the figure.",
+    criterios: [
+      { titulo: "Maximum load", descripcion: "The one the manufacturer publishes. It also includes clothes, backpack and luggage." },
+      { titulo: "Brakes", descripcion: "More weight needs more stopping power: hydraulic is better." },
+      { titulo: "Torque", descripcion: "More Nm help you set off and climb with more weight." },
+    ],
+    motivos: {
+      b13: "A 200 kg maximum load, the highest in the catalogue, with 75 Nm and hydraulic brakes. It is a cargo bike: long, and 38 kg.",
+      b14: "A 180 kg maximum load. It is a tricycle, so there is no need to balance, but it weighs 40 kg and takes up more space.",
+      b15: "A 150 kg maximum load, an 80 Nm mid-drive motor and Shimano hydraulic brakes. It was out of stock on Amazon when we last checked.",
+      b12: "A 150 kg maximum load and the cheapest of the four. It folds and has wide tyres, but its disc brakes are mechanical.",
+    },
+    faq: [
+      {
+        pregunta: "How much margin should I leave?",
+        respuesta: "Add up your weight, clothes, backpack and whatever you carry on the rack. If you weigh 130 kg, a 150 kg bike leaves you 20 kg for everything else.",
+      },
+      {
+        pregunta: "Does the maximum load include the weight of the bike?",
+        respuesta: "It depends on the brand. Some publish the total permitted weight, which includes the bike itself, and that cuts the margin a lot. If it is close, ask the seller before buying.",
+      },
+      {
+        pregunta: "Can I ride a bike with a 120 kg maximum load if I weigh a little more?",
+        respuesta: "We do not recommend it: the frame, wheels and brakes would work beyond what the manufacturer has planned for.",
+      },
+    ],
+    imagenPlaceholder: "Cargo electric bike with a reinforced frame",
+  },
   "mejores-ebikes-menos-2000-euros": {
     titulo: "The best e-bikes under €2,000 (2026)",
     tituloSeo: "Best E-Bikes Under €2,000 (2026)",
@@ -506,29 +762,6 @@ export const MEJORES_EN: Record<string, MejorTexto> = {
       },
     ],
     imagenPlaceholder: "Budget e-bike with a visible price tag in a shop",
-  },
-  "mejores-ebikes-montana-2026": {
-    titulo: "The best mountain e-bikes of 2026",
-    tituloSeo: "Best Mountain E-Bikes (2026)",
-    resumen: "So far we have analysed only one mountain e-bike: 720 Wh, 80 Nm of torque and hydraulic brakes for €1,299.",
-    intro: "For now this selection has a single candidate: the Antgooat Speedy 29\", the only mountain e-bike we have analysed. Here is what the manufacturer publishes about its battery, suspension, brakes and price, and what to look at if you compare it with others.",
-    criterios: [
-      { titulo: "Battery and suspension", descripcion: "Available Wh and whether the suspension is front-only or full." },
-      { titulo: "Brakes and drivetrain", descripcion: "Brake type and number of gears, when confirmed." },
-      { titulo: "Price", descripcion: "Researched entry cost compared with what each model offers." },
-    ],
-    motivos: { b08: "Removable 720 Wh battery, 80 Nm of torque and hydraulic brakes for €1,299." },
-    faq: [
-      {
-        pregunta: "Do I need full suspension to ride an e-bike in the mountains?",
-        respuesta: "Only if the terrain is technical or the descents are demanding. For tracks and paths, a hardtail with a good front fork is usually enough.",
-      },
-      {
-        pregunta: "Why do some listings not publish the range?",
-        respuesta: "Some manufacturers do not certify an official figure for the European market, or only publish a very general estimate. We prefer to publish no figure rather than invent one.",
-      },
-    ],
-    imagenPlaceholder: "Mountain e-bike leaning at a viewpoint",
   },
   "mejores-ebikes-plegables-maletero-2026": {
     titulo: "The 3 best folding e-bikes for your car boot",

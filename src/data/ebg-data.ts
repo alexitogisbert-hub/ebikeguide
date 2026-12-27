@@ -175,6 +175,8 @@ export type Guia = {
   /** Fuentes oficiales en las que se apoya la guía. */
   fuentes?: Fuente[];
   productos: string[];
+  /** Ids de otras guías o selecciones que enlazar al final. */
+  relacionados?: string[];
   fechaPublicacion: string;
   fechaActualizacion?: string;
   destacada?: boolean;
@@ -209,6 +211,8 @@ export type Mejor = {
   criterios: MejorCriterio[];
   ganadores: MejorGanador[];
   faq: MejorFaqItem[];
+  /** Ids de otras guías o selecciones que enlazar al final. */
+  relacionados?: string[];
   imagenPlaceholder: string;
 };
 
@@ -549,7 +553,7 @@ const BIKES_RAW: BikeRaw[] = [
     plegable: true,
     carga: false,
     mejorPara: "Plegable ligera con transmisión por correa, NFC y nivel de acabado alto.",
-    idealPara: "Multimodal (tren/metro + bici) donde cada kilo cuenta al cargarla y se valora cero mantenimiento de transmisión.",
+    idealPara: "Quien pliega y carga la bici a menudo: cada kilo cuenta y la correa no necesita engrase.",
     noEsPara: "Quien prioriza autonomía larga por encima de todo: 100 km anunciados sin desglose de condiciones.",
     porQue: "19 kg con transmisión por correa de carbono, motor Bafang de 50 Nm con sensor de par, pantalla IPS NFC e IPX6.",
     analisis:
@@ -562,6 +566,7 @@ const BIKES_RAW: BikeRaw[] = [
     ],
     contras: [
       "Autonomía anunciada (100 km) sin desglose de condiciones de prueba",
+      "Plegada suma 200 cm (85 × 48 × 67): supera los 180 cm que Renfe admite como equipaje de mano",
       "Motor de buje, no central",
     ],
     ofertas: [
@@ -877,7 +882,7 @@ const BIKES_RAW: BikeRaw[] = [
     plegable: true,
     carga: false,
     mejorPara: "Última milla urbana y transporte público: ultra-compacta de 14\" y 20,8 kg.",
-    idealPara: "Quien necesita una e-bike que se pliegue con manillar incluido, quepa en transporte público y cueste menos de 450 €.",
+    idealPara: "Quien necesita una e-bike que se pliegue con manillar incluido y cueste menos de 450 €. Si vas a subirla al transporte público, pide antes sus medidas plegada.",
     noEsPara: "Quien busca largas distancias: con 360 Wh y rueda de 14\", está pensada para trayectos cortos.",
     porQue: "430 € con batería de 360 Wh, plegado completo con manillar, display de 4,5\" y solo 20,8 kg.",
     analisis:
@@ -1309,6 +1314,7 @@ export const EBG_DATA = {
         "La recomendación práctica: si vas a llevar peso, subir cuestas con regularidad o rodar más de 40 km por salida, prioriza un motor central de par alto. Si tu uso es plano, corto y el precio manda, un motor de buje cumple y abarata la bici de forma notable.",
       ],
       productos: ["b15", "b05", "b08", "b03"],
+      relacionados: ["guia-motor-central-buje", "guia-autonomia-necesaria"],
       fechaPublicacion: "2026-07-14",
       destacada: true,
     },
@@ -1329,6 +1335,7 @@ export const EBG_DATA = {
         "Regla práctica: calcula tu trayecto habitual en km, multiplícalo por dos si sueles ir en asistencia alta o hay cuestas, y busca una bici cuya autonomía mínima cubra ese número sin apurar la batería por debajo del 20 % de forma sistemática.",
       ],
       productos: ["b12", "b04"],
+      relacionados: ["guia-cuidado-bateria", "guia-motor-central-buje", "guia-plegable-tren"],
       fechaPublicacion: "2026-06-02",
     },
     {
@@ -1348,6 +1355,7 @@ export const EBG_DATA = {
         "Una batería extraíble, como la de la ADO Air20 Pro, la ENGWE P275 SE o la Fischer Viator 4.2i, facilita este cuidado porque puedes guardarla en casa en vez de dejar la bici entera a la intemperie con la batería puesta.",
       ],
       productos: ["b05", "b02", "b15"],
+      relacionados: ["guia-autonomia-necesaria", "guia-plegable-tren"],
       fechaPublicacion: "2026-05-18",
     },
     {
@@ -1416,8 +1424,212 @@ export const EBG_DATA = {
         { titulo: "Reglamento General de Conductores: permiso AM (BOE)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481" },
       ],
       productos: ["b01", "b02"],
+      relacionados: ["guia-ayudas-compra", "guia-plegable-tren"],
       fechaPublicacion: "2026-04-09",
       fechaActualizacion: "2026-12-25",
+    },
+    {
+      id: "guia-plegable-tren",
+      slug: "bicicleta-electrica-plegable-en-el-tren",
+      categoria: "Guía de compra",
+      titulo: "Bicicleta eléctrica plegable en el tren: medidas y normas de Renfe",
+      tituloSeo: "Bicicleta eléctrica plegable en el tren: normas de Renfe",
+      resumen:
+        "Renfe admite plegables cuyas medidas sumen 180 cm como máximo. Comprobamos qué modelos del catálogo cumplen y qué opciones quedan si no.",
+      imagen: "/bikes/ado-air20-pro.webp",
+      imagenPlaceholder: "Bicicleta eléctrica plegable en un andén, junto a un tren",
+      cuerpo: [
+        "En Renfe, una bicicleta plegable viaja como equipaje de mano si va completamente plegada y su alto, largo y ancho suman 180 cm como máximo. La página de Renfe no dice nada de las bicicletas eléctricas, así que confírmalo con ellos antes de comprar una pensando en el tren.",
+        { h2: "Qué pide Renfe según el tren" },
+        {
+          tabla: {
+            cabecera: ["", "Plegada", "Desmontada", "Entera"],
+            filas: [
+              ["Medida máxima", "180 cm sumando alto, largo y ancho", "140 × 90 × 40 cm", "200 cm de largo"],
+              ["Funda", "Opcional", "Obligatoria", "No se pide"],
+              ["Cercanías y Regional sin reserva", "Gratis", "Gratis", "Gratis"],
+              ["Regional con reserva y Avant", "Gratis", "Gratis", "Con extra de bicicleta, sin coste"],
+              ["AVE, Euromed e Intercity", "Gratis", "Con extra de bicicleta, sin coste", "No permitida"],
+              ["Avlo", "Con extra de equipaje, de pago", "Con extra de equipaje, de pago", "No permitida"],
+            ],
+          },
+        },
+        "En Rodalies de Catalunya las condiciones las fija la Generalitat, no Renfe.",
+        { h2: "¿Cumplen las plegables de nuestro catálogo?" },
+        "Solo dos publican sus medidas una vez plegadas, y ninguna de las dos baja de 180 cm:",
+        {
+          tabla: {
+            cabecera: ["Modelo", "Medidas plegada", "Suma", "¿Cumple los 180 cm?"],
+            filas: [
+              ["ADO Air20 Pro", "85 × 48 × 67 cm", "200 cm", "No"],
+              ["LEGEND EBIKES Siena", "86,5 × 79,8 × 46 cm", "212,3 cm", "No"],
+            ],
+          },
+        },
+        "Tampoco entran en la funda de 140 × 90 × 40 cm, porque su lado más estrecho mide 48 y 46 cm. Con esas cifras, no cumplen las medidas que Renfe publica para AVE, Euromed, Intercity y Avlo.",
+        "La HITWAY BK6SL1, la Nilox X8 Plus, la Bodywel T16PRO y la ENGWE EP-2 BOOST no publican sus medidas plegadas. Pídeselas al vendedor y suma los tres lados antes de comprar.",
+        { h2: "Qué opciones te quedan" },
+        {
+          lista: [
+            "Cercanías y Regional sin reserva: admiten la bici entera, sin plegar, si no pasa de 200 cm de largo. Es gratis y no hace falta reservar.",
+            "Regional con reserva y Avant: puedes llevarla entera si añades el extra de bicicleta al billete. En Avant depende de las plazas libres.",
+            "Triciclos: Renfe no los admite. Eso deja fuera a la Fafrees F20 Mate, aunque se pliegue.",
+          ],
+        },
+        "En hora punta puede no quedar sitio, y Renfe prohíbe usar los enchufes del tren para cargar vehículos eléctricos.",
+        { h2: "No la confundas con un patinete" },
+        "Desde el 7 de septiembre de 2026 Renfe vuelve a admitir patinetes y otros vehículos de movilidad personal con batería, con límites de 120 × 50 × 55 cm y seguro obligatorio. Una bicicleta eléctrica de pedaleo asistido no es un vehículo de movilidad personal, así que no des por hecho que esas reglas te sirven.",
+        "Metro y autobuses tienen normas propias en cada ciudad, y aquí no las hemos revisado. Los datos de Renfe son los publicados el 27 de diciembre de 2026.",
+      ],
+      fuentes: [
+        { titulo: "Renfe: lleva tu bicicleta o patinete en el tren", url: "https://www.renfe.com/es/es/viajar/informacion-util/equipajes/bicicletas-y-patinetes" },
+        { titulo: "Renfe: equipajes especiales", url: "https://www.renfe.com/es/es/viajar/informacion-util/equipajes/equipajes-especiales" },
+      ],
+      productos: ["b05", "b06"],
+      relacionados: ["mejores-ebikes-plegables-maletero-2026", "guia-normativa-espana", "guia-autonomia-necesaria"],
+      fechaPublicacion: "2026-12-27",
+    },
+    {
+      id: "guia-motor-central-buje",
+      slug: "motor-central-o-de-buje",
+      categoria: "Guía de compra",
+      titulo: "Motor central o de buje: cuál elegir en una bicicleta eléctrica",
+      tituloSeo: "Motor central o de buje: qué bicicleta eléctrica elegir",
+      resumen:
+        "Diferencias entre el motor central y el de buje, con el tipo de motor y el par de las 14 bicicletas eléctricas de nuestro catálogo.",
+      imagen: "/bikes/fischer-viator-42i.webp",
+      imagenPlaceholder: "Bicicleta eléctrica de trekking con motor central en un camino de montaña",
+      cuerpo: [
+        "Elige motor central si subes cuestas a menudo o llevas peso, y motor de buje si te mueves por terreno llano y prefieres una bici sencilla. Pero mira también el par y el sensor: a veces dicen más que el tipo de motor.",
+        { h2: "En qué se diferencian" },
+        {
+          tabla: {
+            cabecera: ["", "Motor central", "Motor de buje"],
+            filas: [
+              ["Dónde va", "En el eje de los pedales", "En el centro de una rueda, casi siempre la trasera"],
+              ["Cómo empuja", "A través de la cadena y los cambios", "Hace girar la rueda directamente"],
+              ["En cuesta", "Aprovecha las marchas: con un desarrollo corto sube con menos esfuerzo", "No aprovecha las marchas"],
+              ["Peso", "Centrado y bajo", "En la rueda"],
+              ["Mantenimiento", "Cadena y piñones trabajan más", "Cambiar la rueda del motor es más laborioso"],
+            ],
+          },
+        },
+        { h2: "El par: por qué un buje puede igualar a un central" },
+        "El par, en Nm, mide la fuerza con la que empuja el motor. En nuestro catálogo la cifra más alta es de 80 Nm y la comparten una bici de cada tipo: la Fischer Viator 4.2i, con motor central, y la Antgooat Speedy 29\", con motor de buje. No son equivalentes en una rampa larga, porque el central se ayuda de los cambios, pero el dato muestra que «de buje» no significa «flojo».",
+        "Tampoco es cierto que un motor central sea siempre caro: la ONESPORT OT07 lo lleva y está entre las más baratas del catálogo.",
+        { h2: "El sensor: lo que notas al pedalear" },
+        "Un sensor de par mide la fuerza que haces y ajusta la ayuda. Un sensor de velocidad solo detecta que pedaleas, y la ayuda entra de forma más brusca. Los motores centrales suelen llevar sensor de par, pero también lo tienen varias bicis con motor de buje: la ENGWE P275 SE, la ADO Air20 Pro, la ENGWE EP-2 BOOST y la Fafrees FF20 CUV. La LEGEND EBIKES Siena usa sensor de velocidad.",
+        { h2: "Qué motor lleva cada bici del catálogo" },
+        {
+          tabla: {
+            cabecera: ["Modelo", "Motor", "Par"],
+            filas: [
+              ["Fischer Viator 4.2i", "Central", "80 Nm"],
+              ["ONESPORT OT07", "Central", "65 Nm"],
+              ["Antgooat Speedy 29\"", "Buje", "80 Nm"],
+              ["Fafrees FF20 CUV", "Buje", "75 Nm"],
+              ["Fafrees F20 Mate (triciclo)", "Buje", "65 Nm"],
+              ["ENGWE EP-2 BOOST", "Buje", "55 Nm"],
+              ["HITWAY BK6SL1", "Buje", "55 Nm"],
+              ["ADO Air20 Pro", "Buje", "50 Nm"],
+              ["ENGWE P275 SE", "Buje", "42 Nm"],
+              ["LEGEND EBIKES Siena", "Buje", "40 Nm"],
+              ["Bodywel T16PRO", "Buje", "38 Nm"],
+              ["COLORWAY BK15", "Buje", "No publicado"],
+              ["Touroll J1/J2 ST", "No publicado", "45 Nm"],
+              ["Nilox X8 Plus", "No publicado", "No publicado"],
+            ],
+          },
+        },
+        { h2: "Cuál te conviene" },
+        {
+          lista: [
+            "Ciudad llana y trayectos cortos: un motor de buje de unos 40 Nm es suficiente.",
+            "Cuestas frecuentes, alforjas o rutas largas: motor central, o un buje de par alto si el presupuesto no llega.",
+            "Si quieres una ayuda suave al arrancar: busca sensor de par, sea cual sea el motor.",
+          ],
+        },
+        "Los datos son los que publica cada fabricante. No hemos medido el par ni probado las bicis.",
+      ],
+      productos: ["b15", "b03", "b08", "b02"],
+      relacionados: ["guia-motores-bosch-shimano-yamaha", "mejores-ebikes-urbanas-2026", "mejores-ebikes-mas-de-120-kg"],
+      fechaPublicacion: "2026-12-27",
+    },
+    {
+      id: "guia-ayudas-compra",
+      slug: "ayudas-comprar-bicicleta-electrica",
+      categoria: "Ayudas",
+      titulo: "Ayudas para comprar una bicicleta eléctrica en 2027",
+      tituloSeo: "Ayudas para comprar una bicicleta eléctrica en 2027",
+      resumen:
+        "Madrid da hasta 600 € y Barcelona hasta 400 €, u 800 € si es de carga. Requisitos, plazos y cuánto recibirías, con fuentes oficiales.",
+      imagen: "/bikes/engwe-p275-se.webp",
+      imagenPlaceholder: "Bicicleta eléctrica urbana aparcada junto a un carril bici",
+      cuerpo: [
+        "Para 2027 hemos confirmado dos ayudas en fuentes oficiales: la Comunidad de Madrid da hasta 600 € por una bicicleta eléctrica, y el Ayuntamiento de Barcelona, hasta 400 €, u 800 € si es de carga. A 27 de diciembre de 2026 no hemos encontrado ninguna convocatoria estatal abierta.",
+        { h2: "Madrid y Barcelona, comparadas" },
+        {
+          tabla: {
+            cabecera: ["", "Comunidad de Madrid", "Ciudad de Barcelona"],
+            filas: [
+              ["Importe", "Hasta el 50 % del precio sin impuestos, máximo 600 €", "Hasta el 40 % del precio sin IVA, máximo 400 € (800 € las de carga)"],
+              ["Quién puede pedirla", "Mayores de edad empadronados en la Comunidad", "Personas empadronadas y sociedades con domicilio en la ciudad"],
+              ["Compras que cubre", "Del 1 de enero de 2024 al 31 de diciembre de 2028", "Desde el 1 de diciembre de 2026"],
+              ["Cuándo se pide", "Hasta el 31 de diciembre de 2028 si compras desde el 27 de noviembre de 2026", "Cuando abra la primera convocatoria, prevista para principios de 2027"],
+              ["Cuántas", "Una por persona en todo el programa", "Una por persona; hasta cinco por sociedad"],
+            ],
+          },
+        },
+        "En Madrid, si compraste antes del 27 de noviembre de 2026, el plazo es de tres meses desde la compra. Los triciclos tienen su propia ayuda: hasta el 30 % del precio sin impuestos, con un máximo de 1.500 €.",
+        { h2: "Cuánto recibirías" },
+        "El porcentaje se aplica al precio sin IVA, así que las bicis baratas no llegan al máximo. Estos ejemplos son un cálculo nuestro con un IVA del 21 %:",
+        {
+          tabla: {
+            cabecera: ["Precio con IVA", "Madrid", "Barcelona (urbana)"],
+            filas: [
+              ["700 €", "Hasta 289 €", "Hasta 231 €"],
+              ["1.000 €", "Hasta 413 €", "Hasta 331 €"],
+              ["1.500 €", "600 €, el máximo", "400 €, el máximo"],
+            ],
+          },
+        },
+        { h2: "Qué debe cumplir la bici en Madrid" },
+        {
+          lista: [
+            "Motor de hasta 250 W que deja de ayudar antes de 25 km/h o al dejar de pedalear.",
+            "Batería de litio de 248 Wh o más.",
+            "Luces delantera y trasera. Las que compres después de presentar la solicitud no cuentan.",
+            "Cuadro rígido, sin doble suspensión.",
+            "Factura de menos de 3.000 €, IVA incluido.",
+          ],
+        },
+        "Cuidado con la doble suspensión. Según sus fichas, la Fafrees FF20 CUV, el triciclo Fafrees F20 Mate y la Bodywel T16PRO llevan amortiguador además de horquilla, así que no cumplirían ese requisito. Si tu bici es plegable, pregunta antes cómo interpretan «cuadro rígido».",
+        "La factura debe estar a tu nombre e incluir marca, modelo y número de serie o bastidor. Si compras por internet, confirma antes que la tienda pondrá esos datos.",
+        { h2: "Qué debe cumplir la bici en Barcelona" },
+        {
+          lista: [
+            "Ser nueva, con timbre, luces y reflectantes.",
+            "Motor de hasta 250 W que corta a 25 km/h y solo funciona al pedalear.",
+            "Estar inscrita en el Biciregistro, según las bases aprobadas inicialmente en octubre de 2026.",
+          ],
+        },
+        "La convocatoria aún no está abierta y puede concretar más condiciones. Guarda la factura si compras antes.",
+        { h2: "¿Hay ayuda estatal?" },
+        "El Real Decreto-ley 1/2025 creó un programa de ayudas para comprar bicicletas de pedaleo asistido, pero dejó sus condiciones para una norma posterior que no hemos encontrado publicada. No la confundas con el Programa Auto+ de 2026: es para otros vehículos eléctricos y no incluye bicicletas.",
+        { h2: "¿Y en el resto de España?" },
+        "Esta lista no es completa. Otras comunidades y ayuntamientos pueden tener ayudas; aquí solo incluimos las que hemos leído en su web oficial. Pregunta en la tuya antes de comprar, porque algunas exigen pedir la ayuda en un plazo corto.",
+      ],
+      fuentes: [
+        { titulo: "Comunidad de Madrid: Plan Mueve Madrid", url: "https://www.comunidad.madrid/medio-ambiente/plan-mueve-madrid-ayudas-fomento-movilidad-sostenible-accesible-todos-comunidad-madrid" },
+        { titulo: "BOCM, 26 de noviembre de 2026: prórroga del Plan Mueve Madrid", url: "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/11/26/BOCM-20261126-11.PDF" },
+        { titulo: "Ayuntamiento de Barcelona: ayudas para bicicletas eléctricas (11 de diciembre de 2026)", url: "https://www.barcelona.cat/infobarcelona/es/tema/movilidad-y-transportes/luz-verde-a-las-ayudas-para-la-adquisicion-de-bicicletas-electricas_42223.html" },
+        { titulo: "Ayuntamiento de Barcelona: aprobación inicial de las bases (en catalán)", url: "https://ajuntament.barcelona.cat/premsa/2026/10/24/lajuntament-aprova-inicialment-les-bases-reguladores-dels-ajuts-de-400-euros-per-a-ladquisicio-de-bicicletes-electriques/" },
+        { titulo: "Real Decreto-ley 1/2025, artículos 29 a 33 (BOE)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2025-1560" },
+        { titulo: "Real Decreto 609/2026, Programa Auto+ (BOE)", url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-16010" },
+      ],
+      productos: [],
+      relacionados: ["mejores-ebikes-menos-1000-euros", "mejores-ebikes-menos-2000-euros", "guia-normativa-espana"],
+      fechaPublicacion: "2026-12-27",
     },
   ] as Guia[],
 
@@ -1456,7 +1668,81 @@ export const EBG_DATA = {
           respuesta: "Para trayectos urbanos de menos de 15 km al día, 300-400 Wh suelen bastar sin cargar cada noche.",
         },
       ],
+      relacionados: ["mejores-ebikes-menos-1000-euros", "guia-motor-central-buje", "guia-ayudas-compra"],
       imagenPlaceholder: "Tres e-bikes urbanas distintas aparcadas una junto a otra en una calle",
+    },
+    {
+      id: "mejores-ebikes-menos-1000-euros",
+      slug: "menos-de-1000-euros",
+      titulo: "Las mejores bicicletas eléctricas por menos de 1.000 € (2026)",
+      tituloSeo: "Mejores bicicletas eléctricas por menos de 1.000 €",
+      resumen: "Siete de las 14 bicis de nuestro catálogo cuestan menos de 1.000 €. Estas cuatro destacan por su ficha técnica, y te contamos en qué recorta cada una.",
+      intro:
+        "Para ciudad, la ONESPORT OT07 es la que más ofrece por menos de 1.000 € según su ficha: motor central y frenos hidráulicos. Si necesitas plegarla, mira la HITWAY BK6SL1, y si buscas gastar lo mínimo, la Bodywel T16PRO.",
+      criterios: [
+        { titulo: "Frenos", descripcion: "Solo dos de las siete confirman frenos hidráulicos." },
+        { titulo: "Motor", descripcion: "Tipo de motor y par en Nm, cuando el fabricante los publica." },
+        { titulo: "Batería", descripcion: "Capacidad en Wh, más fiable que los km anunciados." },
+        { titulo: "Datos completos", descripcion: "Dejamos fuera las fichas a las que les falta el par o la batería." },
+      ],
+      ganadores: [
+        { bikeId: "b03", motivo: "Motor central de 65 Nm y frenos hidráulicos, algo poco habitual a este precio. A cambio, su batería de 374 Wh es de las más pequeñas. Hemos visto ofertas de entre 729 y 976 €." },
+        { bikeId: "b02", motivo: "Frenos hidráulicos, sensor de par y 120 km anunciados, la mayor autonomía de las urbanas del catálogo. En nuestra última comprobación figuraba agotada." },
+        { bikeId: "b04", motivo: "La plegable con más batería por debajo de 1.000 €: 562 Wh. Pesa 29 kg y sus frenos de disco son mecánicos." },
+        { bikeId: "b11", motivo: "La más barata del catálogo. Plegable de 20,8 kg para trayectos cortos y llanos: su autonomía es de 35 a 45 km." },
+      ],
+      faq: [
+        {
+          pregunta: "¿Qué otras bicicletas eléctricas del catálogo cuestan menos de 1.000 €?",
+          respuesta: "La COLORWAY BK15 (600 €), la Touroll J1/J2 ST (699 €) y la Nilox X8 Plus (999 €). No están en la selección porque les falta un dato importante: el par motor en la COLORWAY y la Nilox, y los Wh de la batería en la Touroll.",
+        },
+        {
+          pregunta: "¿En qué recorta una bicicleta eléctrica de menos de 1.000 €?",
+          respuesta: "Sobre todo en frenos y en información. De las siete que tenemos por debajo de ese precio, solo la ONESPORT OT07 y la ENGWE P275 SE confirman frenos hidráulicos.",
+        },
+        {
+          pregunta: "¿Hay ayudas para comprar una bicicleta eléctrica barata?",
+          respuesta: "En la Comunidad de Madrid y en Barcelona, sí, pero son un porcentaje del precio sin IVA. Por una bici de 700 € recibirías como mucho unos 289 € en Madrid o 231 € en Barcelona, si cumple los requisitos.",
+        },
+      ],
+      relacionados: ["guia-ayudas-compra", "mejores-ebikes-baratas-frenos-hidraulicos-2026", "guia-motor-central-buje"],
+      imagenPlaceholder: "Bicicleta eléctrica urbana económica aparcada en la calle",
+    },
+    {
+      id: "mejores-ebikes-mas-de-120-kg",
+      slug: "para-mas-de-120-kg",
+      titulo: "Bicicletas eléctricas para personas de más de 120 kg",
+      tituloSeo: "Bicicletas eléctricas para personas de más de 120 kg",
+      resumen: "Solo cuatro de las 14 bicis de nuestro catálogo publican una carga máxima de 150 kg o más. Las comparamos y te explicamos qué margen dejar.",
+      intro:
+        "Si pesas más de 120 kg, busca una carga máxima publicada de 150 kg o más. En nuestro catálogo la cumplen cuatro modelos. De los otros diez, siete se quedan en 120 kg y tres no publican el dato.",
+      criterios: [
+        { titulo: "Carga máxima", descripcion: "La que publica el fabricante. Incluye también ropa, mochila y equipaje." },
+        { titulo: "Frenos", descripcion: "Con más peso hace falta más frenada: mejor hidráulicos." },
+        { titulo: "Par motor", descripcion: "Más Nm ayudan a arrancar y a subir cuestas con más peso." },
+      ],
+      ganadores: [
+        { bikeId: "b13", motivo: "200 kg de carga máxima, la más alta del catálogo, con 75 Nm y frenos hidráulicos. Es una bici de carga: larga y de 38 kg." },
+        { bikeId: "b14", motivo: "180 kg de carga máxima. Es un triciclo, así que no hay que mantener el equilibrio, pero pesa 40 kg y ocupa más." },
+        { bikeId: "b15", motivo: "150 kg de carga máxima, motor central de 80 Nm y frenos hidráulicos Shimano. En nuestra última comprobación figuraba agotada en Amazon." },
+        { bikeId: "b12", motivo: "150 kg de carga máxima y la más barata de las cuatro. Es plegable, con neumáticos anchos, pero sus frenos de disco son mecánicos." },
+      ],
+      faq: [
+        {
+          pregunta: "¿Qué margen conviene dejar?",
+          respuesta: "Suma tu peso, la ropa, la mochila y lo que lleves en el portaequipajes. Si pesas 130 kg, en una bici de 150 kg te quedan 20 kg para todo lo demás.",
+        },
+        {
+          pregunta: "¿La carga máxima incluye el peso de la bici?",
+          respuesta: "Depende de la marca. Algunas publican el peso total admisible, que incluye la propia bici, y eso reduce mucho el margen. Si vas justo, pregúntalo al vendedor antes de comprar.",
+        },
+        {
+          pregunta: "¿Puedo usar una bici de 120 kg de carga máxima si peso algo más?",
+          respuesta: "No lo recomendamos: cuadro, ruedas y frenos trabajarían por encima de lo que el fabricante ha previsto.",
+        },
+      ],
+      relacionados: ["guia-motor-central-buje", "mejores-ebikes-cargo-ninos-2026", "guia-autonomia-necesaria"],
+      imagenPlaceholder: "Bicicleta eléctrica de carga con cuadro reforzado",
     },
     {
       id: "mejores-ebikes-menos-2000-euros",
@@ -1486,36 +1772,8 @@ export const EBG_DATA = {
           respuesta: "Depende del uso: para trayectos cortos y llanos, una bici de entrada bien elegida cumple perfectamente y no hace falta sobrepagar.",
         },
       ],
+      relacionados: ["mejores-ebikes-menos-1000-euros", "guia-ayudas-compra", "mejores-ebikes-mas-de-120-kg"],
       imagenPlaceholder: "E-bike económica con etiqueta de precio visible en una tienda",
-    },
-    {
-      id: "mejores-ebikes-montana-2026",
-      slug: "mejores-ebikes-montana-y-gravel",
-      categoriaId: "montana",
-      titulo: "Las mejores bicicletas eléctricas de montaña de 2026",
-      tituloSeo: "Mejores bicicletas eléctricas de montaña (2026)",
-      resumen: "De momento solo hemos analizado una bicicleta eléctrica de montaña: 720 Wh, 80 Nm de par y frenos hidráulicos por 1.299 €.",
-      intro:
-        "Por ahora esta selección tiene una sola candidata: la Antgooat Speedy 29\", la única bicicleta eléctrica de montaña que hemos analizado. Te contamos qué publica el fabricante sobre batería, suspensión, frenos y precio, y qué mirar si la comparas con otras.",
-      criterios: [
-        { titulo: "Batería y suspensión", descripcion: "Wh disponibles y si la suspensión es delantera o doble." },
-        { titulo: "Frenos y transmisión", descripcion: "Tipo de frenos y número de marchas, cuando están confirmados." },
-        { titulo: "Precio", descripcion: "Coste de entrada investigado frente a lo que ofrece cada modelo." },
-      ],
-      ganadores: [
-        { bikeId: "b08", motivo: "720 Wh de batería extraíble, 80 Nm de par y frenos hidráulicos por 1.299 €." },
-      ],
-      faq: [
-        {
-          pregunta: "¿Necesito doble suspensión para hacer montaña con e-bike?",
-          respuesta: "Solo si el terreno es técnico o el descenso es exigente. Para pistas y caminos, una rígida con buena horquilla delantera suele bastar.",
-        },
-        {
-          pregunta: "¿Por qué algunas fichas no publican la autonomía?",
-          respuesta: "Algunos fabricantes no certifican una cifra oficial para el mercado europeo, o solo publican una estimación muy general. Preferimos no publicar ninguna cifra a inventar una.",
-        },
-      ],
-      imagenPlaceholder: "E-bike de montaña de doble suspensión apoyada en un mirador con vistas",
     },
     {
       id: "mejores-ebikes-plegables-maletero-2026",
@@ -1550,6 +1808,7 @@ export const EBG_DATA = {
           respuesta: "Las tres plegables de esta selección van de 19 a 29 kg. Si vas a levantarla a menudo, mira ese dato antes de elegir.",
         },
       ],
+      relacionados: ["guia-plegable-tren", "mejores-ebikes-menos-1000-euros"],
       imagenPlaceholder: "E-bike plegable junto al maletero abierto de un coche",
     },
     {
@@ -1584,6 +1843,7 @@ export const EBG_DATA = {
           respuesta: "Sí: arrancar en cuesta con peso extra exige más del motor. Un par motor alto (65-75 Nm en las bicis de carga de este catálogo) ayuda a que el arranque no se note forzado.",
         },
       ],
+      relacionados: ["mejores-ebikes-mas-de-120-kg", "guia-ayudas-compra", "guia-normativa-espana"],
       imagenPlaceholder: "E-bike de carga con niño sentado en el asiento trasero en una calle residencial",
     },
     {
@@ -1614,6 +1874,7 @@ export const EBG_DATA = {
           respuesta: "No. Varios modelos de entrada de nuestro propio catálogo solo confirman «disco», sin especificar si es hidráulico o mecánico — por eso esta selección solo incluye los que sí lo confirman explícitamente.",
         },
       ],
+      relacionados: ["mejores-ebikes-menos-1000-euros", "mejores-ebikes-mas-de-120-kg"],
       imagenPlaceholder: "Detalle de una pinza de freno de disco hidráulico en una rueda de e-bike",
     },
   ] as Mejor[],

@@ -7,6 +7,14 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   // Hay un layout raíz por idioma, así que la página 404 general va aparte (app/global-not-found.tsx).
   experimental: { globalNotFound: true },
+  // El ranking de montaña solo tenía una bici: se fusionó con su categoría.
+  redirects() {
+    return ["", "/en"].map((idioma) => ({
+      source: `${idioma}/mejores-bicicletas-electricas/mejores-ebikes-montana-y-gravel/`,
+      destination: `${idioma}/bicicletas-electricas/montana/`,
+      statusCode: 301,
+    }));
+  },
   images: {
     // bike.imagen is empty today (BikeImage falls back to a placeholder), but
     // the agreed next step is stock photos from Unsplash/Pexels — next/image
