@@ -3,7 +3,7 @@
 import { useI18n } from "@/lib/use-i18n";
 const STEPS = [
   { n: "1", title: ["Cuéntanos qué buscas", "Tell us what you need"], subtitle: ["Presupuesto, uso y terreno", "Budget, use and terrain"] },
-  { n: "2", title: ["Filtra por criterios", "Filter by criteria"], subtitle: ["Autonomía, motor, peso, precio", "Range, motor, weight, price"] },
+  { n: "2", title: ["Filtra por criterios", "Filter by criteria"], subtitle: ["Autonomía, motor, peso, batería", "Range, motor, weight, battery"] },
   { n: "3", title: ["Compara modelos", "Compare models"], subtitle: ["Hasta 4 bicis lado a lado", "Up to 4 bikes side by side"] },
   { n: "4", title: ["Revisa la puntuación", "Check the score"], subtitle: ["Metodología abierta y pública", "Open, public methodology"] },
   { n: "5", title: ["Calcula tu autonomía", "Work out your range"], subtitle: ["Según tu peso y tu ruta", "Based on your weight and route"] },

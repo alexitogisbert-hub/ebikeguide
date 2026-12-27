@@ -12,7 +12,6 @@ const STATIC_ROUTES = [
   "/calculadoras/autonomia/",
   "/guias/",
   "/encontrar-bicicleta/",
-  "/ofertas/",
   "/sobre-nosotros/",
   "/mejores-bicicletas-electricas/",
   "/accesorios/",

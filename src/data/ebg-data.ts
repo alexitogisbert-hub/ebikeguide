@@ -74,13 +74,13 @@ export type Bike = {
   tipo: string;
   categoriaId: string;
   /**
-   * Precio orientativo. Cuando `precioAproximado` es `true`, viene de investigación web
+   * Precio orientativo de uso interno (nota, quiz y selección de rankings). No se muestra:
+   * Amazon Afiliados solo permite enseñar precios servidos por Amazon o por su API. Cuando `precioAproximado` es `true`, viene de investigación web
    * (rango de precio observado, no lectura directa de la ficha de Amazon en el momento de
    * publicar) — usar el extremo inferior del rango investigado, nunca un valor inventado.
    */
   precio: number;
   precioAproximado: boolean;
-  precioAnterior?: number;
   bateriaWh: number | null;
   bateriaExtraible: boolean | null;
   /** null si el fabricante no publica una cifra de autonomía para este modelo. */
@@ -294,14 +294,14 @@ const BIKES_RAW: BikeRaw[] = [
     nivelEquipamiento: "basico",
     plegable: false,
     carga: false,
-    mejorPara: "La urbana más barata del catálogo con batería de 540 Wh y autonomía de 40-80 km.",
+    mejorPara: "Urbana sencilla con batería extraíble de 540 Wh y autonomía de 40-80 km.",
     idealPara: "Primer contacto con e-bike urbana con presupuesto muy ajustado.",
     noEsPara: "Quien quiere una ficha completa: el fabricante no publica el par motor, el tipo de frenos ni el peso sin embalaje.",
-    porQue: "600 € con batería de 540 Wh, 7 velocidades, frenos de disco, suspensión delantera y luces.",
+    porQue: "Batería extraíble de 540 Wh, 7 velocidades, frenos de disco, suspensión delantera y luces.",
     analisis:
-      "Es la urbana más barata del catálogo (600 €) y ofrece una batería extraíble de 540 Wh (36V 15Ah) con autonomía estimada de 40 a 80 km según condiciones. Ruedas de 26 × 2,125\", cuadro de acero de alto carbono, 7 velocidades, frenos de disco y horquilla delantera con suspensión. Varias tiendas indican un peso de 23,8 kg; COLORWAY solo publica el del envío, 30,5 kg. Carga máxima de 120 kg. Incluye bomba, pantalla LCD multifunción y luces delantera y trasera.",
+      "Urbana sencilla con una batería extraíble de 540 Wh (36V 15Ah) y una autonomía estimada de 40 a 80 km según condiciones. Ruedas de 26 × 2,125\", cuadro de acero de alto carbono, 7 velocidades, frenos de disco y horquilla delantera con suspensión. Varias tiendas indican un peso de 23,8 kg; COLORWAY solo publica el del envío, 30,5 kg. Carga máxima de 120 kg. Incluye bomba, pantalla LCD multifunción y luces delantera y trasera.",
     pros: [
-      "600 €, la urbana más barata del catálogo",
+      "Batería extraíble con llave",
       "Batería de 540 Wh con autonomía estimada de 40-80 km",
       "Carga máxima de 120 kg y ruedas de 26\" para estabilidad",
     ],
@@ -358,10 +358,10 @@ const BIKES_RAW: BikeRaw[] = [
     nivelEquipamiento: "medio",
     plegable: false,
     carga: false,
-    mejorPara: "Buena autonomía por precio sin ser la más barata del catálogo.",
-    idealPara: "Quien prioriza autonomía y frenos hidráulicos en el rango de precio urbano.",
+    mejorPara: "La autonomía anunciada más alta de las urbanas del catálogo, con frenos hidráulicos.",
+    idealPara: "Quien prioriza autonomía y frenos hidráulicos en una urbana.",
     noEsPara: "Quien quiere motor central: lleva motor de buje trasero.",
-    porQue: "42 Nm de par y frenos hidráulicos por 899 €, con autonomía anunciada de hasta 120 km.",
+    porQue: "42 Nm de par y frenos hidráulicos, con autonomía anunciada de hasta 120 km.",
     analisis:
       "Es la urbana del catálogo con más autonomía anunciada (hasta 120 km). Motor de buje trasero de 42 Nm con sensor de par, Shimano de 7 velocidades, frenos hidráulicos y doble suspensión (horquilla delantera y tija de sillín con muelle). Pesa 24 kg y mide 183 × 68 × 150 cm montada. Carga máxima de 120 kg. Incluye kit de herramientas.",
     pros: [
@@ -422,16 +422,16 @@ const BIKES_RAW: BikeRaw[] = [
     nivelEquipamiento: "completo",
     plegable: false,
     carga: false,
-    mejorPara: "El precio de entrada más bajo del catálogo con frenos hidráulicos.",
+    mejorPara: "Motor central y frenos hidráulicos en una urbana de entrada.",
     idealPara: "Presupuesto muy ajustado sin renunciar a frenos hidráulicos.",
     noEsPara: "Quien quiere una cifra de batería sin discrepancias entre fuentes.",
-    porQue: "Uno de los precios más bajos que hemos encontrado (desde 729 €) para un motor central de 65 Nm de par.",
+    porQue: "Motor central de 65 Nm, el par más alto de las tres urbanas, y frenos hidráulicos.",
     analisis:
-      "Es una de las bicis más baratas que hemos investigado (729-976 € según la oferta) y monta un motor central de 65 Nm de par, el más alto de las tres urbanas. Cambio de 7 velocidades, frenos hidráulicos de 160 mm y horquilla delantera con suspensión. Incluye guardabarros, portaequipajes, luces, bomba, bocina y kit de herramientas. Pesa 24 kg y mide 190 × 67 × 105 cm. Carga máxima de 120 kg.",
+      "Monta un motor central de 65 Nm de par, el más alto de las tres urbanas. Cambio de 7 velocidades, frenos hidráulicos de 160 mm y horquilla delantera con suspensión. Incluye guardabarros, portaequipajes, luces, bomba, bocina y kit de herramientas. Pesa 24 kg y mide 190 × 67 × 105 cm. Carga máxima de 120 kg.",
     pros: [
-      "Uno de los precios más bajos del catálogo",
       "Motor central de 65 Nm, el mayor par de las urbanas",
-      "Frenos hidráulicos, 7 velocidades y peso confirmado (24 kg)",
+      "Frenos hidráulicos y 7 velocidades",
+      "Peso confirmado: 24 kg",
     ],
     contras: [
       "374 Wh de batería, la más baja de las tres urbanas",
@@ -486,15 +486,15 @@ const BIKES_RAW: BikeRaw[] = [
     nivelEquipamiento: "medio",
     plegable: true,
     carga: false,
-    mejorPara: "Quien busca una plegable con mucha autonomía y equipamiento práctico (portaequipajes + bolsa) a buen precio.",
+    mejorPara: "Quien busca una plegable con mucha autonomía y equipamiento práctico (portaequipajes + bolsa).",
     idealPara: "Desplazamientos diarios y rutas largas donde la autonomía amplia (70-150 km) marca la diferencia.",
     noEsPara: "Quien priorice el peso: 29 kg es pesada para subir escaleras.",
-    porQue: "El rango de autonomía anunciado más amplio de las plegables del catálogo (70-150 km) con batería de 562 Wh por 800 €.",
+    porQue: "El rango de autonomía anunciado más amplio de las plegables del catálogo (70-150 km) con batería de 562 Wh.",
     analisis:
       "Cuadro de aluminio plegable de 20\" con motor de 250 W, batería extraíble de 562 Wh (36 V / 15,6 Ah) y autonomía declarada de 70-150 km. Frenos de disco mecánico, suspensión delantera, 7 velocidades y carga máxima de 120 kg. Incluye portaequipajes delantero, bolsa trasera, control por App, pantalla LCD y protección IP54. Pesa 29 kg.",
     pros: [
       "Autonomía declarada muy amplia (70-150 km) con 562 Wh",
-      "Batería extraíble y precio contenido (800 €)",
+      "Batería extraíble",
       "Equipamiento práctico incluido: portaequipajes, bolsa, bomba, candado",
     ],
     contras: [
@@ -598,7 +598,6 @@ const BIKES_RAW: BikeRaw[] = [
     categoriaId: "plegables",
     precio: 1399.95,
     precioAproximado: false,
-    precioAnterior: 1765,
     bateriaWh: 470,
     bateriaExtraible: true,
     autonomia: 90,
@@ -621,7 +620,7 @@ const BIKES_RAW: BikeRaw[] = [
     mejorPara: "Plegable de paseo con ruedas de 24\", diseño clásico y fabricación española.",
     idealPara: "Quien busca una plegable cómoda para paseo urbano con ruedas grandes (24\"), guardabarros y porta-bultos incluidos.",
     noEsPara: "Quien busca la plegable más compacta o ligera: con ruedas de 24\" y 21 kg no es la más fácil de subir escaleras.",
-    porQue: "Plegable de 24\" con frenos hidráulicos, Shimano 7v, sistema MAHLE SmartBike, batería de 470 Wh y conectores IP67 por 1.400 €.",
+    porQue: "Plegable de 24\" con frenos hidráulicos, Shimano 7v, sistema MAHLE SmartBike, batería de 470 Wh y conectores IP67.",
     analisis:
       "Plegable de paseo con ruedas de 24 pulgadas, las más grandes entre las plegables del catálogo, lo que aporta estabilidad y comodidad frente a las habituales de 20\". Motor de buje trasero MAHLE de 250 W con 40 Nm y sensor de velocidad, Shimano de 7 velocidades y frenos de disco hidráulicos. Cuadro de aluminio 6061 T6 plegable en 5 segundos: montada mide 163 × 59 × 113 cm, plegada 86,5 × 79,8 × 46 cm. Pesa 21 kg. Incluye luces LED Spanninga Kendo+ 30 LUX, guardabarros, pata de cabra, porta-bultos compatible con asiento infantil (hasta 27 kg) y anclaje KLICKfix. Conectores IP67 impermeables. Sistema MAHLE SmartBike con app Bluetooth. Fabricada por una empresa de Barcelona.",
     pros: [
@@ -684,12 +683,12 @@ const BIKES_RAW: BikeRaw[] = [
     nivelEquipamiento: "completo",
     plegable: false,
     carga: false,
-    mejorPara: "720 Wh, 80 Nm de par y frenos hidráulicos por 1.299 €: mucha eMTB por el precio.",
+    mejorPara: "720 Wh, 80 Nm de par y frenos hidráulicos en una eMTB de entrada.",
     idealPara: "Ciclistas de 170-195 cm que buscan una eMTB de 29\" con batería grande y extraíble.",
     noEsPara: "Quien busca doble suspensión o motor central: lleva horquilla delantera y motor de buje.",
-    porQue: "80 Nm, 720 Wh de batería extraíble, frenos hidráulicos y guardabarros incluidos, por 1.299 €.",
+    porQue: "80 Nm, 720 Wh de batería extraíble, frenos hidráulicos y guardabarros incluidos.",
     analisis:
-      "eMTB de 29\" con 80 Nm de par (motor de buje trasero) y 720 Wh de batería extraíble, lo que le da hasta 120 km de autonomía declarada en modo de asistencia baja. Pesa 31 kg. Frenos de disco hidráulicos, 7 velocidades, suspensión delantera, guardabarros y luces LED incluidas. Disponible en gris y verde. Apta para ciclistas de 170-195 cm. Marca menos conocida, pero con precio competitivo para las prestaciones que ofrece.",
+      "eMTB de 29\" con 80 Nm de par (motor de buje trasero) y 720 Wh de batería extraíble, lo que le da hasta 120 km de autonomía declarada en modo de asistencia baja. Pesa 31 kg. Frenos de disco hidráulicos, 7 velocidades, suspensión delantera, guardabarros y luces LED incluidas. Disponible en gris y verde. Apta para ciclistas de 170-195 cm. La marca es poco conocida.",
     pros: [
       "720 Wh de batería extraíble, la más grande entre las eMTB del catálogo",
       "80 Nm de par, potente para cuestas",
@@ -749,11 +748,11 @@ const BIKES_RAW: BikeRaw[] = [
     nivelEquipamiento: "medio",
     plegable: true,
     carga: false,
-    mejorPara: "Quien busca una fat bike plegable de 20\" con batería extraíble y marca europea a menos de 1.000 €.",
+    mejorPara: "Quien busca una fat bike plegable de 20\" con batería extraíble y marca europea.",
     idealPara: "Desplazamientos urbanos y caminos sin asfaltar donde los neumáticos FAT de 20\" × 4\" aportan tracción extra.",
     noEsPara: "Quien necesita suspensión: el cuadro es rígido.",
     porQue:
-      "Neumáticos FAT de 20\" × 4\", batería extraíble de 468 Wh, cuadro plegable de acero aleado y Shimano 7v por 999 €.",
+      "Neumáticos FAT de 20\" × 4\", batería extraíble de 468 Wh, cuadro plegable de acero aleado y Shimano 7v.",
     analisis:
       "Fat bike plegable de 20\" × 4\" con motor de 250 W y batería extraíble de 468 Wh (36 V / 13 Ah). Cuadro de acero aleado plegable, frenos de disco mecánico, Shimano 7 velocidades, luces LED delanteras y traseras con función stop, pantalla LCD con 5 modos de asistencia, portaequipajes trasero y protección IP54. Pesa 24 kg según el fabricante (Nilox, marca italiana). Sin suspensión.",
     pros: [
@@ -815,14 +814,14 @@ const BIKES_RAW: BikeRaw[] = [
     nivelEquipamiento: "basico",
     plegable: false,
     carga: false,
-    mejorPara: "Trekking de entrada con 45 Nm de par y frenos de disco por 699 €.",
+    mejorPara: "Trekking de entrada con 45 Nm de par y frenos de disco.",
     idealPara: "Primer contacto con e-bike trekking/urbana con presupuesto ajustado y batería extraíble.",
     noEsPara: "Quien necesita datos técnicos completos: la ficha del fabricante es muy escueta.",
-    porQue: "699 € con 45 Nm de par, batería extraíble de 15,6 Ah, frenos de disco y autonomía anunciada de 100 km.",
+    porQue: "45 Nm de par, batería extraíble de 15,6 Ah, frenos de disco y autonomía anunciada de 100 km.",
     analisis:
       "Trekking/urbana nueva en Amazon (julio 2026) con motor de 250 W y 45 Nm de par. Batería extraíble de 15,6 Ah (voltaje no especificado en la ficha, por lo que los Wh no se pueden confirmar). Autonomía anunciada de 100 km. Frenos de disco y horquilla delantera con suspensión. La ficha del fabricante es muy escueta: no publica peso, material del cuadro, rueda, marchas ni tipo exacto de motor. Modelo 2026 (J1/J2 ST), cuadro step-through.",
     pros: [
-      "699 € con 45 Nm de par y frenos de disco",
+      "45 Nm de par y frenos de disco",
       "Batería extraíble de 15,6 Ah con autonomía anunciada de 100 km",
       "Modelo 2026, nuevo en Amazon",
     ],
@@ -881,13 +880,13 @@ const BIKES_RAW: BikeRaw[] = [
     plegable: true,
     carga: false,
     mejorPara: "Última milla urbana y transporte público: ultra-compacta de 14\" y 20,8 kg.",
-    idealPara: "Quien necesita una e-bike que se pliegue con manillar incluido y cueste menos de 450 €. Si vas a subirla al transporte público, pide antes sus medidas plegada.",
+    idealPara: "Quien necesita una e-bike que se pliegue con manillar incluido. Si vas a subirla al transporte público, pide antes sus medidas plegada.",
     noEsPara: "Quien busca largas distancias: con 360 Wh y rueda de 14\", está pensada para trayectos cortos.",
-    porQue: "430 € con batería de 360 Wh, plegado completo con manillar, display de 4,5\" y solo 20,8 kg.",
+    porQue: "Batería de 360 Wh, plegado completo con manillar, display de 4,5\" y solo 20,8 kg.",
     analisis:
-      "Mini plegable de 14\" con motor de buje trasero de 250 W. A este precio (430 €) y tamaño no esperes una escaladora: está pensada para tramos cortos en llano, no para cuestas con carga. La batería de 360 Wh da una autonomía estimada de 35-45 km según asistencia, suficiente para última milla. Pesa 20,8 kg y pliega manillar además de cuadro, lo que facilita llevarla en metro o autobús. Incluye doble freno de disco mecánico, horquilla delantera con amortiguador central, luces integradas y display LED de 4,5\". Carga máxima de 100 kg según la web de Bodywel; algunas tiendas indican 120. Rango de altura recomendado: 140-185 cm.",
+      "Mini plegable de 14\" con motor de buje trasero de 250 W. Por su tamaño, no esperes una escaladora: está pensada para tramos cortos en llano, no para cuestas con carga. La batería de 360 Wh da una autonomía estimada de 35-45 km según asistencia, suficiente para última milla. Pesa 20,8 kg y pliega manillar además de cuadro, lo que facilita llevarla en metro o autobús. Incluye doble freno de disco mecánico, horquilla delantera con amortiguador central, luces integradas y display LED de 4,5\". Carga máxima de 100 kg según la web de Bodywel; algunas tiendas indican 120. Rango de altura recomendado: 140-185 cm.",
     pros: [
-      "430 €, uno de los precios más bajos del catálogo",
+      "Batería extraíble de 360 Wh",
       "20,8 kg con plegado completo incluyendo manillar",
       "Rueda de 14\" y formato mini ideal para última milla y transporte público",
     ],
@@ -948,11 +947,11 @@ const BIKES_RAW: BikeRaw[] = [
     mejorPara: "Plegable fatbike con sensor de par y 624 Wh: mucha batería para una plegable de 20\".",
     idealPara: "Quien quiere una plegable robusta con neumáticos anchos 20×4.0\" para ciudad y caminos.",
     noEsPara: "Quien busca la plegable más ligera: con 30 kg es más pesada que una plegable urbana estándar.",
-    porQue: "Sensor de par (no de velocidad), 624 Wh de batería, neumáticos fat de 20×4.0\" y plegable, por 1.049 €.",
+    porQue: "Sensor de par (no de velocidad), 624 Wh de batería, neumáticos fat de 20×4.0\" y plegable.",
     analisis:
-      "La EP-2 BOOST es una plegable fatbike de 20×4.0\" con sensor de par — algo poco habitual en plegables de este precio. Con 624 Wh de batería y 55 Nm de par, ofrece más autonomía y potencia que la mayoría de plegables del catálogo, a cambio de más peso (30 kg). Frenos de disco mecánicos de 180 mm, cuadro de aluminio 6061 y 7 velocidades. Sin acelerador, pero con botón boost para asistencia extra puntual.",
+      "La EP-2 BOOST es una plegable fatbike de 20×4.0\" con sensor de par — algo poco habitual en plegables. Con 624 Wh de batería y 55 Nm de par, ofrece más autonomía y potencia que la mayoría de plegables del catálogo, a cambio de más peso (30 kg). Frenos de disco mecánicos de 180 mm, cuadro de aluminio 6061 y 7 velocidades. Sin acelerador, pero con botón boost para asistencia extra puntual.",
     pros: [
-      "Sensor de par, poco habitual en plegables de este rango de precio",
+      "Sensor de par, poco habitual en plegables",
       "624 Wh de batería, hasta 120 km de autonomía declarada",
       "Neumáticos fat 20×4.0\" para estabilidad en distintos terrenos",
     ],
@@ -1089,7 +1088,6 @@ const BIKES_RAW: BikeRaw[] = [
     contras: [
       "Es un triciclo, no una bicicleta de dos ruedas — ocupa más espacio y gira de forma distinta",
       "40 kg, el más pesado del catálogo",
-      "2.399 €, la más cara del catálogo",
     ],
     ofertas: [
       {
@@ -1153,7 +1151,6 @@ const BIKES_RAW: BikeRaw[] = [
     ],
     contras: [
       "30 kg, de las más pesadas del catálogo",
-      "Precio de ~1.400 €, actualmente sin disponibilidad en Amazon",
     ],
     ofertas: [
       {
@@ -1287,7 +1284,6 @@ export const EBG_DATA = {
     { label: "Comparador", href: "/comparador/" },
     { label: "Calculadoras", href: "/calculadoras/" },
     { label: "Guías", href: "/guias/" },
-    { label: "Ofertas", href: "/ofertas/" },
   ] as NavLink[],
 
   categorias: CATEGORIAS,
@@ -1690,12 +1686,12 @@ export const EBG_DATA = {
         { titulo: "Autonomía anunciada", descripcion: "Km que declara el fabricante para cada modelo." },
         { titulo: "Par motor", descripcion: "Nm del motor, cuando el fabricante lo publica." },
         { titulo: "Peso y frenos", descripcion: "Kilos a mover a mano y tipo de frenos, cuando están confirmados." },
-        { titulo: "Precio", descripcion: "Coste de entrada frente a lo que ofrece cada modelo." },
+        { titulo: "Batería", descripcion: "Capacidad en Wh y si se puede extraer." },
       ],
       ganadores: [
         { bikeId: "b03", motivo: "24 kg confirmados y el par más alto (65 Nm) de las tres urbanas del catálogo." },
         { bikeId: "b02", motivo: "Autonomía anunciada de hasta 120 km, la más alta de las urbanas, con frenos hidráulicos confirmados." },
-        { bikeId: "b01", motivo: "600 €, la urbana más barata del catálogo, con batería de 540 Wh y autonomía estimada de 40-80 km." },
+        { bikeId: "b01", motivo: "La de entrada: batería extraíble de 540 Wh y autonomía estimada de 40-80 km." },
       ],
       faq: [
         {
@@ -1719,9 +1715,9 @@ export const EBG_DATA = {
       slug: "menos-de-1000-euros",
       titulo: "Las mejores bicicletas eléctricas por menos de 1.000 € (2026)",
       tituloSeo: "Mejores bicicletas eléctricas por menos de 1.000 €",
-      resumen: "Siete de las 14 bicis de nuestro catálogo cuestan menos de 1.000 €. Estas cuatro destacan por su ficha técnica, y te contamos en qué recorta cada una.",
+      resumen: "Cuatro bicis de nuestro catálogo que destacan por su ficha técnica, y en qué recorta cada una.",
       intro:
-        "Para ciudad, la ONESPORT OT07 es la que más ofrece por menos de 1.000 € según su ficha: motor central y frenos hidráulicos. Si necesitas plegarla, mira la HITWAY BK6SL1, y si buscas gastar lo mínimo, la Bodywel T16PRO.",
+        "Para ciudad, la ONESPORT OT07 es la que más ofrece por menos de 1.000 € según su ficha: motor central y frenos hidráulicos. Si necesitas plegarla, mira la HITWAY BK6SL1, y si buscas gastar lo mínimo, la Bodywel T16PRO. Usamos precios orientativos de 2026: confirma el actual en la tienda.",
       criterios: [
         { titulo: "Frenos", descripcion: "Solo dos de las siete confirman frenos hidráulicos." },
         { titulo: "Motor", descripcion: "Tipo de motor y par en Nm, cuando el fabricante los publica." },
@@ -1729,15 +1725,15 @@ export const EBG_DATA = {
         { titulo: "Datos completos", descripcion: "Dejamos fuera las fichas a las que les falta el par o la batería." },
       ],
       ganadores: [
-        { bikeId: "b03", motivo: "Motor central de 65 Nm y frenos hidráulicos, algo poco habitual a este precio. A cambio, su batería de 374 Wh es de las más pequeñas. Hemos visto ofertas de entre 729 y 976 €." },
-        { bikeId: "b02", motivo: "Frenos hidráulicos, sensor de par y 120 km anunciados, la mayor autonomía de las urbanas del catálogo. En nuestra última comprobación figuraba agotada." },
+        { bikeId: "b03", motivo: "Motor central de 65 Nm y frenos hidráulicos, algo poco habitual a este precio. A cambio, su batería de 374 Wh es de las más pequeñas." },
+        { bikeId: "b02", motivo: "Frenos hidráulicos, sensor de par y 120 km anunciados, la mayor autonomía de las urbanas del catálogo." },
         { bikeId: "b04", motivo: "La plegable con más batería por debajo de 1.000 €: 562 Wh. Pesa 29 kg y sus frenos de disco son mecánicos." },
-        { bikeId: "b11", motivo: "La más barata del catálogo. Plegable de 20,8 kg para trayectos cortos y llanos: su autonomía es de 35 a 45 km." },
+        { bikeId: "b11", motivo: "La opción de entrada. Plegable de 20,8 kg para trayectos cortos y llanos: su autonomía es de 35 a 45 km." },
       ],
       faq: [
         {
           pregunta: "¿Qué otras bicicletas eléctricas del catálogo cuestan menos de 1.000 €?",
-          respuesta: "La COLORWAY BK15 (600 €), la Touroll J1/J2 ST (699 €) y la Nilox X8 Plus (999 €). No están en la selección porque les falta un dato importante: el par motor en la COLORWAY y la Nilox, y los Wh de la batería en la Touroll.",
+          respuesta: "Según nuestros precios orientativos, la COLORWAY BK15, la Touroll J1/J2 ST y la Nilox X8 Plus. No están en la selección porque les falta un dato importante: el par motor en la COLORWAY y la Nilox, y los Wh de la batería en la Touroll.",
         },
         {
           pregunta: "¿En qué recorta una bicicleta eléctrica de menos de 1.000 €?",
@@ -1767,8 +1763,8 @@ export const EBG_DATA = {
       ganadores: [
         { bikeId: "b13", motivo: "200 kg de carga máxima, la más alta del catálogo, con 75 Nm y frenos hidráulicos. Es una bici de carga: larga y de 38 kg." },
         { bikeId: "b14", motivo: "180 kg de carga máxima. Es un triciclo, así que no hay que mantener el equilibrio, pero pesa 40 kg y ocupa más." },
-        { bikeId: "b15", motivo: "150 kg de carga máxima, motor central de 80 Nm y frenos hidráulicos Shimano. En nuestra última comprobación figuraba agotada en Amazon." },
-        { bikeId: "b12", motivo: "150 kg de carga máxima y la más barata de las cuatro. Es plegable, con neumáticos anchos, pero sus frenos de disco son mecánicos." },
+        { bikeId: "b15", motivo: "150 kg de carga máxima, motor central de 80 Nm y frenos hidráulicos Shimano." },
+        { bikeId: "b12", motivo: "150 kg de carga máxima. Es plegable, con neumáticos anchos, pero sus frenos de disco son mecánicos." },
       ],
       faq: [
         {
@@ -1794,16 +1790,16 @@ export const EBG_DATA = {
       tituloSeo: "Mejores bicicletas eléctricas por menos de 2.000 €",
       resumen: "Dónde se recorta a este precio, y qué modelos de nuestro catálogo recortan mejor según sus especificaciones publicadas.",
       intro:
-        "Por debajo de 2.000 € toda bicicleta eléctrica recorta en algo: frenos, batería, componentes o equipamiento. La pregunta útil no es «cuál es perfecta» sino «cuál recorta lo que menos te importa a ti».",
+        "Por debajo de 2.000 € toda bicicleta eléctrica recorta en algo: frenos, batería, componentes o equipamiento. La pregunta útil no es «cuál es perfecta» sino «cuál recorta lo que menos te importa a ti». Usamos precios orientativos de 2026: confirma el actual en la tienda.",
       criterios: [
-        { titulo: "Relación autonomía/precio", descripcion: "Km de autonomía estimados por cada euro invertido." },
+        { titulo: "Batería y autonomía", descripcion: "Wh de la batería y km que anuncia el fabricante." },
         { titulo: "Par motor", descripcion: "Nm publicados, cuando el fabricante los confirma." },
         { titulo: "Frenos", descripcion: "Disco hidráulico frente a mecánico o sin confirmar a este rango de precio." },
       ],
       ganadores: [
-        { bikeId: "b10", motivo: "699 € con 45 Nm de par, frenos de disco y batería extraíble: buena relación par/precio en el rango trekking." },
-        { bikeId: "b03", motivo: "729 € con frenos hidráulicos y peso confirmado (24 kg) — raro a este precio." },
-        { bikeId: "b12", motivo: "1.049 € con sensor de par, 624 Wh de batería y neumáticos fat 20×4.0\" — mucha plegable por el precio." },
+        { bikeId: "b10", motivo: "Trekking de entrada con 45 Nm de par, frenos de disco y batería extraíble." },
+        { bikeId: "b03", motivo: "Motor central de 65 Nm, frenos hidráulicos y peso confirmado (24 kg)." },
+        { bikeId: "b12", motivo: "Plegable con sensor de par, 624 Wh de batería y neumáticos fat 20×4.0\"." },
       ],
       faq: [
         {
@@ -1835,7 +1831,7 @@ export const EBG_DATA = {
       ganadores: [
         { bikeId: "b05", motivo: "19 kg con transmisión por correa, motor Bafang 50 Nm con sensor de par, NFC e IPX6: la plegable más completa del catálogo." },
         { bikeId: "b06", motivo: "Ruedas de 24\", las más grandes entre las plegables: más estabilidad y comodidad de paseo, con equipamiento completo y fabricación española." },
-        { bikeId: "b04", motivo: "La de más autonomía anunciada del trío (70-150 km) con 562 Wh por solo 800 € — incluye portaequipajes y bolsa, pero pesa 29 kg." },
+        { bikeId: "b04", motivo: "La de más autonomía anunciada del trío (70-150 km) con 562 Wh. Incluye portaequipajes y bolsa, pero pesa 29 kg." },
       ],
       faq: [
         {
@@ -1896,16 +1892,16 @@ export const EBG_DATA = {
       tituloSeo: "Bicicletas eléctricas baratas con frenos hidráulicos",
       resumen: "No todas las e-bikes de entrada tienen frenos hidráulicos — muchas fichas ni siquiera confirman el tipo. Estas tres sí lo confirman, ordenadas de menor a mayor precio.",
       intro:
-        "En e-bikes de entrada, los frenos son de lo primero que se recorta: muchas fichas económicas ni siquiera especifican si son hidráulicos o mecánicos. Estas son las tres bicis más baratas de nuestro catálogo con frenos hidráulicos confirmados por el fabricante, no asumidos.",
+        "En e-bikes de entrada, los frenos son de lo primero que se recorta: muchas fichas económicas ni siquiera especifican si son hidráulicos o mecánicos. Estas son las tres bicis más baratas de nuestro catálogo con frenos hidráulicos confirmados por el fabricante, no asumidos. Usamos precios orientativos de 2026: confirma el actual en la tienda.",
       criterios: [
-        { titulo: "Precio", descripcion: "Coste de entrada investigado, de menor a mayor." },
+        { titulo: "Precio", descripcion: "Orden según los precios orientativos que reunimos en 2026." },
         { titulo: "Frenos", descripcion: "Solo se incluyen modelos con hidráulicos confirmados, no «disco (tipo no confirmado)»." },
-        { titulo: "Qué más incluye", descripcion: "Autonomía, par motor u otros extras a ese mismo precio." },
+        { titulo: "Qué más incluye", descripcion: "Autonomía, par motor u otros extras." },
       ],
       ganadores: [
-        { bikeId: "b03", motivo: "729 €, el precio más bajo del catálogo con frenos hidráulicos confirmados, además del par motor más alto de las urbanas (65 Nm)." },
-        { bikeId: "b02", motivo: "899 € con frenos hidráulicos confirmados y la autonomía anunciada más alta de las urbanas del catálogo (hasta 120 km)." },
-        { bikeId: "b08", motivo: "1.299 € con 720 Wh, 80 Nm de par y frenos hidráulicos — la eMTB con la batería más grande del catálogo." },
+        { bikeId: "b03", motivo: "Frenos hidráulicos confirmados y el par motor más alto de las urbanas (65 Nm)." },
+        { bikeId: "b02", motivo: "Frenos hidráulicos confirmados y la autonomía anunciada más alta de las urbanas del catálogo (hasta 120 km)." },
+        { bikeId: "b08", motivo: "720 Wh, 80 Nm de par y frenos hidráulicos — la eMTB con la batería más grande del catálogo." },
       ],
       faq: [
         {
@@ -2007,7 +2003,7 @@ export const EBG_DATA = {
 
   trustItems: [
     "Comparamos especificaciones oficiales publicadas por cada fabricante",
-    "Actualizamos precios y disponibilidad con frecuencia",
+    "El precio lo consultas en la tienda, siempre actualizado",
     "Señalamos con claridad qué enlaces son de afiliado",
     "Nunca alteramos una puntuación por acuerdos comerciales",
   ],

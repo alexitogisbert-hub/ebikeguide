@@ -30,8 +30,8 @@ export function AvisoLegal({ lang }: { lang: Lang }) {
             <>
               <div className="mb-8 rounded-2xl border border-line bg-surf p-5 text-sm text-mut">
                 Las bicicletas de {data.meta.nombre} son modelos reales a la venta. Sus especificaciones salen de
-                información publicada por fabricantes y tiendas, no de pruebas propias, y los precios son orientativos:
-                el precio válido es siempre el que muestra la tienda.
+                información publicada por fabricantes y tiendas, no de pruebas propias. No mostramos precios:
+                el válido es siempre el que muestra la tienda.
               </div>
 
               <div className="flex flex-col gap-8 text-[15px] leading-relaxed text-ink">
@@ -50,7 +50,7 @@ export function AvisoLegal({ lang }: { lang: Lang }) {
                 <section>
                   <h2 className="text-lg font-bold">Objeto del sitio</h2>
                   <p className="mt-2 text-mut">
-                    Comparamos especificaciones, precios y puntuaciones de bicicletas eléctricas de distintas marcas y
+                    Comparamos especificaciones y puntuaciones de bicicletas eléctricas de distintas marcas y
                     tiendas para ayudarte a elegir. No vendemos bicicletas directamente: cada ficha enlaza a las tiendas
                     donde puedes comprarlas.
                   </p>

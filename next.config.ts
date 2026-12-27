@@ -9,11 +9,19 @@ const nextConfig: NextConfig = {
   experimental: { globalNotFound: true },
   // El ranking de montaña solo tenía una bici: se fusionó con su categoría.
   redirects() {
-    return ["", "/en"].map((idioma) => ({
-      source: `${idioma}/mejores-bicicletas-electricas/mejores-ebikes-montana-y-gravel/`,
-      destination: `${idioma}/bicicletas-electricas/montana/`,
-      statusCode: 301,
-    }));
+    return ["", "/en"].flatMap((idioma) => [
+      {
+        source: `${idioma}/mejores-bicicletas-electricas/mejores-ebikes-montana-y-gravel/`,
+        destination: `${idioma}/bicicletas-electricas/montana/`,
+        statusCode: 301,
+      },
+      // Temporal: la página vuelve cuando los precios salgan de la API de Amazon.
+      {
+        source: `${idioma}/ofertas/`,
+        destination: `${idioma}/bicicletas-electricas/`,
+        statusCode: 302,
+      },
+    ]);
   },
   images: {
     // bike.imagen is empty today (BikeImage falls back to a placeholder), but

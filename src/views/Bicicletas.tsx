@@ -10,7 +10,7 @@ export function metadata(lang: Lang) {
   return pageMetadata({
     lang,
     title: t("Bicicletas eléctricas: catálogo completo", "Electric bikes: full catalogue"),
-    description: t("Compara bicicletas eléctricas reales por categoría, precio, autonomía y puntuación calculada a partir de sus especificaciones.", "Compare real e-bikes by category, price, range and a score calculated from their specifications."),
+    description: t("Compara bicicletas eléctricas reales por categoría, autonomía, peso y puntuación calculada a partir de sus especificaciones.", "Compare real e-bikes by category, range, weight and a score calculated from their specifications."),
     path: "/bicicletas-electricas/",
   });
 }
@@ -24,7 +24,7 @@ export function Bicicletas({ lang, categoria }: { lang: Lang; categoria?: string
         <PageHeader
           eyebrow={t("Catálogo", "Catalogue")}
           title={t("Todas las bicicletas eléctricas", "All electric bikes")}
-          intro={t("Filtra por categoría y precio máximo, y ordena por lo que más te importe: puntuación, autonomía, peso o relación calidad-precio.", "Filter by category and maximum price, and sort by what matters most to you: score, range, weight or value for money.")}
+          intro={t("Filtra por categoría y ordena por lo que más te importe: puntuación, autonomía o peso.", "Filter by category and sort by what matters most to you: score, range or weight.")}
         />
         <div className="mx-auto max-w-[1280px] px-5 pb-10 sm:px-8 sm:pb-16">
           <CatalogoBicicletas bikes={data.bikes} categorias={data.categorias} initialCategoriaId={categoria ?? null} />

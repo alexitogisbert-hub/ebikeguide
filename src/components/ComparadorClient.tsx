@@ -20,7 +20,7 @@ function parseIds(raw: string | null): string[] {
 }
 
 export function ComparadorClient() {
-  const { lang, data, t, l, label, precio0 } = useI18n();
+  const { lang, data, t, l, label } = useI18n();
   const router = useRouter();
   const searchParams = useSearchParams();
   const selectedIds = parseIds(searchParams.get("ids"));
@@ -116,7 +116,7 @@ export function ComparadorClient() {
                   <td className="px-3 py-3 text-sm font-medium text-mut">{label(fila.label)}</td>
                   {fila.valores.map((valor, i) => (
                     <td key={comparativa.bikes[i].id} className="px-3 py-3 text-sm font-semibold text-ink">
-                      {fila.campo === "precio" ? precio0(Number(valor)) : label(String(valor))}
+                      {label(String(valor))}
                     </td>
                   ))}
                 </tr>
@@ -126,9 +126,6 @@ export function ComparadorClient() {
                 {comparativa.bikes.map((bike) => {
                   const oferta = bike.ofertas[0];
                   const merchant = data.merchants.find((m) => m.id === oferta?.merchantId);
-                  const discountPct = bike.precioAnterior
-                    ? Math.round((1 - bike.precio / bike.precioAnterior) * 100)
-                    : null;
                   return (
                     <td key={bike.id} className="px-3 py-3">
                       {oferta ? (
@@ -137,7 +134,7 @@ export function ComparadorClient() {
                           merchantName={merchant?.nombre ?? oferta.merchantId}
                           className="inline-flex items-center rounded-full bg-acc px-4 py-2 text-xs font-bold text-dark transition-opacity hover:opacity-90"
                         >
-                          {ofertaCtaLabel(oferta, { lang, discountPct })}
+                          {ofertaCtaLabel(oferta, lang)}
                         </AffiliateLink>
                       ) : (
                         <span className="text-xs text-mut">{t("Sin oferta", "No offer")}</span>

@@ -157,8 +157,8 @@ export function EncontrarBicicletaQuiz() {
         <h2 className="text-2xl font-extrabold text-ink sm:text-xl sm:font-bold">{t("Tus recomendaciones", "Your recommendations")}</h2>
         <p className="mt-2 text-sm text-mut">
           {t(
-            `Según tus respuestas, estas son las ${recomendaciones.length} bicis de nuestro catálogo que mejor encajan.`,
-            `Based on your answers, these are the ${recomendaciones.length} bikes in our catalogue that suit you best.`,
+            `Según tus respuestas, estas son las ${recomendaciones.length} bicis de nuestro catálogo que mejor encajan. El presupuesto lo aplicamos con precios orientativos: confirma el actual en la tienda.`,
+            `Based on your answers, these are the ${recomendaciones.length} bikes in our catalogue that suit you best. We apply your budget using indicative prices, so check the current one at the shop.`,
           )}
         </p>
         <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">

@@ -37,3 +37,5 @@ Construido el 2026-12-25 leyendo el código. Cada dato lleva su fuente. Si el c�
 - HITWAY BK6SL1: el texto dice «par motor no publicado» y la ficha pone 55 Nm.
 - Touroll J1/J2 ST: el texto dice que no publica el peso y la ficha pone 27 kg.
 - `meta.mensajeEstado` dice «sin afiliación activa», pero hay enlaces con etiqueta de afiliado.
+- Precios: desde el 2026-12-27 no se muestra ningún precio, descuento ni disponibilidad de una bici, por las políticas de Amazon Afiliados. No escribirlos en textos nuevos hasta tener la API.
+- `/ofertas/` redirige de forma temporal (302) al catálogo hasta tener la API.

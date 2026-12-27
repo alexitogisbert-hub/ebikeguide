@@ -149,8 +149,8 @@ export function AvisoLegalEn() {
     <>
       <div className="mb-8 rounded-2xl border border-line bg-surf p-5 text-sm text-mut">
         The bikes on {NOMBRE} are real models on sale. Their specifications come from information published by
-        manufacturers and shops, not from our own tests, and prices are indicative: the valid price is always the one shown
-        by the shop.
+        manufacturers and shops, not from our own tests. We do not show prices: the valid price is always the one shown by
+        the shop.
       </div>
       <div className="flex flex-col gap-8 text-[15px] leading-relaxed text-ink">
         <Seccion titulo="Ownership">
@@ -160,7 +160,7 @@ export function AvisoLegalEn() {
         </Seccion>
         <Seccion titulo="Purpose of the site">
           <P>
-            We compare the specifications, prices and scores of electric bikes from different brands and shops to help you
+            We compare the specifications and scores of electric bikes from different brands and shops to help you
             choose. We do not sell bikes directly: each page links to the shops where you can buy them.
           </P>
         </Seccion>

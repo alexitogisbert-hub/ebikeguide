@@ -32,7 +32,6 @@ export function compararBikes(bikes: Bike[], ids: string[]): Comparativa {
     .filter((bike): bike is Bike => Boolean(bike));
 
   const filas: FilaComparativa[] = [
-    { campo: "precio", label: "Precio", valores: seleccion.map((b) => b.precio) },
     { campo: "bateriaWh", label: "Batería", valores: seleccion.map((b) => formatNumero(b.bateriaWh, " Wh")) },
     { campo: "autonomia", label: "Autonomía", valores: seleccion.map(formatAutonomia) },
     { campo: "motor", label: "Motor", valores: seleccion.map((b) => b.motor) },

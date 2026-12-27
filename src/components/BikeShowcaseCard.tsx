@@ -11,7 +11,7 @@ import { useI18n } from "@/lib/use-i18n";
 const ROTATE_MS = 3200;
 
 export function BikeShowcaseCard() {
-  const { data, t, l, label, precio0 } = useI18n();
+  const { data, t, l, label } = useI18n();
   const bikes = data.bikes;
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -62,8 +62,7 @@ export function BikeShowcaseCard() {
                   {b.marca} {b.modelo}
                 </span>
                 <span className="block text-sm text-white/70">
-                  <span className="font-bold text-acc">{precio0(b.precio)}</span>
-                  {b.autonomiaMax !== null && ` · ${formatAutonomia(b)}`}
+                  {label(formatAutonomia(b))}
                 </span>
               </Link>
             </li>
@@ -101,7 +100,6 @@ export function BikeShowcaseCard() {
                 </span>
               </div>
               <p className="truncate font-semibold text-white group-hover:text-acc">{bike.modelo}</p>
-              <p className="mt-1 font-bold text-acc">{precio0(bike.precio)}</p>
               <p className="mt-1 text-xs text-white/60">{label(formatAutonomia(bike))}</p>
             </div>
           </Link>

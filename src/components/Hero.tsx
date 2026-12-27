@@ -23,7 +23,7 @@ export function Hero() {
           </h1>
 
           <p className="mt-3 max-w-[46ch] text-base text-mut sm:mt-5 sm:text-lg">
-            {t(`Comparamos autonomía, motor, peso y precio de ${data.bikes.length} bicicletas eléctricas para que elijas con datos, no con marketing.`, `We compare the range, motor, weight and price of ${data.bikes.length} electric bikes so you can choose with data, not marketing.`)}
+            {t(`Comparamos autonomía, motor, peso y batería de ${data.bikes.length} bicicletas eléctricas para que elijas con datos, no con marketing.`, `We compare the range, motor, weight and battery of ${data.bikes.length} electric bikes so you can choose with data, not marketing.`)}
           </p>
 
           <div className="mt-5 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">

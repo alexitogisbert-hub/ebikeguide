@@ -20,14 +20,14 @@ export const BIKES_EN: Record<string, BikeTexto> = {
     frenos: "Dual disc",
     suspension: "Front fork",
     tallas: ["One size"],
-    mejorPara: "The cheapest city bike in our catalogue, with a 540 Wh battery and a 40-80 km range.",
+    mejorPara: "A simple city bike with a removable 540 Wh battery and a 40-80 km range.",
     idealPara: "A first city e-bike on a very tight budget.",
     noEsPara: "Anyone who wants complete specs: the manufacturer does not publish the torque, the brake type or the weight without packaging.",
-    porQue: "€600 with a 540 Wh battery, 7 speeds, disc brakes, front suspension and lights.",
+    porQue: "A removable 540 Wh battery, 7 speeds, disc brakes, front suspension and lights.",
     analisis:
-      "This is the cheapest city bike in the catalogue (€600) and it comes with a removable 540 Wh battery (36V 15Ah) and an estimated range of 40 to 80 km depending on conditions. It has 26 × 2.125\" wheels, a high-carbon steel frame, 7 speeds, disc brakes and a front suspension fork. Several shops give a weight of 23.8 kg; COLORWAY only publishes the shipping weight, 30.5 kg. Maximum load is 120 kg. A pump, a multifunction LCD display and front and rear lights are included.",
+      "A simple city bike with a removable 540 Wh battery (36V 15Ah) and an estimated range of 40 to 80 km depending on conditions. It has 26 × 2.125\" wheels, a high-carbon steel frame, 7 speeds, disc brakes and a front suspension fork. Several shops give a weight of 23.8 kg; COLORWAY only publishes the shipping weight, 30.5 kg. Maximum load is 120 kg. A pump, a multifunction LCD display and front and rear lights are included.",
     pros: [
-      "€600, the cheapest city bike in the catalogue",
+      "Removable battery with a key lock",
       "540 Wh battery with an estimated range of 40-80 km",
       "120 kg maximum load and 26\" wheels for stability",
     ],
@@ -42,10 +42,10 @@ export const BIKES_EN: Record<string, BikeTexto> = {
     cambios: "Shimano 7-speed",
     frenos: "Hydraulic",
     suspension: "Front fork, sprung seatpost",
-    mejorPara: "Good range for the price without being the cheapest in the catalogue.",
-    idealPara: "Anyone who puts range and hydraulic brakes first at city-bike prices.",
+    mejorPara: "The longest claimed range of the city bikes in the catalogue, with hydraulic brakes.",
+    idealPara: "Anyone who puts range and hydraulic brakes first in a city bike.",
     noEsPara: "Anyone who wants a mid-drive motor: this one has a rear hub motor.",
-    porQue: "42 Nm of torque and hydraulic brakes for €899, with a claimed range of up to 120 km.",
+    porQue: "42 Nm of torque and hydraulic brakes, with a claimed range of up to 120 km.",
     analisis:
       "This is the city bike with the longest claimed range in the catalogue (up to 120 km). It has a 42 Nm rear hub motor with a torque sensor, Shimano 7-speed gears, hydraulic brakes and double suspension (front fork and sprung seatpost). It weighs 24 kg and measures 183 × 68 × 150 cm assembled. Maximum load is 120 kg. A tool kit is included.",
     pros: [
@@ -62,16 +62,16 @@ export const BIKES_EN: Record<string, BikeTexto> = {
     cambios: "7-speed",
     frenos: "Hydraulic, 160 mm",
     suspension: "Front fork",
-    mejorPara: "The lowest entry price in the catalogue with hydraulic brakes.",
+    mejorPara: "A mid-drive motor and hydraulic brakes in an entry-level city bike.",
     idealPara: "A very tight budget without giving up hydraulic brakes.",
     noEsPara: "Anyone who wants a battery figure that every source agrees on.",
-    porQue: "One of the lowest prices we found (from €729) for a mid-drive motor with 65 Nm of torque.",
+    porQue: "A 65 Nm mid-drive motor, the highest torque of the three city bikes, and hydraulic brakes.",
     analisis:
-      "One of the cheapest bikes we researched (€729-976 depending on the offer), and it has a mid-drive motor with 65 Nm of torque, the highest of the three city bikes. It comes with 7 speeds, 160 mm hydraulic brakes and a front suspension fork. Mudguards, rear rack, lights, pump, horn and tool kit are included. It weighs 24 kg and measures 190 × 67 × 105 cm. Maximum load is 120 kg.",
+      "It has a mid-drive motor with 65 Nm of torque, the highest of the three city bikes. It comes with 7 speeds, 160 mm hydraulic brakes and a front suspension fork. Mudguards, rear rack, lights, pump, horn and tool kit are included. It weighs 24 kg and measures 190 × 67 × 105 cm. Maximum load is 120 kg.",
     pros: [
-      "One of the lowest prices in the catalogue",
       "65 Nm mid-drive motor, the highest torque of the city bikes",
-      "Hydraulic brakes, 7 speeds and a confirmed weight (24 kg)",
+      "Hydraulic brakes and 7 speeds",
+      "Confirmed weight: 24 kg",
     ],
     contras: [
       "374 Wh battery, the smallest of the three city bikes",
@@ -85,15 +85,15 @@ export const BIKES_EN: Record<string, BikeTexto> = {
     frenos: "Mechanical disc",
     suspension: "Front fork",
     tallas: ["One size"],
-    mejorPara: "Anyone who wants a long-range folding bike with practical extras (rack + bag) at a good price.",
+    mejorPara: "Anyone who wants a long-range folding bike with practical extras (rack + bag).",
     idealPara: "Daily commutes and long rides where a wide range (70-150 km) makes the difference.",
     noEsPara: "Anyone who puts weight first: 29 kg is a lot to carry upstairs.",
-    porQue: "The widest claimed range of the folding bikes in the catalogue (70-150 km), with a 562 Wh battery for €800.",
+    porQue: "The widest claimed range of the folding bikes in the catalogue (70-150 km), with a 562 Wh battery.",
     analisis:
       "A folding 20\" aluminium frame with a 250 W motor, a removable 562 Wh battery (36 V / 15.6 Ah) and a claimed range of 70-150 km. It has mechanical disc brakes, front suspension, 7 speeds and a 120 kg maximum load. A front rack, rear bag, app control, LCD display and IP54 protection are included. It weighs 29 kg.",
     pros: [
       "Very long claimed range (70-150 km) from 562 Wh",
-      "Removable battery and a moderate price (€800)",
+      "Removable battery",
       "Practical extras included: rack, bag, pump and lock",
     ],
     contras: ["29 kg: heavy for a folding bike", "Mechanical disc brakes, not hydraulic", "Torque not published by the manufacturer"],
@@ -134,7 +134,7 @@ export const BIKES_EN: Record<string, BikeTexto> = {
     mejorPara: "A leisure folding bike with 24\" wheels, classic looks and Spanish manufacturing.",
     idealPara: "Anyone who wants a comfortable folding bike for city rides, with large 24\" wheels, mudguards and a rear rack included.",
     noEsPara: "Anyone who wants the most compact or lightest folding bike: with 24\" wheels and 21 kg, it is not the easiest to carry upstairs.",
-    porQue: "A 24\" folding bike with hydraulic brakes, Shimano 7-speed gears, the MAHLE SmartBike system, a 470 Wh battery and IP67 connectors for €1,400.",
+    porQue: "A 24\" folding bike with hydraulic brakes, Shimano 7-speed gears, the MAHLE SmartBike system, a 470 Wh battery and IP67 connectors.",
     analisis:
       "A leisure folding bike with 24-inch wheels, the largest of the folding bikes in the catalogue, which makes it more stable and comfortable than the usual 20\" models. It has a 250 W MAHLE rear hub motor with 40 Nm and a speed sensor, Shimano 7-speed gears and hydraulic disc brakes. The 6061 T6 aluminium frame folds in 5 seconds: it measures 163 × 59 × 113 cm assembled and 86.5 × 79.8 × 46 cm folded. It weighs 21 kg. Spanninga Kendo+ 30 LUX LED lights, mudguards, a kickstand, a rear rack compatible with a child seat (up to 27 kg) and a KLICKfix mount are included. The connectors are waterproof to IP67, and the MAHLE SmartBike system has a Bluetooth app. Made by a company in Barcelona.",
     pros: [
@@ -156,12 +156,12 @@ export const BIKES_EN: Record<string, BikeTexto> = {
     frenos: "Hydraulic disc",
     suspension: "Front fork",
     tallas: ["One size"],
-    mejorPara: "720 Wh, 80 Nm of torque and hydraulic brakes for €1,299: a lot of e-MTB for the price.",
+    mejorPara: "720 Wh, 80 Nm of torque and hydraulic brakes in an entry-level e-MTB.",
     idealPara: "Riders 170-195 cm tall who want a 29\" e-MTB with a large removable battery.",
     noEsPara: "Anyone who wants full suspension or a mid-drive motor: it has a front fork and a hub motor.",
-    porQue: "80 Nm, a removable 720 Wh battery, hydraulic brakes and mudguards included, for €1,299.",
+    porQue: "80 Nm, a removable 720 Wh battery, hydraulic brakes and mudguards included.",
     analisis:
-      "A 29\" e-MTB with 80 Nm of torque (rear hub motor) and a removable 720 Wh battery, which gives a claimed range of up to 120 km in a low assistance mode. It weighs 31 kg. Hydraulic disc brakes, 7 speeds, front suspension, mudguards and LED lights are included. It comes in grey and green and suits riders from 170 to 195 cm. The brand is less well known, but the price is competitive for what it offers.",
+      "A 29\" e-MTB with 80 Nm of torque (rear hub motor) and a removable 720 Wh battery, which gives a claimed range of up to 120 km in a low assistance mode. It weighs 31 kg. Hydraulic disc brakes, 7 speeds, front suspension, mudguards and LED lights are included. It comes in grey and green and suits riders from 170 to 195 cm. The brand is not well known.",
     pros: [
       "Removable 720 Wh battery, the largest among the e-MTBs in the catalogue",
       "80 Nm of torque, powerful on climbs",
@@ -180,10 +180,10 @@ export const BIKES_EN: Record<string, BikeTexto> = {
     frenos: "Mechanical disc",
     suspension: "Rigid",
     tallas: ["One size"],
-    mejorPara: "Anyone who wants a 20\" folding fat bike with a removable battery from a European brand for under €1,000.",
+    mejorPara: "Anyone who wants a 20\" folding fat bike with a removable battery from a European brand.",
     idealPara: "City trips and unpaved paths, where the 20\" × 4\" fat tyres give extra grip.",
     noEsPara: "Anyone who needs suspension: the frame is rigid.",
-    porQue: "20\" × 4\" fat tyres, a removable 468 Wh battery, a folding alloy-steel frame and Shimano 7-speed gears for €999.",
+    porQue: "20\" × 4\" fat tyres, a removable 468 Wh battery, a folding alloy-steel frame and Shimano 7-speed gears.",
     analisis:
       "A 20\" × 4\" folding fat bike with a 250 W motor and a removable 468 Wh battery (36 V / 13 Ah). It has a folding alloy-steel frame, mechanical disc brakes, Shimano 7-speed gears, front and rear LED lights with a brake light, an LCD display with 5 assistance modes, a rear rack and IP54 protection. It weighs 24 kg according to the manufacturer (Nilox, an Italian brand). It has no suspension.",
     pros: [
@@ -198,14 +198,14 @@ export const BIKES_EN: Record<string, BikeTexto> = {
     motor: "250 W, 45 Nm",
     frenos: "Disc",
     suspension: "Front fork",
-    mejorPara: "Entry-level trekking with 45 Nm of torque and disc brakes for €699.",
+    mejorPara: "Entry-level trekking with 45 Nm of torque and disc brakes.",
     idealPara: "A first trekking/city e-bike on a tight budget, with a removable battery.",
     noEsPara: "Anyone who needs full technical data: the manufacturer publishes very little.",
-    porQue: "€699 with 45 Nm of torque, a removable 15.6 Ah battery, disc brakes and a claimed range of 100 km.",
+    porQue: "45 Nm of torque, a removable 15.6 Ah battery, disc brakes and a claimed range of 100 km.",
     analisis:
       "A trekking/city bike that arrived on Amazon in July 2026, with a 250 W motor and 45 Nm of torque. It has a removable 15.6 Ah battery (the voltage is not listed, so we cannot confirm the Wh) and a claimed range of 100 km, plus disc brakes and a front suspension fork. The manufacturer's listing is very brief: it does not give the weight, frame material, wheel size, gears or exact motor type. 2026 model (J1/J2 ST) with a step-through frame.",
     pros: [
-      "€699 with 45 Nm of torque and disc brakes",
+      "45 Nm of torque and disc brakes",
       "Removable 15.6 Ah battery with a claimed range of 100 km",
       "2026 model, new on Amazon",
     ],
@@ -221,13 +221,13 @@ export const BIKES_EN: Record<string, BikeTexto> = {
     frenos: "Dual mechanical disc",
     suspension: "Front fork + central shock",
     mejorPara: "Last-mile city trips and public transport: ultra-compact, with 14\" wheels and 20.8 kg.",
-    idealPara: "Anyone who needs an e-bike that folds completely, handlebar included, and costs under €450. If you plan to take it on public transport, ask for its folded size first.",
+    idealPara: "Anyone who needs an e-bike that folds completely, handlebar included. If you plan to take it on public transport, ask for its folded size first.",
     noEsPara: "Anyone riding long distances: with 360 Wh and 14\" wheels, it is made for short trips.",
-    porQue: "€430 with a 360 Wh battery, a full fold including the handlebar, a 4.5\" display and only 20.8 kg.",
+    porQue: "A 360 Wh battery, a full fold including the handlebar, a 4.5\" display and only 20.8 kg.",
     analisis:
-      "A 14\" mini folding bike with a 250 W rear hub motor. At this price (€430) and size, do not expect a climber: it is made for short, flat trips, not for hills with a load. The 360 Wh battery gives an estimated range of 35-45 km depending on assistance, enough for the last mile. It weighs 20.8 kg, and both the handlebar and the frame fold, which makes it easier to take on the metro or bus. Dual mechanical disc brakes, a front fork with a central shock, built-in lights and a 4.5\" LED display are included. Maximum load is 100 kg according to Bodywel's website; some shops say 120. Recommended rider height: 140-185 cm.",
+      "A 14\" mini folding bike with a 250 W rear hub motor. At this size, do not expect a climber: it is made for short, flat trips, not for hills with a load. The 360 Wh battery gives an estimated range of 35-45 km depending on assistance, enough for the last mile. It weighs 20.8 kg, and both the handlebar and the frame fold, which makes it easier to take on the metro or bus. Dual mechanical disc brakes, a front fork with a central shock, built-in lights and a 4.5\" LED display are included. Maximum load is 100 kg according to Bodywel's website; some shops say 120. Recommended rider height: 140-185 cm.",
     pros: [
-      "€430, one of the lowest prices in the catalogue",
+      "Removable 360 Wh battery",
       "20.8 kg with a full fold, handlebar included",
       "14\" wheels and a mini format, ideal for the last mile and public transport",
     ],
@@ -247,11 +247,11 @@ export const BIKES_EN: Record<string, BikeTexto> = {
     mejorPara: "A folding fat bike with a torque sensor and 624 Wh: a lot of battery for a 20\" folding bike.",
     idealPara: "Anyone who wants a sturdy folding bike with wide 20×4.0\" tyres for city streets and paths.",
     noEsPara: "Anyone who wants the lightest folding bike: at 30 kg it is heavier than a standard city folder.",
-    porQue: "Torque sensor (not speed), 624 Wh battery, 20×4.0\" fat tyres and a folding frame, for €1,049.",
+    porQue: "Torque sensor (not speed), 624 Wh battery, 20×4.0\" fat tyres and a folding frame.",
     analisis:
-      "The EP-2 BOOST is a 20×4.0\" folding fat bike with a torque sensor, which is unusual for folding bikes at this price. With a 624 Wh battery and 55 Nm of torque, it offers more range and power than most folding bikes in the catalogue, in exchange for more weight (30 kg). It has 180 mm mechanical disc brakes, a 6061 aluminium frame and 7 speeds. There is no throttle, but there is a boost button for occasional extra assistance.",
+      "The EP-2 BOOST is a 20×4.0\" folding fat bike with a torque sensor, which is unusual for folding bikes. With a 624 Wh battery and 55 Nm of torque, it offers more range and power than most folding bikes in the catalogue, in exchange for more weight (30 kg). It has 180 mm mechanical disc brakes, a 6061 aluminium frame and 7 speeds. There is no throttle, but there is a boost button for occasional extra assistance.",
     pros: [
-      "Torque sensor, unusual for folding bikes in this price range",
+      "Torque sensor, unusual for folding bikes",
       "624 Wh battery, with a claimed range of up to 120 km",
       "20×4.0\" fat tyres for stability on different surfaces",
     ],
@@ -303,7 +303,6 @@ export const BIKES_EN: Record<string, BikeTexto> = {
     contras: [
       "It is a tricycle, not a two-wheeled bike: it takes up more space and turns differently",
       "40 kg, the heaviest in the catalogue",
-      "€2,399, the most expensive in the catalogue",
     ],
     imagenPlaceholder: "Blue Fafrees F20 Mate folding electric tricycle parked on a pavement",
   },
@@ -322,7 +321,7 @@ export const BIKES_EN: Record<string, BikeTexto> = {
       "Claimed range of 120 km with a removable 522 Wh battery",
       "Shimano 1×9 gears and Shimano hydraulic disc brakes",
     ],
-    contras: ["30 kg, one of the heaviest in the catalogue", "Around €1,400, currently out of stock on Amazon"],
+    contras: ["30 kg, one of the heaviest in the catalogue"],
     imagenPlaceholder: "Fischer Viator 4.2i with panniers on a trekking route",
   },
 };
@@ -687,12 +686,12 @@ export const MEJORES_EN: Record<string, MejorTexto> = {
       { titulo: "Claimed range", descripcion: "Km the manufacturer claims for each model." },
       { titulo: "Torque", descripcion: "The motor's Nm, when the manufacturer publishes it." },
       { titulo: "Weight and brakes", descripcion: "Kilos you have to move by hand and brake type, when confirmed." },
-      { titulo: "Price", descripcion: "Entry cost compared with what each model offers." },
+      { titulo: "Battery", descripcion: "Capacity in Wh and whether it can be removed." },
     ],
     motivos: {
       b03: "A confirmed 24 kg and the highest torque (65 Nm) of the three city bikes in the catalogue.",
       b02: "A claimed range of up to 120 km, the longest of the city bikes, with confirmed hydraulic brakes.",
-      b01: "€600, the cheapest city bike in the catalogue, with a 540 Wh battery and an estimated range of 40-80 km.",
+      b01: "The entry-level one: a removable 540 Wh battery and an estimated range of 40-80 km.",
     },
     faq: [
       {
@@ -713,9 +712,9 @@ export const MEJORES_EN: Record<string, MejorTexto> = {
   "mejores-ebikes-menos-1000-euros": {
     titulo: "The best e-bikes under €1,000 (2026)",
     tituloSeo: "Best E-Bikes Under €1,000 (2026)",
-    resumen: "Seven of the 14 bikes in our catalogue cost less than €1,000. These four stand out for their specs, and we tell you where each one cuts corners.",
+    resumen: "Four bikes from our catalogue that stand out for their specs, and where each one cuts corners.",
     intro:
-      "For the city, the ONESPORT OT07 offers the most under €1,000 according to its specs: a mid-drive motor and hydraulic brakes. If you need to fold it, look at the HITWAY BK6SL1, and if you want to spend as little as possible, the Bodywel T16PRO.",
+      "For the city, the ONESPORT OT07 offers the most under €1,000 according to its specs: a mid-drive motor and hydraulic brakes. If you need to fold it, look at the HITWAY BK6SL1, and if you want to spend as little as possible, the Bodywel T16PRO. We use indicative 2026 prices, so check the current one at the shop.",
     criterios: [
       { titulo: "Brakes", descripcion: "Only two of the seven confirm hydraulic brakes." },
       { titulo: "Motor", descripcion: "Motor type and torque in Nm, when the manufacturer publishes them." },
@@ -723,15 +722,15 @@ export const MEJORES_EN: Record<string, MejorTexto> = {
       { titulo: "Complete data", descripcion: "We leave out listings with no torque or battery figure." },
     ],
     motivos: {
-      b03: "A 65 Nm mid-drive motor and hydraulic brakes, unusual at this price. In exchange, its 374 Wh battery is one of the smallest. We have seen offers between €729 and €976.",
-      b02: "Hydraulic brakes, a torque sensor and a claimed 120 km, the longest range of the city bikes in the catalogue. It was out of stock when we last checked.",
+      b03: "A 65 Nm mid-drive motor and hydraulic brakes, unusual at this price. In exchange, its 374 Wh battery is one of the smallest.",
+      b02: "Hydraulic brakes, a torque sensor and a claimed 120 km, the longest range of the city bikes in the catalogue.",
       b04: "The folding bike with the largest battery under €1,000: 562 Wh. It weighs 29 kg and its disc brakes are mechanical.",
-      b11: "The cheapest in the catalogue. A 20.8 kg folding bike for short, flat trips: its range is 35 to 45 km.",
+      b11: "The entry-level option. A 20.8 kg folding bike for short, flat trips: its range is 35 to 45 km.",
     },
     faq: [
       {
         pregunta: "Which other e-bikes in the catalogue cost less than €1,000?",
-        respuesta: "The COLORWAY BK15 (€600), the Touroll J1/J2 ST (€699) and the Nilox X8 Plus (€999). They are not in the selection because an important figure is missing: the torque on the COLORWAY and the Nilox, and the battery's Wh on the Touroll.",
+        respuesta: "According to our indicative prices, the COLORWAY BK15, the Touroll J1/J2 ST and the Nilox X8 Plus. They are not in the selection because an important figure is missing: the torque on the COLORWAY and the Nilox, and the battery's Wh on the Touroll.",
       },
       {
         pregunta: "Where do e-bikes under €1,000 cut corners?",
@@ -758,8 +757,8 @@ export const MEJORES_EN: Record<string, MejorTexto> = {
     motivos: {
       b13: "A 200 kg maximum load, the highest in the catalogue, with 75 Nm and hydraulic brakes. It is a cargo bike: long, and 38 kg.",
       b14: "A 180 kg maximum load. It is a tricycle, so there is no need to balance, but it weighs 40 kg and takes up more space.",
-      b15: "A 150 kg maximum load, an 80 Nm mid-drive motor and Shimano hydraulic brakes. It was out of stock on Amazon when we last checked.",
-      b12: "A 150 kg maximum load and the cheapest of the four. It folds and has wide tyres, but its disc brakes are mechanical.",
+      b15: "A 150 kg maximum load, an 80 Nm mid-drive motor and Shimano hydraulic brakes.",
+      b12: "A 150 kg maximum load. It folds and has wide tyres, but its disc brakes are mechanical.",
     },
     faq: [
       {
@@ -782,16 +781,16 @@ export const MEJORES_EN: Record<string, MejorTexto> = {
     tituloSeo: "Best E-Bikes Under €2,000 (2026)",
     resumen: "Where corners are cut at this price, and which models in our catalogue cut them best according to their published specs.",
     intro:
-      "Under €2,000, every e-bike cuts corners somewhere: brakes, battery, components or equipment. The useful question is not “which one is perfect” but “which one cuts what matters least to you”.",
+      "Under €2,000, every e-bike cuts corners somewhere: brakes, battery, components or equipment. The useful question is not “which one is perfect” but “which one cuts what matters least to you”. We use indicative 2026 prices, so check the current one at the shop.",
     criterios: [
-      { titulo: "Range for the price", descripcion: "Estimated km of range for every euro spent." },
+      { titulo: "Battery and range", descripcion: "Battery capacity in Wh and the range the manufacturer claims." },
       { titulo: "Torque", descripcion: "Published Nm, when the manufacturer confirms it." },
       { titulo: "Brakes", descripcion: "Hydraulic disc versus mechanical or unconfirmed in this price range." },
     ],
     motivos: {
-      b10: "€699 with 45 Nm of torque, disc brakes and a removable battery: good torque for the price among trekking bikes.",
-      b03: "€729 with hydraulic brakes and a confirmed weight (24 kg), which is rare at this price.",
-      b12: "€1,049 with a torque sensor, a 624 Wh battery and 20×4.0\" fat tyres: a lot of folding bike for the price.",
+      b10: "Entry-level trekking with 45 Nm of torque, disc brakes and a removable battery.",
+      b03: "A 65 Nm mid-drive motor, hydraulic brakes and a confirmed weight (24 kg).",
+      b12: "A folding bike with a torque sensor, a 624 Wh battery and 20×4.0\" fat tyres.",
     },
     faq: [
       {
@@ -819,7 +818,7 @@ export const MEJORES_EN: Record<string, MejorTexto> = {
     motivos: {
       b05: "19 kg with belt drive, a 50 Nm Bafang motor with torque sensor, NFC and IPX6: the most complete folding bike in the catalogue.",
       b06: "24\" wheels, the largest of the folding bikes: more stability and comfort, fully equipped and made in Spain.",
-      b04: "The longest claimed range of the three (70-150 km) from 562 Wh for only €800. It includes a rack and bag, but weighs 29 kg.",
+      b04: "The longest claimed range of the three (70-150 km) from 562 Wh. It includes a rack and bag, but weighs 29 kg.",
     },
     faq: [
       {
@@ -873,16 +872,16 @@ export const MEJORES_EN: Record<string, MejorTexto> = {
     tituloSeo: "Cheap E-Bikes with Hydraulic Brakes",
     resumen: "Not every entry-level e-bike has hydraulic brakes, and many listings do not even confirm the type. These three do, ordered from lowest to highest price.",
     intro:
-      "On entry-level e-bikes, brakes are one of the first things to be cut: many budget listings do not even say whether they are hydraulic or mechanical. These are three of the most affordable bikes in our catalogue with hydraulic brakes confirmed by the manufacturer, not assumed.",
+      "On entry-level e-bikes, brakes are one of the first things to be cut: many budget listings do not even say whether they are hydraulic or mechanical. These are three of the most affordable bikes in our catalogue with hydraulic brakes confirmed by the manufacturer, not assumed. We use indicative 2026 prices, so check the current one at the shop.",
     criterios: [
-      { titulo: "Price", descripcion: "Researched entry cost, from lowest to highest." },
+      { titulo: "Price", descripcion: "Ordered by the indicative prices we gathered in 2026." },
       { titulo: "Brakes", descripcion: "Only models with confirmed hydraulic brakes, not “disc (type not confirmed)”." },
-      { titulo: "What else you get", descripcion: "Range, torque or other extras at that same price." },
+      { titulo: "What else you get", descripcion: "Range, torque or other extras." },
     ],
     motivos: {
-      b03: "€729, the lowest price in the catalogue with confirmed hydraulic brakes, plus the highest torque of the city bikes (65 Nm).",
-      b02: "€899 with confirmed hydraulic brakes and the longest claimed range of the city bikes in the catalogue (up to 120 km).",
-      b08: "€1,299 with 720 Wh, 80 Nm of torque and hydraulic brakes: the e-MTB with the largest battery in the catalogue.",
+      b03: "Confirmed hydraulic brakes and the highest torque of the city bikes (65 Nm).",
+      b02: "Confirmed hydraulic brakes and the longest claimed range of the city bikes in the catalogue (up to 120 km).",
+      b08: "720 Wh, 80 Nm of torque and hydraulic brakes: the e-MTB with the largest battery in the catalogue.",
     },
     faq: [
       {
@@ -959,7 +958,7 @@ export const ACCESORIOS_EN: Record<string, Pick<Accesorio, "nombre" | "categoria
 
 export const TRUST_ITEMS_EN = [
   "We compare official specifications published by each manufacturer",
-  "We update prices and availability frequently",
+  "You check the price at the shop, always up to date",
   "We clearly mark which links are affiliate links",
   "We never change a score because of commercial agreements",
 ];
@@ -970,7 +969,6 @@ export const NAV_EN: Record<string, string> = {
   "/comparador/": "Compare",
   "/calculadoras/": "Calculators",
   "/guias/": "Guides",
-  "/ofertas/": "Deals",
 };
 
 export const MERCHANTS_EN: Record<string, string> = {

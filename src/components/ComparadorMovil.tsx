@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { MAX_BIKES_COMPARADOR, type Comparativa } from "@/domain/comparator";
+import { formatAutonomia, MAX_BIKES_COMPARADOR, type Comparativa } from "@/domain/comparator";
 import { ofertaCtaLabel } from "@/lib/affiliate";
 import { AffiliateLink } from "./AffiliateLink";
 import { BikeImage } from "./BikeImage";
@@ -18,7 +18,7 @@ export function ComparadorMovil({
   comparativa: Comparativa;
   onToggle?: (id: string) => void;
 }) {
-  const { lang, data, t, l, label, precio0 } = useI18n();
+  const { lang, data, t, l, label } = useI18n();
   const [pickerOpen, setPickerOpen] = useState(false);
   const { bikes, filas } = comparativa;
   const ids = new Set(bikes.map((b) => b.id));
@@ -91,13 +91,9 @@ export function ComparadorMovil({
                     {fila.valores.map((valor, i) => (
                       <span
                         key={bikes[i].id}
-                        className={`font-semibold text-ink ${fila.campo === "precio" ? "text-lg font-extrabold" : "text-[15px] leading-snug"}`}
+                        className="text-[15px] font-semibold leading-snug text-ink"
                       >
-                        {fila.campo === "precio"
-                          ? precio0(Number(valor))
-                          : fila.campo === "puntuacion"
-                            ? `${Number(valor).toFixed(1)}/10`
-                            : label(String(valor))}
+                        {fila.campo === "puntuacion" ? `${Number(valor).toFixed(1)}/10` : label(String(valor))}
                       </span>
                     ))}
                   </dd>
@@ -117,7 +113,7 @@ export function ComparadorMovil({
                     merchantName={merchant?.nombre ?? oferta.merchantId}
                     className="flex min-h-12 items-center justify-center rounded-full bg-acc px-3 text-center text-[13px] font-bold leading-tight text-dark"
                   >
-                    {oferta.affiliateUrl || oferta.urlProducto ? t("Ver precio", "See price") : ofertaCtaLabel(oferta, { lang })}
+                    {ofertaCtaLabel(oferta, lang)}
                   </AffiliateLink>
                 );
               })}
@@ -157,7 +153,7 @@ export function ComparadorMovil({
                     <span className="block truncate font-semibold text-ink">
                       {bike.marca} {bike.modelo}
                     </span>
-                    <span className="block text-sm text-mut">{precio0(bike.precio)}</span>
+                    <span className="block text-sm text-mut">{label(formatAutonomia(bike))}</span>
                   </span>
                   <span
                     className={`flex size-7 shrink-0 items-center justify-center rounded-full border-2 ${

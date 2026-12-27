@@ -6,15 +6,15 @@
  */
 
 /**
- * Las categorías son catálogo (modelos, precios, filtros). El «mejores…» es de las páginas de
+ * Las categorías son catálogo (modelos, ficha técnica, filtros). El «mejores…» es de las páginas de
  * /mejores-bicicletas-electricas/: no usarlo aquí para que no compitan por la misma búsqueda.
  */
 export const CATEGORY_TITLES: Record<string, string> = {
-  urbanas: "Bicicletas eléctricas urbanas: modelos y precios",
-  plegables: "Bicicletas eléctricas plegables: modelos y precios",
-  montana: "Bicicletas eléctricas de montaña: precio y ficha técnica",
-  trekking: "Bicicletas eléctricas de trekking: modelos y precios",
-  cargo: "Bicicletas eléctricas de carga: precio y ficha técnica",
+  urbanas: "Bicicletas eléctricas urbanas: modelos y ficha técnica",
+  plegables: "Bicicletas eléctricas plegables: modelos y ficha técnica",
+  montana: "Bicicletas eléctricas de montaña: modelos y ficha técnica",
+  trekking: "Bicicletas eléctricas de trekking: modelos y ficha técnica",
+  cargo: "Bicicletas eléctricas de carga: modelos y ficha técnica",
 };
 
 export type IntentBlock = { heading: string; body: string };
@@ -27,26 +27,26 @@ export type IntentBlock = { heading: string; body: string };
 export const CATEGORY_INTENT_CONTENT: Record<string, IntentBlock[]> = {
   urbanas: [
     {
-      heading: "Peso, par motor y precio de las bicicletas eléctricas urbanas",
-      body: "Las tres pesan casi lo mismo, unos 24 kg, así que lo que las separa es el motor y el precio. La ONESPORT OT07 tiene el par más alto (65 Nm) y cuesta 729 €. La ENGWE P275 SE tiene menos par (42 Nm) y es algo más cara (899 €). La COLORWAY BK15 es la más barata (600 €), pero el fabricante no publica su par motor y su peso procede de tiendas, no de la marca.",
+      heading: "Peso y par motor de las bicicletas eléctricas urbanas",
+      body: "Las tres pesan casi lo mismo, unos 24 kg, así que lo que las separa es el motor y la batería. La ONESPORT OT07 tiene motor central y el par más alto (65 Nm). La ENGWE P275 SE tiene menos par (42 Nm), pero la autonomía anunciada más alta, de hasta 120 km. De la COLORWAY BK15, el fabricante no publica el par motor, y su peso procede de tiendas, no de la marca.",
     },
   ],
   trekking: [
     {
-      heading: "Par motor y precio de las bicicletas eléctricas de trekking",
-      body: "La Fischer Viator 4.2i tiene 80 Nm de par motor, el más alto de las bicis de trekking del catálogo, útil si vas a cargar alforjas o hacer rutas con desnivel. Cuesta 1.400 €, casi el doble que la Touroll J1/J2 ST (699 €, 45 Nm), que es la opción más económica de esta categoría si no necesitas tanto par.",
+      heading: "Par motor de las bicicletas eléctricas de trekking",
+      body: "La Fischer Viator 4.2i tiene 80 Nm de par motor, el más alto de las bicis de trekking del catálogo, útil si vas a cargar alforjas o hacer rutas con desnivel. La Touroll J1/J2 ST tiene 45 Nm y es la opción de entrada de esta categoría si no necesitas tanto.",
     },
   ],
   cargo: [
     {
       heading: "¿Qué bicicleta eléctrica de carga tenemos analizada para niños o la compra?",
-      body: "Por ahora solo hemos investigado un modelo en esta categoría: la Fafrees FF20 CUV (1.800 €), con doble suspensión, carga máxima de 200 kg y autonomía de 100 a 140 km, pensada para llevar peso de forma estable, no solo para desplazarse. Iremos ampliando esta categoría con más modelos según los investiguemos.",
+      body: "Por ahora solo hemos investigado un modelo en esta categoría: la Fafrees FF20 CUV, con doble suspensión, carga máxima de 200 kg y autonomía de 100 a 140 km, pensada para llevar peso de forma estable, no solo para desplazarse. Iremos ampliando esta categoría con más modelos según los investiguemos.",
     },
   ],
   montana: [
     {
       heading: "¿Cuál es la mejor bicicleta eléctrica de montaña que hemos analizado?",
-      body: "De momento solo hemos analizado una: la Antgooat Speedy 29\", con 720 Wh de batería extraíble, 80 Nm de par, frenos hidráulicos y horquilla delantera por 1.299 €. Con un solo modelo no hay ranking posible; cuando sumemos más, los compararemos aquí.",
+      body: "De momento solo hemos analizado una: la Antgooat Speedy 29\", con 720 Wh de batería extraíble, 80 Nm de par, frenos hidráulicos y horquilla delantera. Con un solo modelo no hay ranking posible; cuando sumemos más, los compararemos aquí.",
     },
     {
       heading: "¿Hace falta doble suspensión?",
@@ -58,7 +58,7 @@ export const CATEGORY_INTENT_CONTENT: Record<string, IntentBlock[]> = {
     },
     {
       heading: "¿Hay bicicletas eléctricas de montaña por menos de 1.000 €?",
-      body: "Ahora mismo no tenemos ninguna bicicleta eléctrica de montaña por debajo de 1.000 € en catálogo: mantener un motor con par alto y buena suspensión tiene un coste que rara vez baja de esa franja. La opción más asequible que hemos investigado en esta categoría es la Antgooat Speedy 29\" (1.299 €). Si tu presupuesto es más ajustado, nuestras urbanas y plegables con buen par motor sí bajan de los 1.000 €.",
+      body: "Ahora mismo no tenemos ninguna bicicleta eléctrica de montaña por debajo de 1.000 € en catálogo: mantener un motor con par alto y buena suspensión tiene un coste que rara vez baja de esa franja. La opción más asequible que hemos investigado en esta categoría es la Antgooat Speedy 29\". Si tu presupuesto es más ajustado, nuestras urbanas y plegables con buen par motor sí suelen bajar de los 1.000 €. Son precios orientativos: confírmalos en la tienda.",
     },
   ],
   plegables: [

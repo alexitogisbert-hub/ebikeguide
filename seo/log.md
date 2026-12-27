@@ -18,3 +18,4 @@ Lo del 2026-12-25 se publicó el 2026-12-27 (PR 1). Lo del 2026-12-27 está pend
 - 2026-12-27: bloque «Sigue leyendo» en guías y rankings.
 - 2026-12-27: guía de Bosch, Shimano y Yamaha reescrita con cifras de los fabricantes. https://ebikeguide.es/guias/bosch-vs-shimano-vs-yamaha-que-motor-elegir/
 - 2026-12-27: peso de la COLORWAY BK15 y carga máxima de la Bodywel T16PRO corregidos. https://ebikeguide.es/bicicletas-electricas/colorway-bk15/
+- 2026-12-27: precios escritos a mano sustituidos por «Ver precio en Amazon»; `/ofertas/` redirige al catálogo. https://ebikeguide.es/bicicletas-electricas/

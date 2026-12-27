@@ -23,10 +23,7 @@ export function AffiliateLink({
 }) {
   const { t } = useI18n();
   function handleClick() {
-    trackEvent("click_buy_button", {
-      merchant: merchantName,
-      precio: oferta.precio,
-    });
+    trackEvent("click_buy_button", { merchant: merchantName });
   }
 
   if (oferta.affiliateUrl) {

@@ -12,7 +12,7 @@ export function metadata(lang: Lang) {
   return pageMetadata({
     lang,
     title: t("Comparador de bicicletas eléctricas", "Compare e-bikes"),
-    description: t("Compara hasta 4 bicicletas eléctricas lado a lado: precio, batería, autonomía, motor, peso y puntuación.", "Compare up to 4 electric bikes side by side: price, battery, range, motor, weight and score."),
+    description: t("Compara hasta 4 bicicletas eléctricas lado a lado: batería, autonomía, motor, peso y puntuación.", "Compare up to 4 electric bikes side by side: battery, range, motor, weight and score."),
     path: "/comparador/",
   });
 }

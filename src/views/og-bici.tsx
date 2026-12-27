@@ -5,7 +5,7 @@ import { i18n, type Lang } from "@/lib/i18n";
 const size = { width: 1200, height: 630 };
 
 export function ogBici(lang: Lang, slug: string) {
-  const { t, data, label, precio0 } = i18n(lang);
+  const { t, data, label } = i18n(lang);
 
   const categoria = data.categorias.find((c) => c.slug === slug);
   if (categoria) {
@@ -177,16 +177,6 @@ export function ogBici(lang: Lang, slug: string) {
             alignItems: "center",
           }}
         >
-          {/* Price */}
-          <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-            <div style={{ display: "flex", fontSize: 18, color: "rgba(255,255,255,0.5)", fontWeight: 600 }}>
-              {t("PRECIO", "PRICE")}
-            </div>
-            <div style={{ display: "flex", fontSize: 36, fontWeight: 800, color: "#ffffff" }}>
-              {precio0(bike.precio)}
-            </div>
-          </div>
-
           {/* Score */}
           <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
             <div style={{ display: "flex", fontSize: 18, color: "rgba(255,255,255,0.5)", fontWeight: 600 }}>
