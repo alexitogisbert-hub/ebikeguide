@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ImagePlaceholder } from "./ImagePlaceholder";
 import { SinCortar } from "@/components/SinCortar";
 import { ArrowRightIcon } from "./icons";
+import { minutosLectura } from "@/domain/lectura";
 import { useI18n } from "@/lib/use-i18n";
 
 export function GuidesAndTrust() {
@@ -45,7 +46,7 @@ export function GuidesAndTrust() {
               </p>
               <h3 className="mt-1.5 text-lg font-bold text-ink"><SinCortar>{featured.titulo}</SinCortar></h3>
               <p className="mt-2 text-sm text-mut">{featured.resumen}</p>
-              <p className="mt-3 text-xs font-medium text-mut">{featured.minutosLectura} {t("min de lectura", "min read")}</p>
+              <p className="mt-3 text-xs font-medium text-mut">{minutosLectura(featured.cuerpo)} {t("min de lectura", "min read")}</p>
             </div>
           </Link>
 
@@ -68,7 +69,7 @@ export function GuidesAndTrust() {
                       {guia.categoria}
                     </p>
                     <h4 className="line-clamp-2 text-[15px] max-sm:leading-snug sm:line-clamp-1 sm:text-sm font-semibold text-ink"><SinCortar>{guia.titulo}</SinCortar></h4>
-                    <p className="mt-0.5 text-xs text-mut">{guia.minutosLectura} {t("min de lectura", "min read")}</p>
+                    <p className="mt-0.5 text-xs text-mut">{minutosLectura(guia.cuerpo)} {t("min de lectura", "min read")}</p>
                   </div>
                 </Link>
               </li>

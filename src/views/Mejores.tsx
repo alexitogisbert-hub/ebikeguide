@@ -11,7 +11,7 @@ export function metadata(lang: Lang) {
   const { t } = i18n(lang);
   return pageMetadata({
     lang,
-    title: t("Las mejores bicicletas eléctricas | eBikeGuide", "The best electric bikes | eBikeGuide"),
+    title: t("Mejores bicicletas eléctricas por categoría (2026)", "Best Electric Bikes by Category (2026)"),
     description: t("Selecciones por categoría y presupuesto, con criterios explicados y preguntas frecuentes.", "Picks by category and budget, with the criteria explained and frequently asked questions."),
     path: "/mejores-bicicletas-electricas/",
   });
@@ -26,7 +26,7 @@ export function Mejores({ lang }: { lang: Lang }) {
         <PageHeader
           eyebrow={t("Selecciones", "Our picks")}
           title={t("Las mejores bicicletas eléctricas", "The best electric bikes")}
-          intro={t("No hay una única «mejor» e-bike: hay selecciones honestas por categoría y presupuesto, con el motivo explicado.", "There is no single “best” e-bike: these are honest picks by category and budget, with the reason explained.")}
+          intro={t("No hay una única «mejor» bicicleta eléctrica: hay selecciones honestas por categoría y presupuesto, con el motivo explicado.", "There is no single “best” e-bike: these are honest picks by category and budget, with the reason explained.")}
         />
         <div className="mx-auto max-w-[1280px] px-5 pb-10 sm:px-8 sm:pb-16">
           <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-3 sm:gap-6">

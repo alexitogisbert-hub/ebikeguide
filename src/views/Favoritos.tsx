@@ -9,7 +9,7 @@ export function metadata(lang: Lang) {
   const { t } = i18n(lang);
   return pageMetadata({
     lang,
-    title: t("Tus favoritos | eBikeGuide", "Your favourites | eBikeGuide"),
+    title: t("Tus favoritos", "Your favourites"),
     description: t("Las e-bikes que has guardado como favoritas, guardadas en este navegador.", "The e-bikes you have marked as favourites, saved in this browser."),
     path: "/favoritos/",
   });

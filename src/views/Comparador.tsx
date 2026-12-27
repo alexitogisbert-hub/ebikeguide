@@ -11,7 +11,7 @@ export function metadata(lang: Lang) {
   const { t } = i18n(lang);
   return pageMetadata({
     lang,
-    title: t("Comparador de e-bikes | eBikeGuide", "Compare e-bikes | eBikeGuide"),
+    title: t("Comparador de bicicletas eléctricas", "Compare e-bikes"),
     description: t("Compara hasta 4 bicicletas eléctricas lado a lado: precio, batería, autonomía, motor, peso y puntuación.", "Compare up to 4 electric bikes side by side: price, battery, range, motor, weight and score."),
     path: "/comparador/",
   });
@@ -25,7 +25,7 @@ export function Comparador({ lang }: { lang: Lang }) {
       <main>
         <PageHeader
           eyebrow={t("Comparador", "Compare")}
-          title={t("Compara e-bikes lado a lado", "Compare e-bikes side by side")}
+          title={t("Compara bicicletas eléctricas lado a lado", "Compare e-bikes side by side")}
           intro={t("Elige hasta 4 modelos de nuestro catálogo y compara sus especificaciones de un vistazo.", "Choose up to 4 models from our catalogue and compare their specifications at a glance.")}
         />
         <div className="mx-auto max-w-[1280px] px-5 pb-10 sm:px-8 sm:pb-16">

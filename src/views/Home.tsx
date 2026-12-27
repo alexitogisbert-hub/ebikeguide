@@ -13,12 +13,12 @@ import { pageMetadata } from "@/lib/seo";
 import { i18n, type Lang } from "@/lib/i18n";
 
 export function metadata(lang: Lang) {
-  const { t } = i18n(lang);
+  const { t, data } = i18n(lang);
   return pageMetadata({
     lang,
-    title: t("Las 10 Mejores Bicicletas Eléctricas Calidad-Precio (2026) | eBikeGuide", "Best-Value Electric Bikes of 2026, Compared | eBikeGuide"),
+    title: t("Mejores bicicletas eléctricas calidad-precio (2026)", "Best-Value Electric Bikes of 2026, Compared"),
     description:
-      t("Comparamos autonomía, motor, confort y precio de decenas de e-bikes para encontrar las de mejor relación calidad-precio en España. Puntuaciones con datos reales, no marketing.", "We compare the range, motor, comfort and price of e-bikes to find the best value for money in Spain. Scores based on real data, not marketing."),
+      t(`Comparamos autonomía, motor, peso y precio de ${data.bikes.length} bicicletas eléctricas para encontrar las de mejor relación calidad-precio en España. Puntuaciones con datos reales, no marketing.`, `We compare the range, motor, weight and price of ${data.bikes.length} electric bikes to find the best value for money in Spain. Scores based on real data, not marketing.`),
     path: "/",
   });
 }

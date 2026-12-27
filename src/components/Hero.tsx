@@ -14,16 +14,16 @@ export function Hero() {
       <div className="grid grid-cols-1 items-center lg:grid-cols-2 lg:gap-12">
         <div className="relative max-sm:-mx-5 max-sm:-mt-7 max-sm:rounded-t-[28px] max-sm:bg-white max-sm:px-5 max-sm:pt-6 sm:animate-ebg-in">
           <h1 className="text-[clamp(38px,5vw,68px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-ink">
-            <span className="block">{t("Encuentra tu", "Find your")}</span>
+            <span className="block">{t("Encuentra tu ", "Find your ")}</span>
             <span className="block">
-              {t("e-bike ", "")}
+              {t("bicicleta eléctrica ", "")}
               <span className="text-acc-d">ideal</span>
               {t("", " e-bike")}
             </span>
           </h1>
 
           <p className="mt-3 max-w-[46ch] text-base text-mut sm:mt-5 sm:text-lg">
-            {t("Comparamos autonomía, motor, confort y precio de decenas de bicicletas eléctricas para que elijas con datos, no con marketing.", "We compare the range, motor, comfort and price of electric bikes so you can choose with data, not marketing.")}
+            {t(`Comparamos autonomía, motor, peso y precio de ${data.bikes.length} bicicletas eléctricas para que elijas con datos, no con marketing.`, `We compare the range, motor, weight and price of ${data.bikes.length} electric bikes so you can choose with data, not marketing.`)}
           </p>
 
           <div className="mt-5 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">

@@ -30,6 +30,14 @@ export function FaqSection({ items, title }: { items: FaqItem[]; title?: string 
                 {t("Leer la guía completa →", "Read the full guide →")}
               </Link>
             )}
+            {item.fuente && (
+              <p className="mt-2 text-sm text-mut">
+                {t("Fuente oficial:", "Official source:")}{" "}
+                <a href={item.fuente.url} target="_blank" rel="noopener" className="underline hover:text-ink">
+                  {item.fuente.titulo}
+                </a>
+              </p>
+            )}
           </FaqItemRow>
         ))}
       </div>

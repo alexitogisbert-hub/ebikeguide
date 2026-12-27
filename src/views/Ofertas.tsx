@@ -10,7 +10,7 @@ export function metadata(lang: Lang) {
   const { t } = i18n(lang);
   return pageMetadata({
     lang,
-    title: t("Ofertas en e-bikes | eBikeGuide", "E-bike deals | eBikeGuide"),
+    title: t("Ofertas en bicicletas eléctricas", "E-bike deals"),
     description: t("Bicicletas eléctricas con descuento, ordenadas por porcentaje de rebaja.", "Discounted electric bikes, sorted by percentage off."),
     path: "/ofertas/",
   });
@@ -32,7 +32,7 @@ export function Ofertas({ lang }: { lang: Lang }) {
       <main>
         <PageHeader
           eyebrow={t("Ofertas", "Deals")}
-          title={t("E-bikes con descuento", "E-bikes on sale")}
+          title={t("Bicicletas eléctricas con descuento", "E-bikes on sale")}
           intro={
             bikesConDescuento.length > 0
               ? t(

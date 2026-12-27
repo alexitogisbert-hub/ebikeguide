@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -28,10 +29,10 @@ export function metadata(lang: Lang, slug: string): Metadata {
   if (categoria) {
     return pageMetadata({
     lang,
-      title: (lang === "en" ? CATEGORY_TITLES_EN : CATEGORY_TITLES)[categoria.id] ?? `${categoria.nombre} | eBikeGuide`,
+      title: (lang === "en" ? CATEGORY_TITLES_EN : CATEGORY_TITLES)[categoria.id] ?? categoria.nombreCompleto,
       description: t(
-        `Comparamos las ${categoria.modelosCount} mejores e-bikes ${categoria.nombre.toLowerCase()} disponibles en España: ${categoria.claim.toLowerCase()}. Precios, puntuaciones y ofertas actualizadas.`,
-        `We compare ${categoria.nombre.toLowerCase()} e-bikes available in Spain (${categoria.modelosCount} in our catalogue): ${categoria.claim.toLowerCase()}. Prices, scores and deals.`,
+        `Catálogo de ${categoria.nombreCompleto.toLowerCase()}: precio, autonomía, peso y puntuación de ${categoria.modelosCount === 1 ? "1 modelo" : `${categoria.modelosCount} modelos`}. Filtra por presupuesto y ordena por lo que más te importe.`,
+        `Catalogue of ${categoria.nombreCompleto.toLowerCase()} available in Spain: price, range, weight and score of ${categoria.modelosCount === 1 ? "1 model" : `${categoria.modelosCount} models`}. Filter by budget and sort by what matters most to you.`,
       ),
       path: `/bicicletas-electricas/${categoria.slug}/`,
     });
@@ -41,7 +42,7 @@ export function metadata(lang: Lang, slug: string): Metadata {
   if (bike) {
     return pageMetadata({
     lang,
-      title: `${bike.marca} ${bike.modelo}: ${t("Opiniones, Análisis y Mejor Precio", "Review, Specs and Best Price")} | eBikeGuide`,
+      title: `${bike.marca} ${bike.modelo}: ${t("análisis y ficha técnica", "analysis and specs")}`,
       description: t(
         `${bike.porQue} Puntuación ${bike.puntuacion.toFixed(1)}/10. Precio desde ${bike.precio} €.`,
         `${bike.porQue} Score ${bike.puntuacion.toFixed(1)}/10. From €${bike.precio}.`,
@@ -54,9 +55,10 @@ export function metadata(lang: Lang, slug: string): Metadata {
 }
 
 export function BicicletaSlug({ lang, slug }: { lang: Lang; slug: string }) {
-  const { data, t } = i18n(lang);
+  const { data, t, l } = i18n(lang);
   const categoria = data.categorias.find((c) => c.slug === slug);
   if (categoria) {
+    const seleccion = data.mejores.find((m) => m.categoriaId === categoria.id);
     return (
       <>
         <Header />
@@ -64,18 +66,28 @@ export function BicicletaSlug({ lang, slug }: { lang: Lang; slug: string }) {
           <Breadcrumbs
             items={[
               { label: t("Inicio", "Home"), href: "/" },
-              { label: t("Bicicletas", "Bikes"), href: "/bicicletas-electricas/" },
+              { label: t("Bicicletas eléctricas", "Electric bikes"), href: "/bicicletas-electricas/" },
               { label: categoria.nombre },
             ]}
           />
           <PageHeader
-            eyebrow={t("Categoría", "Category")}
-            title={t(`E-bikes ${categoria.nombre.toLowerCase()}`, `${categoria.nombre} e-bikes`)}
+            eyebrow={t("Catálogo", "Catalogue")}
+            title={categoria.nombreCompleto}
             intro={t(
-              `${categoria.claim}. ${categoria.modelosCount} modelos investigados en esta categoría, con precios orientativos.`,
-              `${categoria.claim}. Models researched in this category: ${categoria.modelosCount}, with indicative prices.`,
+              `${categoria.claim}. ${categoria.modelosCount === 1 ? "1 modelo" : `${categoria.modelosCount} modelos`} en catálogo, con ficha técnica y precio orientativo. Filtra por presupuesto y ordena por precio, autonomía o peso.`,
+              `${categoria.claim}. ${categoria.modelosCount === 1 ? "1 model" : `${categoria.modelosCount} models`} in the catalogue, with specs and indicative prices. Filter by budget and sort by price, range or weight.`,
             )}
-          />
+          >
+            {seleccion && (
+              <Link
+                href={l(`/mejores-bicicletas-electricas/${seleccion.slug}/`)}
+                className="mt-4 inline-block text-sm font-semibold text-acc-d hover:text-ink"
+              >
+                {t("¿Buscas recomendación? ", "Looking for a recommendation? ")}
+                {seleccion.titulo} →
+              </Link>
+            )}
+          </PageHeader>
           <div className="mx-auto max-w-[1280px] px-5 pb-10 sm:px-8 sm:pb-16">
             <CatalogoBicicletas bikes={data.bikes} categorias={data.categorias} initialCategoriaId={categoria.id} />
           </div>

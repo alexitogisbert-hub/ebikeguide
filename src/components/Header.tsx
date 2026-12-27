@@ -50,12 +50,12 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-[60] border-b border-line bg-white/88 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-[1280px] items-center gap-2 px-5 sm:gap-8 sm:h-[68px] sm:px-8">
+      <div className="mx-auto flex h-14 max-w-[1280px] items-center gap-2 px-5 sm:gap-8 lg:gap-4 sm:h-[68px] sm:px-8">
         <Link href={l("/")} className="flex h-11 items-center whitespace-nowrap text-xl font-extrabold tracking-[-0.03em] text-ink">
           eBike<span className="text-acc-d">Guide</span>
         </Link>
 
-        <nav aria-label={t("Navegación principal", "Main navigation")} className="ml-1.5 hidden items-center gap-4 whitespace-nowrap lg:flex xl:gap-6">
+        <nav aria-label={t("Navegación principal", "Main navigation")} className="ml-1.5 hidden items-center gap-4 whitespace-nowrap lg:flex xl:gap-5">
           {data.navLinks.map((link) => (
             <Link
               key={link.href}

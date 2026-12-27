@@ -10,7 +10,7 @@ export function metadata(lang: Lang) {
   const { t } = i18n(lang);
   return pageMetadata({
     lang,
-    title: t("Aviso legal | eBikeGuide", "Legal notice | eBikeGuide"),
+    title: t("Aviso legal", "Legal notice"),
     description: t("Titularidad del sitio, relación con tiendas y marcas, y cómo funcionan nuestros enlaces de afiliación.", "Site ownership, our relationship with shops and brands, and how our affiliate links work."),
     path: "/aviso-legal/",
   });

@@ -27,7 +27,7 @@ export function BikeImage({
 }) {
   const { t, label } = useI18n();
   const tipoLabel = TIPO_LABELS[bike.tipo] ?? bike.tipo;
-  const alt = t(`${bike.marca} ${bike.modelo} — e-bike ${tipoLabel}`, `${bike.marca} ${bike.modelo} — ${label(bike.tipo)} e-bike`);
+  const alt = t(`${bike.marca} ${bike.modelo} — bicicleta eléctrica ${tipoLabel}`, `${bike.marca} ${bike.modelo} — ${label(bike.tipo)} e-bike`);
 
   if (bike.imagen) {
     return (
