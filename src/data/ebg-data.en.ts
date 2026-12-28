@@ -457,6 +457,9 @@ export const GUIAS_EN: Record<string, Pick<Guia, "categoria" | "titulo" | "titul
       { h2: "Insurance and number plate: why an EPAC does not need them" },
       "Law 5/2025 created compulsory insurance for light personal vehicles, such as most e-scooters, but it expressly excludes pedal-assisted bicycles of up to 250 W and 25 km/h. Royal Decree 52/2026, in force since 30 January 2026, created the DGT register for those vehicles and also leaves EPACs out.",
       "In other words, the insurance and register for e-scooters date from January 2026, not October, and do not affect your electric bike. Even so, voluntary third-party liability insurance can cover damage you cause to other people.",
+      { h2: "Does the 22 January 2027 deadline affect your bike?" },
+      "Not if it is an EPAC. That day ends the period for riding e-scooters and other personal mobility vehicles (VMP) without a certificate. Spain's General Vehicle Regulations exclude pedal-assisted cycles from VMPs, so your bike does not need a circulation certificate.",
+      "Look at how it works, not at what the shop calls it. If it moves on motor power alone, without pedalling, it is not an EPAC. And if it is not a VMP either, for example because it has a saddle and no self-balancing system, ask the seller for documents proving what vehicle it is before you buy.",
       { h2: "When an electric bike stops being a bicycle" },
       "If the motor exceeds 250 W, keeps helping above 25 km/h or moves the bike without pedalling, it does not meet the legal definition of an EPAC. Bikes that assist up to 45 km/h (S-pedelecs) are mopeds: they need a number plate, insurance, an AM licence and a type-approved motorcycle helmet. Like any moped, they also require closed shoes on every road and gloves on interurban roads.",
       "All the two-wheeled bikes in this catalogue are advertised with assistance limited to 25 km/h. So is the Fafrees F20 Mate tricycle, and the legal definition refers to cycles, not only two-wheelers; even so, check the rated power in its documents before riding it.",
@@ -606,7 +609,7 @@ export const GUIAS_EN: Record<string, Pick<Guia, "categoria" | "titulo" | "titul
       "Madrid gives up to €600 and Barcelona up to €400, or €800 for cargo bikes. Requirements, deadlines and how much you would get, with official sources.",
     imagenPlaceholder: "City electric bike parked next to a bike lane",
     cuerpo: [
-      "For 2027 we have confirmed two grants in official sources: the Region of Madrid gives up to €600 for an electric bike, and Barcelona City Council up to €400, or €800 for a cargo bike. As of 27 December 2026 we have found no national scheme open for applications.",
+      "For 2027 we have confirmed two grants in official sources: the Region of Madrid gives up to €600 for an electric bike, and Barcelona City Council up to €400, or €800 for a cargo bike. As of 28 December 2026 we have found no national scheme open for applications.",
       { h2: "Madrid and Barcelona compared" },
       {
         tabla: {
@@ -654,6 +657,9 @@ export const GUIAS_EN: Record<string, Pick<Guia, "categoria" | "titulo" | "titul
         ],
       },
       "Applications are not open yet, and the call may add conditions. Keep the invoice if you buy earlier.",
+      { h2: "What about Madrid City Council's grant?" },
+      "It is separate from the regional one and is now closed. The 2026 Cambia 360 call gave up to 50% of the price before tax and accessories, €400 maximum, to adults living in the city. Applications ran from 15 April to 15 September. We have not found a 2027 call.",
+      "The 2026 grant could be combined with other public aid if the total stayed below 75% of the eligible cost. If a new call opens, check whether it keeps that rule.",
       { h2: "Is there a national grant?" },
       "Royal Decree-law 1/2025 created a grant programme for buying pedal-assisted bikes, but left its conditions to a later regulation that we have not found published. Do not confuse it with the 2026 Auto+ Programme: that is for other electric vehicles and does not include bicycles.",
       { h2: "What about the rest of Spain?" },
@@ -662,6 +668,7 @@ export const GUIAS_EN: Record<string, Pick<Guia, "categoria" | "titulo" | "titul
     fuentes: [
       { titulo: "Region of Madrid: Plan Mueve Madrid (in Spanish)", url: "https://www.comunidad.madrid/medio-ambiente/plan-mueve-madrid-ayudas-fomento-movilidad-sostenible-accesible-todos-comunidad-madrid" },
       { titulo: "BOCM, 26 November 2026: extension of Plan Mueve Madrid (in Spanish)", url: "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/11/26/BOCM-20261126-11.PDF" },
+      { titulo: "BOCM, 19 March 2026: Madrid City Council's Cambia 360 (in Spanish)", url: "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/03/19/BOCM-20260319-52.PDF" },
       { titulo: "Barcelona City Council: electric bike grants, 11 December 2026 (in Spanish)", url: "https://www.barcelona.cat/infobarcelona/es/tema/movilidad-y-transportes/luz-verde-a-las-ayudas-para-la-adquisicion-de-bicicletas-electricas_42223.html" },
       { titulo: "Barcelona City Council: initial approval of the rules (in Catalan)", url: "https://ajuntament.barcelona.cat/premsa/2026/10/24/lajuntament-aprova-inicialment-les-bases-reguladores-dels-ajuts-de-400-euros-per-a-ladquisicio-de-bicicletes-electriques/" },
       { titulo: "Royal Decree-law 1/2025, articles 29 to 33 (BOE, in Spanish)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2025-1560" },

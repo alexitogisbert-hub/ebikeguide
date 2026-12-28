@@ -1437,6 +1437,9 @@ export const EBG_DATA = {
         { h2: "Seguro y matrícula: por qué una EPAC no los necesita" },
         "La Ley 5/2025 creó un seguro obligatorio para los vehículos personales ligeros, como la mayoría de patinetes, pero excluye de forma expresa a las bicicletas de pedaleo asistido de hasta 250 W y 25 km/h. El Real Decreto 52/2026, en vigor desde el 30 de enero de 2026, creó el registro de esos vehículos en la DGT y también deja fuera a las EPAC.",
         "Es decir: el seguro y el registro de los patinetes son de enero de 2026, no de octubre, y no afectan a tu bicicleta eléctrica. Aun así, un seguro de responsabilidad civil voluntario puede cubrir los daños que causes a otras personas.",
+        { h2: "¿Afecta a tu bicicleta el límite del 22 de enero de 2027?" },
+        "No, si es una EPAC. Ese día acaba el plazo para circular con patinetes y otros vehículos de movilidad personal (VMP) sin certificado. El Reglamento General de Vehículos excluye de los VMP a los ciclos de pedales con pedaleo asistido, así que tu bici no necesita certificado de circulación.",
+        "Fíjate en cómo funciona, no en cómo la llama la tienda. Si se mueve solo con el motor, sin pedalear, no es una EPAC. Y si tampoco es un VMP, por ejemplo porque lleva sillín y no tiene autoequilibrado, pide al vendedor la documentación que acredite qué vehículo es antes de comprarla.",
         { h2: "Cuándo una bicicleta eléctrica deja de ser una bicicleta" },
         "Si el motor supera los 250 W, sigue ayudando por encima de 25 km/h o mueve la bici sin que pedalees, no cumple la definición legal de EPAC. Las que asisten hasta 45 km/h (S-pedelec) son ciclomotores: necesitan matrícula, seguro, permiso AM y casco de moto homologado. Además, como cualquier ciclomotor, exigen calzado cerrado en todo tipo de vías y guantes en las interurbanas.",
         "Todas las bicis de dos ruedas de este catálogo se anuncian con asistencia limitada a 25 km/h. El triciclo Fafrees F20 Mate también, y la definición legal habla de ciclos, no solo de dos ruedas; aun así, comprueba la potencia nominal en su documentación antes de circular con él.",
@@ -1465,7 +1468,7 @@ export const EBG_DATA = {
       productos: ["b01", "b02"],
       relacionados: ["guia-ayudas-compra", "guia-plegable-tren"],
       fechaPublicacion: "2026-04-09",
-      fechaActualizacion: "2026-12-25",
+      fechaActualizacion: "2026-12-28",
     },
     {
       id: "guia-plegable-tren",
@@ -1605,7 +1608,7 @@ export const EBG_DATA = {
       imagen: "/bikes/engwe-p275-se.webp",
       imagenPlaceholder: "Bicicleta eléctrica urbana aparcada junto a un carril bici",
       cuerpo: [
-        "Para 2027 hemos confirmado dos ayudas en fuentes oficiales: la Comunidad de Madrid da hasta 600 € por una bicicleta eléctrica, y el Ayuntamiento de Barcelona, hasta 400 €, u 800 € si es de carga. A 27 de diciembre de 2026 no hemos encontrado ninguna convocatoria estatal abierta.",
+        "Para 2027 hemos confirmado dos ayudas en fuentes oficiales: la Comunidad de Madrid da hasta 600 € por una bicicleta eléctrica, y el Ayuntamiento de Barcelona, hasta 400 €, u 800 € si es de carga. A 28 de diciembre de 2026 no hemos encontrado ninguna convocatoria estatal abierta.",
         { h2: "Madrid y Barcelona, comparadas" },
         {
           tabla: {
@@ -1653,6 +1656,9 @@ export const EBG_DATA = {
           ],
         },
         "La convocatoria aún no está abierta y puede concretar más condiciones. Guarda la factura si compras antes.",
+        { h2: "¿Y la ayuda del Ayuntamiento de Madrid?" },
+        "Es distinta de la autonómica y ahora está cerrada. La convocatoria Cambia 360 de 2026 daba hasta el 50 % del precio sin impuestos ni accesorios, con un máximo de 400 €, a mayores de edad residentes en el municipio. Se pedía del 15 de abril al 15 de septiembre. No hemos encontrado la de 2027.",
+        "La de 2026 era compatible con otras ayudas públicas si entre todas no llegaban al 75 % del coste subvencionable. Si sale una nueva, comprueba si mantiene esa regla.",
         { h2: "¿Hay ayuda estatal?" },
         "El Real Decreto-ley 1/2025 creó un programa de ayudas para comprar bicicletas de pedaleo asistido, pero dejó sus condiciones para una norma posterior que no hemos encontrado publicada. No la confundas con el Programa Auto+ de 2026: es para otros vehículos eléctricos y no incluye bicicletas.",
         { h2: "¿Y en el resto de España?" },
@@ -1661,6 +1667,7 @@ export const EBG_DATA = {
       fuentes: [
         { titulo: "Comunidad de Madrid: Plan Mueve Madrid", url: "https://www.comunidad.madrid/medio-ambiente/plan-mueve-madrid-ayudas-fomento-movilidad-sostenible-accesible-todos-comunidad-madrid" },
         { titulo: "BOCM, 26 de noviembre de 2026: prórroga del Plan Mueve Madrid", url: "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/11/26/BOCM-20261126-11.PDF" },
+        { titulo: "BOCM, 19 de marzo de 2026: Cambia 360 del Ayuntamiento de Madrid", url: "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/03/19/BOCM-20260319-52.PDF" },
         { titulo: "Ayuntamiento de Barcelona: ayudas para bicicletas eléctricas (11 de diciembre de 2026)", url: "https://www.barcelona.cat/infobarcelona/es/tema/movilidad-y-transportes/luz-verde-a-las-ayudas-para-la-adquisicion-de-bicicletas-electricas_42223.html" },
         { titulo: "Ayuntamiento de Barcelona: aprobación inicial de las bases (en catalán)", url: "https://ajuntament.barcelona.cat/premsa/2026/10/24/lajuntament-aprova-inicialment-les-bases-reguladores-dels-ajuts-de-400-euros-per-a-ladquisicio-de-bicicletes-electriques/" },
         { titulo: "Real Decreto-ley 1/2025, artículos 29 a 33 (BOE)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2025-1560" },
@@ -1669,6 +1676,7 @@ export const EBG_DATA = {
       productos: [],
       relacionados: ["mejores-ebikes-menos-1000-euros", "mejores-ebikes-menos-2000-euros", "guia-normativa-espana"],
       fechaPublicacion: "2026-12-27",
+      fechaActualizacion: "2026-12-28",
     },
   ] as Guia[],
 
@@ -1890,7 +1898,7 @@ export const EBG_DATA = {
       slug: "mejores-ebikes-baratas-con-frenos-hidraulicos",
       titulo: "Las bicicletas eléctricas más baratas con frenos hidráulicos confirmados",
       tituloSeo: "Bicicletas eléctricas baratas con frenos hidráulicos",
-      resumen: "No todas las e-bikes de entrada tienen frenos hidráulicos — muchas fichas ni siquiera confirman el tipo. Estas tres sí lo confirman, ordenadas de menor a mayor precio.",
+      resumen: "Muchas bicicletas eléctricas de entrada no aclaran qué frenos llevan. Estas tres confirman que son hidráulicos, ordenadas de menor a mayor precio.",
       intro:
         "En e-bikes de entrada, los frenos son de lo primero que se recorta: muchas fichas económicas ni siquiera especifican si son hidráulicos o mecánicos. Estas son las tres bicis más baratas de nuestro catálogo con frenos hidráulicos confirmados por el fabricante, no asumidos. Usamos precios orientativos de 2026: confirma el actual en la tienda.",
       criterios: [

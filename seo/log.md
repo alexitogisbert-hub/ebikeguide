@@ -1,6 +1,6 @@
 # Registro
 
-Lo del 2026-12-25 se publicó el 2026-12-27 (PR 1). Lo del 2026-12-27 está pendiente de que el dueño fusione su PR.
+Lo del 2026-12-25 se publicó el 2026-12-27 (PR 1). Lo posterior está pendiente de que el dueño fusione su PR.
 
 - 2026-12-25: casco corregido en guía de normativa, preguntas frecuentes y accesorios, en español e inglés. https://ebikeguide.es/guias/normativa-e-bikes-espana/
 - 2026-12-25: guía de normativa reescrita con fuentes del BOE. https://ebikeguide.es/guias/normativa-e-bikes-espana/
@@ -19,3 +19,7 @@ Lo del 2026-12-25 se publicó el 2026-12-27 (PR 1). Lo del 2026-12-27 está pend
 - 2026-12-27: guía de Bosch, Shimano y Yamaha reescrita con cifras de los fabricantes. https://ebikeguide.es/guias/bosch-vs-shimano-vs-yamaha-que-motor-elegir/
 - 2026-12-27: peso de la COLORWAY BK15 y carga máxima de la Bodywel T16PRO corregidos. https://ebikeguide.es/bicicletas-electricas/colorway-bk15/
 - 2026-12-27: precios escritos a mano sustituidos por «Ver precio en Amazon»; `/ofertas/` redirige al catálogo. https://ebikeguide.es/bicicletas-electricas/
+- 2026-12-28: revisión de la web publicada: 88 URL con 200, sin duplicados, enlaces rotos ni páginas huérfanas.
+- 2026-12-28: guía de normativa ampliada con el límite del 22 de enero de 2027 para patinetes. https://ebikeguide.es/guias/normativa-e-bikes-espana/
+- 2026-12-28: guía de ayudas ampliada con la del Ayuntamiento de Madrid, cerrada. https://ebikeguide.es/guias/ayudas-comprar-bicicleta-electrica/
+- 2026-12-28: descripciones de más de 160 caracteres acortadas.

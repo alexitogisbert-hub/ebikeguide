@@ -12,7 +12,7 @@ export function metadata(lang: Lang) {
     lang,
     title: t("Sobre Nosotros y Transparencia", "About Us and Transparency"),
     description:
-      t("Quiénes hay detrás de eBikeGuide, cómo puntuamos cada bicicleta eléctrica con nuestro propio algoritmo y cómo nos financiamos de forma transparente a través de Amazon Associates.", "Who is behind eBikeGuide, how we score each electric bike with our own algorithm and how we are openly funded through Amazon Associates."),
+      t("Quién hay detrás de eBikeGuide, cómo puntuamos cada bicicleta eléctrica y cómo nos financiamos con los enlaces de afiliado de Amazon.", "Who is behind eBikeGuide, how we score each electric bike with our own algorithm and how we are openly funded through Amazon Associates."),
     path: "/sobre-nosotros/",
   });
 }
