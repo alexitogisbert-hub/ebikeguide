@@ -1,6 +1,6 @@
 # Registro
 
-Lo del 2026-12-25 se publicó el 2026-12-27 (PR 1). Lo posterior está pendiente de que el dueño fusione su PR.
+Lo del 2026-12-25 se publicó el 2026-12-27 (PR 1). Lo del 27 y 28 de diciembre, el 2026-12-30 (PR 2).
 
 - 2026-12-25: casco corregido en guía de normativa, preguntas frecuentes y accesorios, en español e inglés. https://ebikeguide.es/guias/normativa-e-bikes-espana/
 - 2026-12-25: guía de normativa reescrita con fuentes del BOE. https://ebikeguide.es/guias/normativa-e-bikes-espana/
