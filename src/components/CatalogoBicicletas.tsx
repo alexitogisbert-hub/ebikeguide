@@ -9,10 +9,9 @@ import { FilterIcon } from "./icons";
 import { useI18n } from "@/lib/use-i18n";
 
 const ORDEN_OPTIONS: Array<{ id: OrdenCriterio; label: string; en: string; direccion: "asc" | "desc" }> = [
-  { id: "precio", label: "Precio: menor a mayor", en: "Price: low to high", direccion: "asc" },
+  { id: "puntuacion", label: "Mejor puntuación", en: "Highest score", direccion: "desc" },
   { id: "autonomia", label: "Autonomía", en: "Range", direccion: "desc" },
   { id: "peso", label: "Peso: menor a mayor", en: "Weight: low to high", direccion: "asc" },
-  { id: "valor", label: "Mejor relación calidad-precio", en: "Best value for money", direccion: "desc" },
 ];
 
 export function CatalogoBicicletas({
@@ -24,28 +23,18 @@ export function CatalogoBicicletas({
   categorias: Categoria[];
   initialCategoriaId?: string | null;
 }) {
-  const { t, precio0 } = useI18n();
-  const precioMaxCatalogo = useMemo(() => Math.max(...bikes.map((b) => b.precio)), [bikes]);
-  const precioMinCatalogo = useMemo(() => Math.min(...bikes.map((b) => b.precio)), [bikes]);
-
+  const { t } = useI18n();
   const [categoriaId, setCategoriaId] = useState<string | null>(initialCategoriaId);
-  const [precioMax, setPrecioMax] = useState(precioMaxCatalogo);
-  const [ordenId, setOrdenId] = useState<OrdenCriterio>("precio");
+  const [ordenId, setOrdenId] = useState<OrdenCriterio>("puntuacion");
 
   const [filtrosOpen, setFiltrosOpen] = useState(false);
-  const filtroPrecioActivo = precioMax < precioMaxCatalogo;
 
   const orden = ORDEN_OPTIONS.find((o) => o.id === ordenId) ?? ORDEN_OPTIONS[0];
 
   const resultado = useMemo(
     () =>
-      filtrarYOrdenarBikes(
-        bikes,
-        { categoriaId: categoriaId ?? undefined, precioMax },
-        orden.id,
-        orden.direccion,
-      ),
-    [bikes, categoriaId, precioMax, orden],
+      filtrarYOrdenarBikes(bikes, { categoriaId: categoriaId ?? undefined }, orden.id, orden.direccion),
+    [bikes, categoriaId, orden],
   );
 
   return (
@@ -76,22 +65,6 @@ export function CatalogoBicicletas({
       </div>
 
       <div className="mt-6 hidden gap-5 rounded-2xl border border-line p-5 sm:flex sm:flex-row sm:items-center sm:justify-between">
-        <label className="block text-sm sm:max-w-xs sm:flex-1">
-          <span className="flex justify-between font-medium text-ink">
-            <span>{t("Precio máximo", "Maximum price")}</span>
-            <span className="text-mut">{precio0(precioMax)}</span>
-          </span>
-          <input
-            type="range"
-            min={precioMinCatalogo}
-            max={precioMaxCatalogo}
-            step={50}
-            value={precioMax}
-            onChange={(e) => setPrecioMax(Number(e.target.value))}
-            className="mt-1.5 w-full"
-          />
-        </label>
-
         <label className="block text-sm">
           <span className="font-medium text-ink">{t("Ordenar por", "Sort by")}</span>
           <select
@@ -112,7 +85,6 @@ export function CatalogoBicicletas({
         <p className="text-sm text-mut" aria-live="polite">
           {resultado.length} {resultado.length === 1 ? t("modelo", "model") : t("modelos", "models")}
           <span className="max-sm:hidden">{resultado.length === 1 ? t(" encontrado", " found") : t(" encontrados", " found")}</span>
-          {filtroPrecioActivo && <span className="sm:hidden"> · {t("hasta", "up to")} {precio0(precioMax)}</span>}
         </p>
         <button
           type="button"
@@ -120,15 +92,14 @@ export function CatalogoBicicletas({
           className="flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-sm font-semibold text-ink sm:hidden"
         >
           <FilterIcon className="size-[18px]" />
-          {t("Filtrar y ordenar", "Filter and sort")}
-          {filtroPrecioActivo && <span className="size-2 rounded-full bg-acc" aria-hidden="true" />}
+          {t("Ordenar", "Sort")}
         </button>
       </div>
 
       <BottomSheet
         open={filtrosOpen}
         onClose={() => setFiltrosOpen(false)}
-        title={t("Filtrar y ordenar", "Filter and sort")}
+        title={t("Ordenar por", "Sort by")}
         footer={
           <button
             type="button"
@@ -139,24 +110,8 @@ export function CatalogoBicicletas({
           </button>
         }
       >
-        <label className="block pt-2">
-          <span className="flex items-baseline justify-between font-semibold text-ink">
-            {t("Precio máximo", "Maximum price")}
-            <span className="text-xl font-extrabold">{precio0(precioMax)}</span>
-          </span>
-          <input
-            type="range"
-            min={precioMinCatalogo}
-            max={precioMaxCatalogo}
-            step={50}
-            value={precioMax}
-            onChange={(e) => setPrecioMax(Number(e.target.value))}
-            className="mt-2 w-full"
-          />
-        </label>
-
-        <fieldset className="mt-6">
-          <legend className="font-semibold text-ink">{t("Ordenar por", "Sort by")}</legend>
+        <fieldset>
+          <legend className="sr-only">{t("Ordenar por", "Sort by")}</legend>
           <div className="mt-2 divide-y divide-line">
             {ORDEN_OPTIONS.map((o) => (
               <label key={o.id} className="tactil flex min-h-[52px] items-center justify-between gap-4 text-[15px] text-ink">
@@ -182,7 +137,7 @@ export function CatalogoBicicletas({
         </div>
       ) : (
         <p className="mt-6 rounded-2xl border border-dashed border-line p-8 sm:mt-10 sm:p-10 text-center text-sm text-mut">
-          {t("Ningún modelo cumple estos filtros. Prueba a subir el precio máximo o cambiar de categoría.", "No models match these filters. Try raising the maximum price or changing category.")}
+          {t("Todavía no hay modelos en esta categoría.", "There are no models in this category yet.")}
         </p>
       )}
     </div>

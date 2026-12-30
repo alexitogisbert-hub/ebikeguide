@@ -18,7 +18,7 @@ export function metadata(lang: Lang) {
     lang,
     title: t("Mejores bicicletas eléctricas calidad-precio (2026)", "Best-Value Electric Bikes of 2026, Compared"),
     description:
-      t(`Comparamos autonomía, motor, peso y precio de ${data.bikes.length} bicicletas eléctricas para encontrar las de mejor relación calidad-precio en España. Puntuaciones con datos reales, no marketing.`, `We compare the range, motor, weight and price of ${data.bikes.length} electric bikes to find the best value for money in Spain. Scores based on real data, not marketing.`),
+      t(`Comparamos autonomía, motor, peso y batería de ${data.bikes.length} bicicletas eléctricas para ayudarte a elegir en España. Puntuaciones con datos publicados, no con marketing.`, `We compare the range, motor, weight and battery of ${data.bikes.length} electric bikes to find the best value for money in Spain. Scores based on real data, not marketing.`),
     path: "/",
   });
 }

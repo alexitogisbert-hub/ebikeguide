@@ -11,7 +11,7 @@ import { BikeImage } from "./BikeImage";
 import { HeartIcon } from "./icons";
 import { useI18n } from "@/lib/use-i18n";
 
-/** Datos clave en una línea, solo en móvil: allí se decide sin abrir la ficha. */
+/** Datos clave en una línea, para decidir sin abrir la ficha. */
 function datosClave(bike: Bike, { t, num }: I18n): string {
   return [
     bike.autonomiaMax !== null ? `${t("Hasta", "Up to")} ${bike.autonomiaMax} km` : null,
@@ -22,10 +22,10 @@ function datosClave(bike: Bike, { t, num }: I18n): string {
 }
 
 /**
- * `showBuyCta`: además del botón habitual "Ver análisis y precios", añade un botón
+ * `showBuyCta`: además del botón habitual "Ver análisis", añade un botón
  * primario grande que enlaza directo a la oferta — pensado para los resultados del
  * quiz, donde el usuario ya decidió qué quiere y no debería tener que dar un paso
- * más para llegar al precio.
+ * más para llegar a la tienda.
  *
  * `movil`: forma de la tarjeta por debajo de 640px. "fila" (foto a la izquierda) para
  * listas largas; "tarjeta" (foto arriba) para carruseles y destacados. Desde 640px las
@@ -40,12 +40,9 @@ export function BikeDealCard({
   showBuyCta?: boolean;
   movil?: "fila" | "tarjeta";
 }) {
-  const { lang, data, t, l, label, precio } = useI18n();
+  const { lang, data, t, l, label } = useI18n();
   const { isFavorito, toggleFavorito } = useFavorites();
   const favorited = isFavorito(bike.id);
-  const discountPct = bike.precioAnterior
-    ? Math.round((1 - bike.precio / bike.precioAnterior) * 100)
-    : null;
   const badge = obtenerBadgePrincipal(bike);
   const ofertaPrincipal = bike.ofertas[0];
   const merchantPrincipal = ofertaPrincipal
@@ -68,15 +65,6 @@ export function BikeDealCard({
             fila ? "h-full min-h-[132px] rounded-xl sm:min-h-0" : "aspect-[5/4] rounded-t-2xl"
           }`}
         />
-        {discountPct !== null && (
-          <span
-            className={`absolute rounded-full bg-sale px-2.5 py-1 text-xs font-bold text-white sm:left-3 sm:top-3 ${
-              fila ? "left-1.5 top-1.5" : "left-3 top-3"
-            }`}
-          >
-            -{discountPct}%
-          </span>
-        )}
       </div>
       <button
         type="button"
@@ -111,29 +99,10 @@ export function BikeDealCard({
               <span aria-hidden="true">{badge.emoji}</span>
               {label(badge.etiqueta)}
             </span>
-            {discountPct !== null && (
-              <span className="hidden items-center rounded-full bg-sale-s px-2 py-0.5 text-xs font-bold text-sale-d sm:inline-flex">
-                {t("En oferta", "On sale")}
-              </span>
-            )}
             {bike.esTriciclo && <span className="text-xs font-medium text-mut">{t("Triciclo", "Tricycle")}</span>}
-            {bike.ofertas[0]?.disponibilidad === "pocas" && (
-              <span className="inline-flex items-center rounded-full bg-sale-s px-2 py-0.5 text-xs font-bold text-sale-d">
-                {t("Pocas unidades", "Few left")}
-              </span>
-            )}
           </div>
 
-          <p className="mt-1.5 text-[13px] text-mut sm:hidden">{datosClave(bike, i18n(lang))}</p>
-
-          <div className="mt-1 flex items-baseline gap-2 sm:mt-3">
-            <span className="text-xl font-extrabold text-ink sm:text-lg">{precio(bike.precio)}</span>
-            {bike.precioAnterior && (
-              <span className="text-sm text-mut line-through">
-                {precio(bike.precioAnterior)}
-              </span>
-            )}
-          </div>
+          <p className="mt-1.5 text-[13px] text-mut sm:mt-3 sm:text-sm">{datosClave(bike, i18n(lang))}</p>
         </div>
 
         {showBuyCta && ofertaPrincipal ? (
@@ -147,7 +116,7 @@ export function BikeDealCard({
                 fila ? "max-sm:order-last max-sm:flex-1" : ""
               }`}
             >
-              {ofertaCtaLabel(ofertaPrincipal, { lang, discountPct })}
+              {ofertaCtaLabel(ofertaPrincipal, lang)}
             </AffiliateLink>
             <Link
               href={href}
@@ -169,7 +138,7 @@ export function BikeDealCard({
               href={href}
               className="mt-4 flex items-center justify-center rounded-full border border-line py-3 text-sm font-semibold text-ink hover:border-ink sm:py-2.5"
             >
-              {t("Ver análisis y precios", "See review and prices")}
+              {t("Ver análisis", "See review")}
             </Link>
           </div>
         )}

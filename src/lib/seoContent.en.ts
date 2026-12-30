@@ -3,40 +3,48 @@ import type { FaqItem, IntentBlock } from "./seoContent";
 /** Versión en inglés de seoContent.ts. Los datos de producto deben coincidir con los de allí. */
 
 export const CATEGORY_TITLES_EN: Record<string, string> = {
-  urbanas: "City Electric Bikes: Models and Prices",
-  plegables: "Folding Electric Bikes: Models and Prices",
-  montana: "Electric Mountain Bikes: Price and Specs",
-  trekking: "Trekking Electric Bikes: Models and Prices",
-  cargo: "Cargo Electric Bikes: Price and Specs",
+  urbanas: "City Electric Bikes: Models and Specs",
+  plegables: "Folding Electric Bikes: Models and Specs",
+  montana: "Electric Mountain Bikes: Models and Specs",
+  trekking: "Trekking Electric Bikes: Models and Specs",
+  cargo: "Cargo Electric Bikes: Models and Specs",
 };
 
 export const CATEGORY_INTENT_CONTENT_EN: Record<string, IntentBlock[]> = {
   urbanas: [
     {
-      heading: "Weight, torque and price of the city e-bikes",
-      body: "In our catalogue, the ONESPORT OT07 matches the lightest weight in the category (24 kg) and has the highest torque of the three city bikes (65 Nm), for €729. The ENGWE P275 SE weighs the same (24 kg) but has less torque (42 Nm) and costs a little more (€899). If price is all that matters, the COLORWAY BK15 is the cheapest (€600), although it is also the heaviest (39 kg) and the manufacturer does not confirm its torque.",
+      heading: "Weight and torque of the city e-bikes",
+      body: "All three weigh almost the same, about 24 kg, so what sets them apart is the motor and the battery. The ONESPORT OT07 has a mid-drive motor and the highest torque (65 Nm). The ENGWE P275 SE has less torque (42 Nm) but the longest claimed range, up to 120 km. For the COLORWAY BK15, the manufacturer does not publish the torque, and the weight comes from shops, not from the brand.",
     },
   ],
   trekking: [
     {
-      heading: "Torque and price of the trekking e-bikes",
-      body: "The Fischer Viator 4.2i has 80 Nm of torque, the highest of the trekking bikes in the catalogue, useful if you carry panniers or ride hilly routes. It costs €1,400, about twice as much as the Touroll J1/J2 ST (€699, 45 Nm), which is the most affordable option in this category if you do not need that much torque.",
+      heading: "Torque of the trekking e-bikes",
+      body: "The Fischer Viator 4.2i has 80 Nm of torque, the highest of the trekking bikes in the catalogue, useful if you carry panniers or ride hilly routes. The Touroll J1/J2 ST has 45 Nm and is the entry-level option in this category if you do not need that much.",
     },
   ],
   cargo: [
     {
       heading: "Which cargo e-bike have we reviewed for kids or shopping?",
-      body: "So far we have researched only one model in this category: the Fafrees FF20 CUV (€1,800), with full suspension, a 200 kg maximum load and a range of 100 to 140 km, made to carry weight steadily and not just to get around. We will add more models to this category as we research them.",
+      body: "So far we have researched only one model in this category: the Fafrees FF20 CUV, with full suspension, a 200 kg maximum load and a range of 100 to 140 km, made to carry weight steadily and not just to get around. We will add more models to this category as we research them.",
     },
   ],
   montana: [
+    {
+      heading: "Which is the best electric mountain bike we have analysed?",
+      body: "So far we have analysed only one: the Antgooat Speedy 29\", with a removable 720 Wh battery, 80 Nm of torque, hydraulic brakes and a suspension fork. One model does not make a ranking; when we add more, we will compare them here.",
+    },
+    {
+      heading: "Do you need full suspension?",
+      body: "Only if the terrain is technical or the descents are demanding. For tracks and paths, a hardtail with a good front fork is usually enough.",
+    },
     {
       heading: "The figure to check for hills: torque",
       body: "Torque (Nm) is what really decides how an e-bike responds on a climb, not nominal power, which is limited by law to 250 W in most cases. In our catalogue, the Antgooat Speedy 29\" has 80 Nm of torque, the highest figure in the catalogue, level with the Fischer Viator 4.2i trekking bike.",
     },
     {
       heading: "Are there electric mountain bikes under €1,000?",
-      body: "Right now we have no electric mountain bikes under €1,000 in the catalogue: a high-torque motor and good suspension have a cost that rarely drops below that level. The most affordable option we have researched in this category is the Antgooat Speedy 29\" (€1,299). If your budget is tighter, our city and folding bikes with good torque do come in under €1,000.",
+      body: "Right now we have no electric mountain bikes under €1,000 in the catalogue: a high-torque motor and good suspension have a cost that rarely drops below that level. The most affordable option we have researched in this category is the Antgooat Speedy 29\". If your budget is tighter, our city and folding bikes with good torque do usually come in under €1,000. These are indicative prices, so check them at the shop.",
     },
   ],
   plegables: [

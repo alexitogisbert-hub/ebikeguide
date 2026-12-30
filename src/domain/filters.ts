@@ -11,7 +11,7 @@ export type FiltroCriterios = {
   plegable?: boolean;
 };
 
-export type OrdenCriterio = "precio" | "autonomia" | "peso" | "valor";
+export type OrdenCriterio = "precio" | "autonomia" | "peso" | "valor" | "puntuacion";
 export type OrdenDireccion = "asc" | "desc";
 
 export function filtrarBikes(bikes: Bike[], criterios: FiltroCriterios = {}): Bike[] {
@@ -46,6 +46,8 @@ function valorPorCriterio(bike: Bike, criterio: OrdenCriterio): number {
     case "peso":
       // Sin dato: se trata como el peso más alto posible, nunca como una ventaja.
       return bike.pesoKg ?? Number.POSITIVE_INFINITY;
+    case "puntuacion":
+      return bike.puntuacion;
     case "valor":
       return bike.precio > 0 ? bike.puntuacion / bike.precio : 0;
   }

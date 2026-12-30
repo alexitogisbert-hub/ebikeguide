@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ImagePlaceholder } from "@/components/ImagePlaceholder";
 import { SinCortar } from "@/components/SinCortar";
+import { Relacionados } from "@/components/Relacionados";
 import { BikeDealCard } from "@/components/BikeDealCard";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { pageMetadata } from "@/lib/seo";
@@ -44,20 +45,20 @@ function Bloque({ bloque }: { bloque: BloqueGuia }) {
   const { cabecera, filas } = bloque.tabla;
   return (
     <div className="overflow-x-auto rounded-2xl border border-line" tabIndex={0} role="region" aria-label={cabecera.join(", ")}>
-      <table className="w-full min-w-[600px] text-left text-sm">
+      <table className={`w-full text-left text-sm ${cabecera.length > 3 ? "min-w-[600px]" : ""}`}>
         <thead className="bg-surf">
           <tr>
             {cabecera.map((celda, i) => (
-              <th key={i} scope="col" className="px-4 py-3 font-bold">{celda}</th>
+              <th key={i} scope="col" className="px-3 py-3 sm:px-4 font-bold">{celda}</th>
             ))}
           </tr>
         </thead>
         <tbody className="divide-y divide-line">
           {filas.map(([concepto, ...celdas]) => (
             <tr key={concepto} className="align-top">
-              <th scope="row" className="px-4 py-3 font-semibold">{concepto}</th>
+              <th scope="row" className="px-3 py-3 sm:px-4 font-semibold">{concepto}</th>
               {celdas.map((celda, i) => (
-                <td key={i} className="px-4 py-3 text-mut">{celda}</td>
+                <td key={i} className="px-3 py-3 sm:px-4 text-mut">{celda}</td>
               ))}
             </tr>
           ))}
@@ -146,10 +147,15 @@ export function GuiaDetalle({ lang, slug }: { lang: Lang; slug: string }) {
               </ul>
             </section>
           )}
+          {guia.relacionados && (
+            <div className="mt-10 border-t border-line pt-6 pb-9">
+              <Relacionados lang={lang} ids={guia.relacionados} />
+            </div>
+          )}
         </article>
 
         {productos.length > 0 && (
-          <section className="mx-auto max-w-[1280px] px-5 py-9 sm:px-8 sm:py-14">
+          <section className="mx-auto max-w-[1280px] px-5 pb-9 sm:px-8 sm:pb-14">
             <h2 className="text-xl font-bold text-ink">{t("Bicis mencionadas en esta guía", "Bikes mentioned in this guide")}</h2>
             <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
               {productos.map((bike) => (

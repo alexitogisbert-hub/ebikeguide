@@ -9,17 +9,13 @@ import { useI18n } from "@/lib/use-i18n";
 export function StickyBuyCta({
   oferta,
   merchantName,
-  precio,
   modelo,
-  discountPct,
 }: {
   oferta: OfertaBike;
   merchantName: string;
-  precio: number;
   modelo: string;
-  discountPct?: number | null;
 }) {
-  const { lang, precio: formatoPrecio } = useI18n();
+  const { lang } = useI18n();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -46,17 +42,14 @@ export function StickyBuyCta({
     >
       <div className="mx-auto flex max-w-[1280px] items-center min-h-[calc(var(--tabbar)+8px)] justify-between gap-3 px-5 py-2.5">
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[13px] font-medium text-mut">{modelo}</p>
-          <p className="text-lg font-extrabold leading-tight text-ink">
-            {formatoPrecio(precio)}
-          </p>
+          <p className="line-clamp-2 font-bold leading-tight text-ink">{modelo}</p>
         </div>
         <AffiliateLink
           oferta={oferta}
           merchantName={merchantName}
           className="flex min-h-12 max-w-[62%] shrink-0 items-center rounded-full bg-acc px-5 text-center text-sm font-bold leading-tight text-dark transition-opacity hover:opacity-90"
         >
-          {ofertaCtaLabel(oferta, { lang, discountPct })}
+          {ofertaCtaLabel(oferta, lang)}
         </AffiliateLink>
       </div>
     </div>

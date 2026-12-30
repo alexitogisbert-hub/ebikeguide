@@ -14,12 +14,6 @@ import { StickyBuyCta } from "./StickyBuyCta";
 import { ArrowRightIcon } from "./icons";
 import { useI18n } from "@/lib/use-i18n";
 
-const SCHEMA_AVAILABILITY: Record<string, string> = {
-  disponible: "https://schema.org/InStock",
-  pocas: "https://schema.org/LimitedAvailability",
-  agotado: "https://schema.org/OutOfStock",
-};
-
 const SPEC_ROWS = (bike: Bike, { t }: I18n) => [
   {
     label: t("Batería", "Battery"),
@@ -56,13 +50,12 @@ const datosRapidos = (bike: Bike, { t, num }: I18n) =>
   ].filter((dato) => dato.value !== null);
 
 export function BicicletaDetalle({ bikeId }: { bikeId: string }) {
-  const { lang, locale, data, t, l, precio } = useI18n();
+  const { lang, data, t, l } = useI18n();
   const bike = data.bikes.find((b) => b.id === bikeId)!;
   const alternativas = bike.alternativas
     .map((id) => data.bikes.find((b) => b.id === id))
     .filter((b): b is NonNullable<typeof b> => Boolean(b));
 
-  const discountPct = bike.precioAnterior ? Math.round((1 - bike.precio / bike.precioAnterior) * 100) : null;
   const categoria = data.categorias.find((c) => c.id === bike.categoriaId);
   const ofertaPrincipal = bike.ofertas[0] as OfertaBike | undefined;
   const merchantPrincipal = ofertaPrincipal
@@ -72,33 +65,10 @@ export function BicicletaDetalle({ bikeId }: { bikeId: string }) {
   const totalCriterios = Object.keys(bike.subs).length;
   const guiasRelacionadas = data.guias.filter((g) => g.productos.includes(bike.id));
 
-  const productJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: `${bike.marca} ${bike.modelo}`,
-    description: bike.porQue,
-    ...(bike.imagen ? { image: `${data.meta.dominio}${bike.imagen}` } : {}),
-    sku: bike.id,
-    brand: { "@type": "Brand", name: bike.marca },
-    // Sin aggregateRating: no tenemos reseñas ni valoraciones reales de usuarios — nuestra
-    // puntuación 0-10 es un cálculo propio a partir de especificaciones, no una valoración
-    // agregada de clientes, y marcarla como tal en datos estructurados sería engañoso.
-    offers: bike.ofertas.map((oferta) => ({
-      "@type": "Offer",
-      price: oferta.precio,
-      priceCurrency: "EUR",
-      availability: SCHEMA_AVAILABILITY[oferta.disponibilidad] ?? "https://schema.org/InStock",
-      url: `${data.meta.dominio}${l(`/bicicletas-electricas/${bike.slug}/`)}`,
-      seller: {
-        "@type": "Organization",
-        name: data.merchants.find((m) => m.id === oferta.merchantId)?.nombre ?? oferta.merchantId,
-      },
-    })),
-  };
-
+  // Sin datos estructurados de Product: Google exige offers, review o aggregateRating, y no
+  // podemos publicar precios de Amazon sin su API ni tenemos opiniones de usuarios.
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }} />
       <Breadcrumbs
         items={[
           { label: t("Inicio", "Home"), href: "/" },
@@ -121,11 +91,6 @@ export function BicicletaDetalle({ bikeId }: { bikeId: string }) {
               bikeId={bike.id}
               className="absolute right-4 top-4 flex size-11 items-center justify-center rounded-full bg-white/90 text-ink hover:bg-white"
             />
-            {discountPct !== null && (
-              <span className="absolute left-4 top-4 rounded-full bg-ink px-3 py-1.5 text-sm font-bold text-white">
-                -{discountPct}%
-              </span>
-            )}
           </div>
 
           <div>
@@ -142,30 +107,7 @@ export function BicicletaDetalle({ bikeId }: { bikeId: string }) {
                   {t("Triciclo de 3 ruedas", "3-wheeled tricycle")}
                 </span>
               )}
-              {ofertaPrincipal?.disponibilidad === "pocas" && (
-                <span className="rounded-full bg-sale-s px-2.5 py-1 text-xs font-bold text-sale-d">
-                  {t("Pocas unidades", "Few left")}
-                </span>
-              )}
             </div>
-
-            <div className="mt-4 flex items-baseline gap-3 sm:mt-5">
-              <span className="text-3xl font-extrabold text-ink">{precio(bike.precio)}</span>
-              {bike.precioAnterior && (
-                <span className="text-lg text-mut line-through">{precio(bike.precioAnterior)}</span>
-              )}
-            </div>
-            {bike.fechaPrecioComprobado && (
-              <p className="mt-1 text-xs text-mut">
-                {t("Precio comprobado el", "Price checked on")}{" "}
-                {new Date(bike.fechaPrecioComprobado).toLocaleDateString(locale, {
-                  timeZone: "UTC",
-                  day: "numeric",
-                  month: "long",
-                  year: "numeric",
-                })}
-              </p>
-            )}
 
             <dl className="mt-4 grid grid-cols-2 gap-2 sm:hidden">
               {datosRapidos(bike, i18n(lang)).map((dato) => (
@@ -185,7 +127,7 @@ export function BicicletaDetalle({ bikeId }: { bikeId: string }) {
                   merchantName={merchantPrincipal}
                   className="inline-flex items-center justify-center rounded-full bg-acc px-6 py-4 text-base sm:py-3 sm:text-sm font-bold text-dark transition-opacity hover:opacity-90"
                 >
-                  {ofertaCtaLabel(ofertaPrincipal, { lang, discountPct })}
+                  {ofertaCtaLabel(ofertaPrincipal, lang)}
                 </AffiliateLink>
               )}
               {bike.ofertas.length > 1 && (
@@ -307,14 +249,8 @@ export function BicicletaDetalle({ bikeId }: { bikeId: string }) {
               >
                 <div>
                   <p className="font-semibold text-ink">{merchantName}</p>
-                  <p className="text-xs text-mut">{oferta.disponibilidad === "agotado"
-                      ? t("Agotado", "Sold out")
-                      : oferta.disponibilidad === "pocas"
-                        ? t("Pocas unidades", "Few left")
-                        : t("Disponible", "In stock")}</p>
                 </div>
                 <div className="flex items-center gap-4">
-                  <span className="text-lg font-bold text-ink">{precio(oferta.precio)}</span>
                   <AffiliateLink
                     oferta={oferta}
                     merchantName={merchantName}
@@ -324,7 +260,7 @@ export function BicicletaDetalle({ bikeId }: { bikeId: string }) {
                         : "rounded-full border border-line px-4 py-2 text-sm font-semibold text-mut"
                     }
                   >
-                    {ofertaCtaLabel(oferta, { lang, discountPct })}
+                    {ofertaCtaLabel(oferta, lang)}
                   </AffiliateLink>
                 </div>
               </div>
@@ -383,9 +319,7 @@ export function BicicletaDetalle({ bikeId }: { bikeId: string }) {
         <StickyBuyCta
           oferta={ofertaPrincipal}
           merchantName={merchantPrincipal}
-          precio={bike.precio}
           modelo={`${bike.marca} ${bike.modelo}`}
-          discountPct={discountPct}
         />
       )}
     </>

@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SinCortar } from "@/components/SinCortar";
 import { BikeImage } from "@/components/BikeImage";
+import { Relacionados } from "@/components/Relacionados";
 import { FaqItemRow } from "@/components/FaqItemRow";
 import { ImagePlaceholder } from "@/components/ImagePlaceholder";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -32,7 +33,7 @@ export function metadata(lang: Lang, slug: string): Metadata {
 }
 
 export function MejorDetalle({ lang, slug }: { lang: Lang; slug: string }) {
-  const { data, t, l, precio0 } = i18n(lang);
+  const { data, t, l } = i18n(lang);
   const mejor = data.mejores.find((m) => m.slug === slug);
   if (!mejor) notFound();
 
@@ -80,8 +81,8 @@ export function MejorDetalle({ lang, slug }: { lang: Lang; slug: string }) {
               className="mt-4 inline-block text-sm font-semibold text-acc-d hover:text-ink"
             >
               {t(
-                `Ver el catálogo de ${categoria.nombreCompleto.toLowerCase()} con precios y filtros →`,
-                `See the ${categoria.nombreCompleto.toLowerCase()} catalogue with prices and filters →`,
+                `Ver el catálogo completo de ${categoria.nombreCompleto.toLowerCase()} →`,
+                `See the full ${categoria.nombreCompleto.toLowerCase()} catalogue →`,
               )}
             </Link>
           )}
@@ -120,9 +121,6 @@ export function MejorDetalle({ lang, slug }: { lang: Lang; slug: string }) {
               const merchantName = oferta
                 ? (data.merchants.find((m) => m.id === oferta.merchantId)?.nombre ?? oferta.merchantId)
                 : "";
-              const discountPct = bike.precioAnterior
-                ? Math.round((1 - bike.precio / bike.precioAnterior) * 100)
-                : null;
               return (
                 <div
                   key={bike.id}
@@ -139,14 +137,13 @@ export function MejorDetalle({ lang, slug }: { lang: Lang; slug: string }) {
                     <p className="mt-1.5 text-sm text-mut">{motivo}</p>
                   </div>
                   <div className="flex flex-col gap-2 sm:items-end">
-                    <span className="text-lg font-bold text-ink">{precio0(bike.precio)}</span>
                     {oferta && (
                       <AffiliateLink
                         oferta={oferta}
                         merchantName={merchantName}
                         className="inline-flex items-center justify-center rounded-full bg-acc px-4 py-3.5 text-sm sm:py-2 font-bold text-dark transition-opacity hover:opacity-90"
                       >
-                        {ofertaCtaLabel(oferta, { lang, discountPct })}
+                        {ofertaCtaLabel(oferta, lang)}
                       </AffiliateLink>
                     )}
                   </div>
@@ -165,6 +162,11 @@ export function MejorDetalle({ lang, slug }: { lang: Lang; slug: string }) {
               </FaqItemRow>
             ))}
           </div>
+          {mejor.relacionados && (
+            <div className="mt-10">
+              <Relacionados lang={lang} ids={mejor.relacionados} />
+            </div>
+          )}
         </section>
       </main>
       <Footer />

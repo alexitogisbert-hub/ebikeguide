@@ -31,8 +31,8 @@ export function metadata(lang: Lang, slug: string): Metadata {
     lang,
       title: (lang === "en" ? CATEGORY_TITLES_EN : CATEGORY_TITLES)[categoria.id] ?? categoria.nombreCompleto,
       description: t(
-        `Catálogo de ${categoria.nombreCompleto.toLowerCase()}: precio, autonomía, peso y puntuación de ${categoria.modelosCount === 1 ? "1 modelo" : `${categoria.modelosCount} modelos`}. Filtra por presupuesto y ordena por lo que más te importe.`,
-        `Catalogue of ${categoria.nombreCompleto.toLowerCase()} available in Spain: price, range, weight and score of ${categoria.modelosCount === 1 ? "1 model" : `${categoria.modelosCount} models`}. Filter by budget and sort by what matters most to you.`,
+        `Catálogo de ${categoria.nombreCompleto.toLowerCase()}: autonomía, motor, peso y puntuación de ${categoria.modelosCount === 1 ? "1 modelo" : `${categoria.modelosCount} modelos`}. Ordena por lo que más te importe.`,
+        `Catalogue of ${categoria.nombreCompleto.toLowerCase()} available in Spain: range, motor, weight and score of ${categoria.modelosCount === 1 ? "1 model" : `${categoria.modelosCount} models`}. Sort by what matters most to you.`,
       ),
       path: `/bicicletas-electricas/${categoria.slug}/`,
     });
@@ -44,8 +44,8 @@ export function metadata(lang: Lang, slug: string): Metadata {
     lang,
       title: `${bike.marca} ${bike.modelo}: ${t("análisis y ficha técnica", "analysis and specs")}`,
       description: t(
-        `${bike.porQue} Puntuación ${bike.puntuacion.toFixed(1)}/10. Precio desde ${bike.precio} €.`,
-        `${bike.porQue} Score ${bike.puntuacion.toFixed(1)}/10. From €${bike.precio}.`,
+        `${bike.porQue} Puntuación ${bike.puntuacion.toFixed(1)}/10.`,
+        `${bike.porQue} Score ${bike.puntuacion.toFixed(1)}/10.`,
       ),
       path: `/bicicletas-electricas/${bike.slug}/`,
     });
@@ -74,8 +74,8 @@ export function BicicletaSlug({ lang, slug }: { lang: Lang; slug: string }) {
             eyebrow={t("Catálogo", "Catalogue")}
             title={categoria.nombreCompleto}
             intro={t(
-              `${categoria.claim}. ${categoria.modelosCount === 1 ? "1 modelo" : `${categoria.modelosCount} modelos`} en catálogo, con ficha técnica y precio orientativo. Filtra por presupuesto y ordena por precio, autonomía o peso.`,
-              `${categoria.claim}. ${categoria.modelosCount === 1 ? "1 model" : `${categoria.modelosCount} models`} in the catalogue, with specs and indicative prices. Filter by budget and sort by price, range or weight.`,
+              `${categoria.claim}. ${categoria.modelosCount === 1 ? "1 modelo" : `${categoria.modelosCount} modelos`} en catálogo, con ficha técnica. Ordena por puntuación, autonomía o peso.`,
+              `${categoria.claim}. ${categoria.modelosCount === 1 ? "1 model" : `${categoria.modelosCount} models`} in the catalogue, with specs. Sort by score, range or weight.`,
             )}
           >
             {seleccion && (

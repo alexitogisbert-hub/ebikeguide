@@ -10,7 +10,6 @@ import { useI18n } from "@/lib/use-i18n";
 
 /** Menú móvil: lo que no está ya en la barra inferior (TabBar). */
 const MENU_LINKS = [
-  { es: "Ofertas", en: "Deals", href: "/ofertas/" },
   { es: "Las mejores por categoría", en: "The best by category", href: "/mejores-bicicletas-electricas/" },
   { es: "Guías y consejos", en: "Guides and tips", href: "/guias/" },
   { es: "Calculadora de autonomía", en: "Range calculator", href: "/calculadoras/autonomia/" },

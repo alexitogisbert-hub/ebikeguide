@@ -31,7 +31,7 @@ export function Footer() {
         </div>
 
         <div className="mt-6 flex flex-col sm:mt-10 gap-4 border-t border-line pt-6 text-xs text-mut sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} eBikeGuide. {t("Precios orientativos, sujetos a cambios en la tienda.", "Prices are indicative and may change at the shop.")}</p>
+          <p>© {new Date().getFullYear()} eBikeGuide. {t("El precio válido es siempre el de la tienda.", "The valid price is always the one at the shop.")}</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 max-sm:[&>a]:py-2.5">
             <p>
               {t("Algunos enlaces son de afiliación.", "Some links are affiliate links.")}{" "}
